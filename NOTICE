@@ -1,0 +1,5 @@
+Torn-TS-SDK is maintained by swervelord.
+
+API schemas originate from Torn's official OpenAPI specification.
+The pinned specification and its source provenance are kept in spec/.
+Licensing terms and applicable copyright notices are retained in LICENSE.

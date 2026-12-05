@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.json text eol=lf
+# Generated sources, spec data and the build output are LF on every checkout so the drift checks pass on Windows.
+src/generated/** text eol=lf
+src/batch-models.ts text eol=lf
+src/models/manual.ts text eol=lf
+spec/** text eol=lf
+dist/** text eol=lf linguist-generated=true -diff
