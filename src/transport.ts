@@ -8,6 +8,8 @@ export interface TransportRequest {
   baseUrl:string;path:string;method:HttpMethod;query:Record<string,string>;
   /** Sent as `Authorization: ApiKey <key>` on v2 and v1 alike; never in the URL. */
   apiKey:string;apiVersion?:ApiVersion;timeoutMs?:number;signal?:AbortSignal;
+  /** Extra request headers set by the SDK (for example `X-Http-Status-Codes` on v2). Custom transports should send them. */
+  headers?:Record<string,string>;
 }
 export interface TransportResponse {
   status:number;body:string;
@@ -53,7 +55,7 @@ export class FetchTransport implements HttpTransport {
     request.signal?.throwIfAborted();
     // Header authentication for v2 and v1 (Torn v1 accepts it, verified 2026-10-31).
     const url=buildUrl(request.baseUrl,request.path,request.query);
-    const headers:Record<string,string>={"User-Agent":this.userAgent,Authorization:`ApiKey ${request.apiKey}`};
+    const headers:Record<string,string>={...request.headers,"User-Agent":this.userAgent,Authorization:`ApiKey ${request.apiKey}`};
     const timeoutMs=request.timeoutMs??this.timeoutMs;
     const controller=new AbortController();
     let timedOut=false;

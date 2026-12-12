@@ -5,11 +5,11 @@ import {
   buildUrl2,
   TornClient2,
   TornSdk2
-} from "./chunks/index-978wfn34.js";
+} from "./chunks/index-0yb37rqp.js";
 import {
   keyHint2,
   TransportError2
-} from "./chunks/index-t7afd903.js";
+} from "./chunks/index-gmqjmbqh.js";
 
 // src/testing.ts
 class MockTransport {
@@ -48,7 +48,7 @@ class MockTransport {
     request.signal?.throwIfAborted();
     const v1 = request.apiVersion === "v1";
     const url = buildUrl2(request.baseUrl, request.path, request.query);
-    const recorded = { method: request.method, apiVersion: v1 ? "v1" : "v2", path: url.pathname, query: { ...request.query }, url: url.toString() };
+    const recorded = { method: request.method, apiVersion: v1 ? "v1" : "v2", path: url.pathname, query: { ...request.query }, ...request.headers ? { headers: { ...request.headers } } : {}, url: url.toString() };
     Object.defineProperty(recorded, "apiKey", { value: request.apiKey, enumerable: false });
     const safe = () => ({ ...recorded, apiKey: keyHint2(request.apiKey) });
     Object.defineProperty(recorded, "toJSON", { value: safe });
@@ -156,5 +156,5 @@ export {
   tornErrorResponse
 };
 
-//# debugId=091CFFC9CAFDAE7364756E2164756E21
+//# debugId=864BE930BF06F27864756E2164756E21
 //# sourceMappingURL=testing.js.map

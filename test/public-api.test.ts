@@ -71,7 +71,9 @@ describe('forward-compatible decoding', () => {
     // 6.22.0 dropped UserTrade.items and TornHalloweenUpgrade.type (the fields Torn omitted) from the spec.
     expect(models).not.toMatch(/export type UserTrade = \{[^\n]*"items"/);
     expect(models).not.toMatch(/export type TornHalloweenUpgrade = \{[^\n]*"type"/);
-    expect(JSON.stringify(schemas)).not.toContain('x-sdk-relaxed-required');
+    // Only the 6.24.1 compatibility relaxations (key log, reward uids, torn/stats communication) remain.
+    expect(Object.keys(schemas).filter(name => JSON.stringify(schemas[name as keyof typeof schemas]).includes('x-sdk-relaxed-required')).sort()).toEqual(expect.arrayContaining(['FactionCrimeRewardItem', 'KeyLogResponse', 'TornCityStatsResponse']));
+    expect(JSON.stringify(schemas.TornHalloweenUpgrade)).not.toContain('x-sdk-relaxed-required');
   });
   test('property/{id}/property without status decodes in both modes (status left the spec in 6.22.0)', async () => {
     const property = sampleSchema(schemas.UserPropertyDetailsExtendedWithRent!, schemas, { nonemptyArrays: true }) as Record<string, JsonValue>;
@@ -338,7 +340,7 @@ describe('developer experience', () => {
   test('runtime constants', async () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
     expect(SDK_VERSION).toBe(pkg.version);
-    expect(SPEC_VERSION).toBe('6.22.0');
+    expect(SPEC_VERSION).toBe('6.24.1');
     expect(SPEC_SHA256).toMatch(/^[0-9a-f]{64}$/);
   });
 });

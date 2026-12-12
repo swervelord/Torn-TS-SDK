@@ -68,7 +68,7 @@ export declare const enumValues: {
     readonly FactionTerritoryWarsCategoryEnum: readonly ["finished", "ongoing"];
     readonly FactionWarfareTypeEnum: readonly ["ranked", "territory", "raid", "chain", "chainOngoing", "db"];
     readonly ForumFeedTypeEnum: readonly [1, 2, 3, 4, 5, 6, 7];
-    readonly ForumSelectionNameVariant1: readonly ["categories", "posts", "thread", "threads", "lookup", "timestamp"];
+    readonly ForumSelectionNameVariant1: readonly ["categories", "posts", "search", "thread", "threads", "lookup", "timestamp"];
     readonly GetCompaniesListStriptagsParameter: readonly ["true", "false"];
     readonly GetCompaniesSearchFiltersParameterItemVariant1: readonly ["recruiting", "notRecruiting"];
     readonly GetCompanyEmployeesStriptagsParameter: readonly ["true", "false"];
@@ -78,6 +78,7 @@ export declare const enumValues: {
     readonly GetFactionGenericCatParameterVariant1: readonly ["all", "current"];
     readonly GetFactionGenericCatParameterVariant2: readonly ["all", "recruiting", "planning", "failure", "successful", "expired", "available", "completed"];
     readonly GetFactionGenericFiltersParameter: readonly ["created_at", "executed_at", "ready_at", "expired_at", "incoming", "outgoing"];
+    readonly GetFactionGenericSortbyParameter: readonly ["created_at", "executed_at", "ready_at", "expired_at"];
     readonly GetFactionGenericSortParameter: readonly ["DESC", "ASC"];
     readonly GetFactionGenericStriptagsParameter: readonly ["true", "false"];
     readonly GetFactionMembersStriptagsParameter: readonly ["true", "false"];
@@ -97,7 +98,9 @@ export declare const enumValues: {
     readonly GetMarketPointsHistorySortParameter: readonly ["DESC", "ASC"];
     readonly GetMarketPropertiesRentalSortParameter: readonly ["DESC", "ASC"];
     readonly GetMarketPropertiesSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyAttacksSimplifiedSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyAttacksSimplifiedSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyAttacksSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyAttacksSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyAuctionHouseListingsSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyBasicInformationStriptagsParameter: readonly ["true", "false"];
@@ -110,7 +113,9 @@ export declare const enumValues: {
     readonly GetMyContactsListStriptagsParameter: readonly ["true", "false"];
     readonly GetMyDisplayCaseSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyEventsStriptagsParameter: readonly ["true", "false"];
+    readonly GetMyFactionAttacksSimplifiedSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyFactionAttacksSimplifiedSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyFactionAttacksSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyFactionAttacksSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyFactionBalanceCatParameter: readonly ["all", "current"];
     readonly GetMyFactionCompletedChainsSortParameter: readonly ["DESC", "ASC"];
@@ -122,12 +127,15 @@ export declare const enumValues: {
     readonly GetMyFactionOrganizedCrimeHistoryStriptagsParameter: readonly ["true", "false"];
     readonly GetMyFactionOrganizedCrimesCatParameter: readonly ["all", "recruiting", "planning", "failure", "successful", "expired", "available", "completed"];
     readonly GetMyFactionOrganizedCrimesFiltersParameter: readonly ["created_at", "executed_at", "ready_at", "expired_at"];
+    readonly GetMyFactionOrganizedCrimesSortbyParameter: readonly ["created_at", "executed_at", "ready_at", "expired_at"];
     readonly GetMyFactionOrganizedCrimesSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyFactionRaidsHistorySortParameter: readonly ["DESC", "ASC"];
     readonly GetMyFactionRankedWarsHistorySortParameter: readonly ["DESC", "ASC"];
     readonly GetMyFactionReportsSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyFactionRevivesSimplifiedSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyFactionRevivesSimplifiedSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyFactionRevivesSimplifiedStriptagsParameter: readonly ["true", "false"];
+    readonly GetMyFactionRevivesSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyFactionRevivesSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyFactionRevivesStriptagsParameter: readonly ["true", "false"];
     readonly GetMyFactionTerritoryWarsHistorySortParameter: readonly ["DESC", "ASC"];
@@ -140,8 +148,10 @@ export declare const enumValues: {
     readonly GetMyPropertiesFiltersParameter: readonly ["ownedByUser", "ownedBySpouse"];
     readonly GetMyRacesSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyReportsSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyRevivesSimplifiedSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyRevivesSimplifiedSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyRevivesSimplifiedStriptagsParameter: readonly ["true", "false"];
+    readonly GetMyRevivesSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyRevivesSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyRevivesStriptagsParameter: readonly ["true", "false"];
     readonly GetMyTradesSortParameter: readonly ["DESC", "ASC"];
@@ -185,6 +195,7 @@ export declare const enumValues: {
     readonly JobPositionLawEnum: readonly ["Law Student", "Paralegal", "Probate Lawyer", "Trial Lawyer", "Circuit Court Judge", "Federal Judge"];
     readonly JobPositionMedicalEnum: readonly ["Medical Student", "Houseman", "Senior Houseman", "GP", "Consultant", "Surgeon", "Brain Surgeon"];
     readonly JobTypeEnum: readonly ["Army", "Casino", "Education", "Grocer", "Law", "Medical"];
+    readonly KeyLogParameterNameEnum: readonly ["bonus", "cache", "cat", "cursor", "filters", "from", "id", "ids", "legacy", "limit", "log", "name", "nanostamp", "offset", "report", "sort", "sortby", "stat", "striptags", "stripTags", "target", "test", "timestamp", "to", "type"];
     readonly KeySelectionNameVariant1: readonly ["info", "log"];
     readonly MarketAuctionHouseCategory: readonly ["complete", "ongoing"];
     readonly MarketSelectionNameVariant1: readonly ["auctionhouse", "auctionhouselisting", "bazaar", "itemhistory", "itemmarket", "pointshistory", "pointsmarket", "properties", "rentals", "lookup", "timestamp"];
@@ -207,6 +218,8 @@ export declare const enumValues: {
     readonly RacingSelectionNameVariant1: readonly ["cars", "carupgrades", "race", "races", "records", "tracks", "lookup", "timestamp"];
     readonly ReportTypeEnum: readonly ["mostwanted", "money", "stats", "references", "friendorfoe", "companyfinancials", "truelevel", "stockanalysis", "anonymousbounties", "investment"];
     readonly ReviveSetting: readonly ["Everyone", "Friends & faction", "No one", "Unknown"];
+    readonly SearchForumPostsFiltersParameter: readonly ["all", "titles", "original_posts", "replies", "polls"];
+    readonly SearchForumPostsStriptagsParameter: readonly ["true", "false"];
     readonly ShopNameEnum: readonly ["Arms Dealer", "General Store", "Black Market", "Big Al's Gun Shop", "Sally's Sweet Shop", "TC Clothing", "Bits 'n' Bobs", "Jewelry Store", "Super Store", "Docks", "Post Office", "Pharmacy", "Nikeh Sports", "Print Shop", "Recycling Center", "Cyber Force", "Pawn Shop"];
     readonly TornFactionHofCategory: readonly ["respect", "chains", "rank"];
     readonly TornHeadlineImportance: readonly ["normal", "urgent"];

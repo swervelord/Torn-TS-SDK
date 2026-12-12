@@ -221,6 +221,12 @@ export interface ExecutorConfig {
     timeoutMs: number;
     userAgent: string;
     /**
+     * Opt in to Torn's v2 HTTP status codes (`X-Http-Status-Codes: true`, default false). Torn then answers errors with
+     * their real status (403, 429, ...) instead of 200; the JSON error envelope is decoded either way. Torn announced
+     * this becomes the v2 default on June 1, 2027. Never sent to v1.
+     */
+    httpStatusCodes?: boolean;
+    /**
      * Sends per key for one planned request: backoff, HTTP and network retries on the same key (default 4).
      * Key rotations (`rotate_key`, code 5 moving to another key) do not count; they are bounded by the pool.
      */

@@ -466,7 +466,7 @@ export class RequestExecutor<T extends HttpTransport = FetchTransport> {
       const remaining=context.deadline!==undefined?Math.max(1,context.deadline-now):undefined;
       const timeoutMs=remaining!==undefined?Math.min(remaining,options.requestTimeoutMs??this.config.timeoutMs):options.requestTimeoutMs;
       try {
-        const request={baseUrl:target.apiVersion==="v2"?this.config.baseUrlV2:this.config.baseUrlV1,path:target.path,method:target.method,query:{...target.query},apiKey:key,apiVersion:target.apiVersion,timeoutMs,signal};
+        const request={baseUrl:target.apiVersion==="v2"?this.config.baseUrlV2:this.config.baseUrlV1,path:target.path,method:target.method,query:{...target.query},apiKey:key,apiVersion:target.apiVersion,timeoutMs,signal,...(this.config.httpStatusCodes&&target.apiVersion==="v2"?{headers:{"X-Http-Status-Codes":"true"}}:{})};
         const safe=()=>({...request,apiKey:keyHint(key)});
         Object.defineProperty(request,"toJSON",{value:safe});
         Object.defineProperty(request,INSPECT,{value:safe});

@@ -151,6 +151,7 @@ export interface SelectionModelMap {
         "categories": Generated.ForumCategoriesResponse;
         "lookup": Generated.ForumLookupResponse;
         "posts": Generated.ForumPostsResponse;
+        "search": Generated.ForumSearchResponse;
         "thread": Generated.ForumThreadResponse;
         "threads": Generated.ForumThreadsResponse;
         "timestamp": Generated.TimestampResponse;
@@ -951,6 +952,11 @@ export declare const selectionModelDefinitions: {
             readonly model: "ForumPostsResponse";
             readonly manual: false;
             readonly inputRoots: readonly ["posts", "_metadata"];
+        };
+        readonly search: {
+            readonly model: "ForumSearchResponse";
+            readonly manual: false;
+            readonly inputRoots: readonly ["search", "_metadata"];
         };
         readonly thread: {
             readonly model: "ForumThreadResponse";

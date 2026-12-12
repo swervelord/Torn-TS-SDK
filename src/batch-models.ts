@@ -152,6 +152,7 @@ export interface SelectionModelMap {
     "categories": Generated.ForumCategoriesResponse;
     "lookup": Generated.ForumLookupResponse;
     "posts": Generated.ForumPostsResponse;
+    "search": Generated.ForumSearchResponse;
     "thread": Generated.ForumThreadResponse;
     "threads": Generated.ForumThreadsResponse;
     "timestamp": Generated.TimestampResponse;
@@ -1286,6 +1287,14 @@ export const selectionModelDefinitions = {
       "manual": false,
       "inputRoots": [
         "posts",
+        "_metadata"
+      ]
+    },
+    "search": {
+      "model": "ForumSearchResponse",
+      "manual": false,
+      "inputRoots": [
+        "search",
         "_metadata"
       ]
     },

@@ -1,6 +1,6 @@
 {
   "name": "torn-ts-sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Typed TypeScript SDK for the Torn API v2: every endpoint typed, batched selections, pagination, key pooling, rate limiting and retries. Runs on Node, Bun, Deno and browsers.",
   "type": "module",
   "license": "MIT",

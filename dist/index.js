@@ -3,12 +3,12 @@ import {
   knownEnumValues2,
   isKnownEnumValue2,
   SPEC_OVERRIDES2
-} from "./chunks/index-g0ff1r12.js";
+} from "./chunks/index-x96xwdaq.js";
 import {
   exports_models,
   exports_manual,
   exports_models2
-} from "./chunks/index-w0mhqpwy.js";
+} from "./chunks/index-hf2aa7ns.js";
 import {
   parseLosslessJson2,
   stringifyLosslessJson2,
@@ -94,11 +94,11 @@ import {
   RacingApi2,
   TornApi2,
   TornSdk2
-} from "./chunks/index-978wfn34.js";
+} from "./chunks/index-0yb37rqp.js";
 import {
   MANUAL_MODEL_NAMES2,
   decodeManualModel2
-} from "./chunks/index-1pm4jm11.js";
+} from "./chunks/index-v2mz2kvz.js";
 import {
   accessLevelOrder2,
   operationAccessLevels2,
@@ -112,7 +112,7 @@ import {
   Pagers2,
   paginatedOperationIds2,
   OpenApi2
-} from "./chunks/index-8as8bw30.js";
+} from "./chunks/index-q577yar9.js";
 import {
   TornErrorCode2,
   tornErrorCodes2,
@@ -155,7 +155,7 @@ import {
   decodeModel2,
   decodeModelWithWarnings2,
   operationPlan2
-} from "./chunks/index-t7afd903.js";
+} from "./chunks/index-gmqjmbqh.js";
 
 // src/types.ts
 var ExecutionOptions = class ExecutionOptionsBuilder {
@@ -2035,7 +2035,8 @@ var facadeManifest = {
       "timestamp",
       "categories",
       "lookup",
-      "posts"
+      "posts",
+      "search"
     ],
     options: [
       "category_ids",
@@ -2078,6 +2079,13 @@ var facadeManifest = {
         idArgument: false
       },
       {
+        method: "search",
+        returnType: "ForumSearchResponse",
+        selection: "search",
+        alias: null,
+        idArgument: false
+      },
+      {
         method: "timestamp",
         returnType: "TimestampResponse",
         selection: "timestamp",
@@ -2101,6 +2109,10 @@ var facadeManifest = {
       [
         "categoriesRaw",
         "categories"
+      ],
+      [
+        "searchRaw",
+        "search"
       ],
       [
         "lookupRaw",
@@ -3152,5 +3164,5 @@ export {
   validateSchema2 as validateSchema
 };
 
-//# debugId=E7F19BC393EE653364756E2164756E21
+//# debugId=885FACD670B9E4AF64756E2164756E21
 //# sourceMappingURL=index.js.map

@@ -28,6 +28,8 @@ export interface RecordedRequest {
   /** Path relative to the API base, e.g. `/v2/user` or `/user/`. */
   path: string;
   query: Record<string, string>;
+  /** Extra request headers the SDK set (never the Authorization header). */
+  headers?: Record<string, string>;
   /** Full URL without any key. */
   url: string;
   /**
@@ -64,7 +66,7 @@ export class MockTransport implements HttpTransport {
     request.signal?.throwIfAborted();
     const v1 = request.apiVersion === "v1";
     const url = buildUrl(request.baseUrl, request.path, request.query);
-    const recorded = { method: request.method, apiVersion: v1 ? "v1" : "v2", path: url.pathname, query: { ...request.query }, url: url.toString() } as RecordedRequest;
+    const recorded = { method: request.method, apiVersion: v1 ? "v1" : "v2", path: url.pathname, query: { ...request.query }, ...(request.headers ? { headers: { ...request.headers } } : {}), url: url.toString() } as RecordedRequest;
     Object.defineProperty(recorded, "apiKey", { value: request.apiKey, enumerable: false });
     const safe = () => ({ ...recorded, apiKey: keyHint(request.apiKey) });
     Object.defineProperty(recorded, "toJSON", { value: safe });

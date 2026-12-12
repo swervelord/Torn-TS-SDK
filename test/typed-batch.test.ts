@@ -100,7 +100,7 @@ describe("typed planner batches",()=>{
       if(selection.name==="snapshot")expect(mapping[selection.name]).toBeUndefined();
       else {expect(mapping[selection.name],`${resource}.${selection.name}`).toHaveProperty("model");count++;}
     }
-    expect(count).toBe(211);expect(selectionModelDefinitions.user.revivesFull.model).toBe("RevivesFullResponse");
+    expect(count).toBe(212);expect(selectionModelDefinitions.user.revivesFull.model).toBe("RevivesFullResponse");
   });
   test("batch model generator remains deterministic from committed schemas",async()=>{
     const process=Bun.spawn([Bun.which("bun")!,"tools/generate-batch.ts","--check"],{cwd:import.meta.dir+"/..",stdout:"pipe",stderr:"pipe"});

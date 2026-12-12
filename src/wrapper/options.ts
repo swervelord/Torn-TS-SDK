@@ -1,6 +1,12 @@
 import type { DataRequestOptions, ExecutionOptions, Integer } from "../types.ts";
 
 export enum SortOrder { Asc = "ASC", Desc = "DESC" }
+/** `sortby` values: crimes use the four timestamp fields; attacks/revives use `timestamp` (default) or `id`. */
+export type CrimeSortBy = "created_at" | "executed_at" | "ready_at" | "expired_at";
+export type AttacksRevivesSortBy = "timestamp" | "id";
+export type SortBy = CrimeSortBy | AttacksRevivesSortBy;
+/** `filters` values for `forum.search`. */
+export type ForumSearchFilter = "all" | "titles" | "original_posts" | "replies" | "polls";
 export interface BaseOptionsInit {
   id?: string | number | bigint;
   limit?: number;
@@ -11,6 +17,8 @@ export interface BaseOptionsInit {
   stat?: string;
   filters?: string;
   sort?: SortOrder | "ASC" | "DESC";
+  /** Sort/bound field (spec 6.24): crimes `created_at|executed_at|ready_at|expired_at`; attacks/revives `timestamp|id`. */
+  sortby?: string;
   striptags?: boolean;
   target?: string;
   name?: string;
@@ -36,6 +44,8 @@ export class BaseOptions {
   stat?: string;
   filters?: string;
   sort?: SortOrder | "ASC" | "DESC";
+  /** Sort/bound field (spec 6.24): crimes `created_at|executed_at|ready_at|expired_at`; attacks/revives `timestamp|id`. */
+  sortby?: string;
   striptags?: boolean;
   target?: string;
   name?: string;
@@ -66,6 +76,8 @@ export class BaseOptions {
   withStat(value: string): this {this.stat=value;return this;}
   withFilters(value: string): this {this.filters=value;return this;}
   withSort(value: SortOrder | "ASC" | "DESC"): this {this.sort=value;return this;}
+  /** Sets `sortby` (spec 6.24). Prefer this over the deprecated crime `filters` field values and attack/revive `filters=idFilter` (removal scheduled July 1, 2027). */
+  withSortBy(value: SortBy): this {this.sortby=value;return this;}
   withStriptags(value: boolean): this {this.striptags=value;return this;}
   withTarget(value: string): this {this.target=value;return this;}
   withName(value: string): this {this.name=value;return this;}
@@ -86,7 +98,7 @@ export class BaseOptions {
   withExtraPathArg(name: string,value: string): this {this.extraPathArgs[name]=value;return this;}
   intoDataRequestOptions(): DataRequestOptions {
     const filters: Record<string,string>={};
-    for (const name of ["limit","from","to","offset","cat","stat","filters","sort","striptags","target","name","bonus","ids","log","comment","timestamp"] as const) {
+    for (const name of ["limit","from","to","offset","cat","stat","filters","sort","sortby","striptags","target","name","bonus","ids","log","comment","timestamp"] as const) {
       const value=this[name];if(value !== undefined) filters[name]=String(value);
     }
     return { ...(this.id !== undefined ? {id:this.id}:{}), filters:{...filters,...this.extraFilters},pathArgs:{...this.extraPathArgs},legacySelections:[...this.legacySelections],executionOptions:{...this.executionOptions}};

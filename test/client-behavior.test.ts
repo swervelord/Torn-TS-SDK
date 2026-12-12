@@ -276,7 +276,7 @@ describe('error kinds', () => {
 
 describe('access lookups', () => {
   test('operations by id and by path, with access, pagination and stability', () => {
-    expect(operations()).toHaveLength(249);
+    expect(operations()).toHaveLength(250);
     expect(operation('getMyAttacks')).toMatchObject({ path: '/user/attacks', access: 'limited', paginated: true, stability: 'Stable', pagination: { generic: false, items: [['attacks']] } });
     expect(operationForPath('/user/attacks')?.operationId).toBe('getMyAttacks');
     expect(operationForPath('/v2/user/123/forumposts?limit=5')?.operationId).toBe('getUserForumPosts');
@@ -297,10 +297,10 @@ describe('access lookups', () => {
 describe('typed pagers', () => {
   const attack = sampleSchema(schemas.Attack!, schemas, { nonemptyArrays: true }) as Record<string, JsonValue>;
   const page = (n: number, next?: string, prev?: string): JsonValue => ({ attacks: [{ ...attack, id: n * 10 + 1 }, { ...attack, id: n * 10 + 2 }], _metadata: { links: { next: next ?? null, prev: prev ?? null } } } as JsonValue);
-  test('one generated pager per paginated operation (71 at 6.22.0, generic ops included)', () => {
-    expect(paginatedOperationIds).toHaveLength(71);
+  test('one generated pager per paginated operation (72 at 6.24.1, generic ops included)', () => {
+    expect(paginatedOperationIds).toHaveLength(72);
     const methods = Object.getOwnPropertyNames(Pagers.prototype).filter(name => name !== 'constructor');
-    expect(methods).toHaveLength(71);
+    expect(methods).toHaveLength(72);
     for (const id of paginatedOperationIds) { const info = operation(id)!; expect(info.paginated).toBe(true); expect(info.pagination!.items.length).toBeGreaterThan(0); }
     expect(operations().filter(info => info.pagination?.generic)).toHaveLength(7);
   });
@@ -395,7 +395,7 @@ describe('test kit', () => {
   test('mockClient and mockSdk factories; TornSdk.withKey; SPEC_OVERRIDES export', () => {
     expect(mockClient().client).toBeInstanceOf(TornClient);
     expect(TornSdk.withKey(SECRET).keyStates()).toHaveLength(1);
-    expect(SPEC_OVERRIDES.length).toBe(2);
+    expect(SPEC_OVERRIDES.length).toBe(8);
     rmSync(directory, { recursive: true, force: true });
   });
 });

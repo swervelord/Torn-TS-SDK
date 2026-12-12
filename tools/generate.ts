@@ -19,15 +19,18 @@ const overrides = await Bun.file(resolve(root,'spec/capability-overrides.json'))
 const capabilities = generateCapabilities(spec as unknown as JsonObject, overrides);
 if(Bun.argv.includes('--check')){ if(!equivalentJson(await Bun.file(resolve(root,'spec/capabilities.json')).json() as JsonValue,capabilities)) throw new Error('Planner capabilities are stale'); } else { await Bun.write(resolve(root,'spec/capabilities.json'),JSON.stringify(capabilities,null,4)+'\n'); }
 // Spec defects proven by the live sweep are applied on top of the pinned document.
-interface SpecOverride { schema:string; property:string; change:'optional'|'nullable'|'wire_name'|'type'; wire_name?:string; schema_override?:Schema; evidence?:string; since?:string }
+interface SpecOverride { schema:string; within?:string; property:string; change:'optional'|'nullable'|'wire_name'|'type'; wire_name?:string; schema_override?:Schema; evidence?:string; since?:string }
 const sharedOverrides = (await Bun.file(resolve(root,'spec/shared/spec-overrides.json')).json() as {overrides:SpecOverride[]}).overrides;
 const accessLevels = await Bun.file(resolve(root,'spec/shared/access-levels.json')).json() as {spec_version:string;order:string[];operations:Record<string,{path:string;access:string}>};
 const errorCodes = await Bun.file(resolve(root,'spec/shared/error-codes.json')).json() as {spec_version:string;retry:Record<string,unknown>;codes:{code:number;schema:string;name:string;snake:string;message:string;category:string;action:string;disable_key:string;retryable:boolean}[]};
 function applySpecOverrides(input:Spec):Spec {
  const copy=structuredClone(input);
  for(const o of sharedOverrides){
-  const root=copy.components.schemas[o.schema];
-  if(!root)throw new Error(`spec-overrides.json: unknown schema ${o.schema}`);
+  const named=copy.components.schemas[o.schema];
+  if(!named)throw new Error(`spec-overrides.json: unknown schema ${o.schema}`);
+  let root:Schema=named;
+  // within: the property lives on an inline object at the dot-separated path root.properties[...] (an array descends into its items).
+  if(o.within!==undefined)for(const step of o.within.split('.')){let inner=root.properties?.[step];if(inner?.type==='array')inner=inner.items as Schema|undefined;if(!inner||inner.$ref)throw new Error(`spec-overrides.json: ${o.schema}.${o.within} is not an inline object path`);root=inner;}
   // The property may be declared on the schema itself or on one of its inline allOf branches
   // (e.g. UserPropertyDetailsExtendedWithRent = allOf[$ref, {required:[status,...]}]).
   const nodes=[root,...(root.allOf??[]).filter(branch=>!branch.$ref)];

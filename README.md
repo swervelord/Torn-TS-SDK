@@ -3,7 +3,7 @@
 Typed TypeScript client for the [Torn](https://www.torn.com) API: every v2 endpoint typed, several selections per
 request, pagination, multi-key pools, rate limiting and retries handled for you.
 
-- **Supports Torn API v2 6.22.0** (all 249 endpoints); the few selections only v1 serves are routed to v1 automatically.
+- **Supports Torn API v2 6.24.1** (all 250 endpoints); the few selections only v1 serves are routed to v1 automatically.
 - **Runs on** Node.js 20+, Bun, Deno 2, browsers, Cloudflare Workers and userscripts. No runtime dependencies.
 - Compiled ESM with `.d.ts` types; `strict` TypeScript with `module: nodenext` or `bundler` works out of the box.
 
@@ -12,13 +12,13 @@ request, pagination, multi-key pools, rate limiting and retries handled for you.
 The package is not on npm yet. Install the tagged release straight from GitHub:
 
 ```sh
-npm install github:swervelord/Torn-TS-SDK#v1.0.0
-bun add github:swervelord/Torn-TS-SDK#v1.0.0
+npm install github:swervelord/Torn-TS-SDK#v1.1.0
+bun add github:swervelord/Torn-TS-SDK#v1.1.0
 ```
 
 The compiled `dist/` is part of the tag, so nothing is built on install. Each GitHub release also has the packed
 tarball attached:
-`npm install https://github.com/swervelord/Torn-TS-SDK/releases/download/v1.0.0/torn-ts-sdk-1.0.0.tgz`.
+`npm install https://github.com/swervelord/Torn-TS-SDK/releases/download/v1.1.0/torn-ts-sdk-1.1.0.tgz`.
 
 **Deno:** run one of the commands above in your project folder, then import `torn-ts-sdk` as usual
 (`deno run --allow-env --allow-read --allow-net main.ts`).
@@ -133,6 +133,15 @@ for await (const attack of sdk.pagers().getMyAttacks({ limit: 100 }, { limit: 25
 // Your faction's attack news, at most 5 pages.
 const news = await sdk.pagers().getMyFactionNews({ cat: "attack" }, { maxPages: 5 }).collect();
 console.log(news.length);
+
+// Attacks by ID instead of timestamp: with sortby "id", from/to are attack IDs.
+const byId = await sdk.pagers().getMyAttacks({ sortby: "id", from: 1_000_000, sort: "ASC" }, { maxPages: 2 }).collect();
+console.log(byId.length);
+
+// Forum search (Public key): 20 posts per page, at most 20 searches per player per minute.
+for await (const post of sdk.pagers().searchForumPosts({ name: '+xanax -sell "buy now"', filters: "titles" }, { maxPages: 2 }).items()) {
+  console.log(post.thread_title, post.author.username);
+}
 ```
 
 Pagers share the client's rate limiter and stop at `maxPages`, `limit`, an `AbortSignal` or a `deadlineMs`.
@@ -168,6 +177,10 @@ try {
 }
 ```
 
+Torn currently answers errors with HTTP 200. Pass `httpStatusCodes: true` to opt in to real HTTP statuses
+(`X-Http-Status-Codes: true`, v2 only); Torn plans this as the v2 default on June 1, 2027. Either way the JSON error body
+is decoded into `ApiError` with `code` and `status`.
+
 Other errors: `HttpError` (non-2xx without a Torn error body), `TransportError` / `TimeoutError` (network),
 `DecodeError` (the response did not match the expected shape; it holds the JSON path and the raw body),
 `AccessLevelError` (refused before sending, see below), `DeadlineExceededError` and `CancelledError`. `isRetryable`,
@@ -177,10 +190,15 @@ or `cancelled`.
 
 ## Rate limits & retries
 
-- Torn allows **100 requests per minute per key**, and all keys of one player share that budget. The SDK tracks a
+- Torn allows **100 requests per user per rolling 60 seconds**, shared by all keys of that player, and **5,000 per IP
+  per rolling 60 seconds**. Each request ages out on its own; there is no fixed-minute reset. The SDK tracks a
   rolling 60-second window per key and waits rather than send a request Torn would reject. Tell it which keys belong to
   the same player with `rateLimits: { keyGroups: [["key-a", "key-b"]] }`, or let it find out with `detectKeyOwners: true`.
-- A client-wide budget of 5,000 requests per minute covers Torn's per-IP limit (`rateLimits.perIpPerMinute`).
+- A client-wide rolling budget of 5,000 requests covers Torn's per-IP limit (`rateLimits.perIpPerMinute`). Budgets are
+  local to this client: other processes or services sharing the same key owner or IP are invisible to it. When key
+  ownership is unknown, each key is budgeted on its own.
+- Torn logs requests it serves from its own cache (`is_cached` in `/key/log`), but those do not use key quota. Responses
+  served from the SDK's optional cache make no request at all.
 - If Torn still answers code 5, that key waits out its window and another key with budget is used right away.
 - Temporary failures (codes 12, 17, 24, HTTP 429 and 5xx, network errors) are retried with exponential backoff and
   jitter (500 ms doubling up to 30 s), honoring `Retry-After`. `maxAttempts` (default 4) caps the sends per key.

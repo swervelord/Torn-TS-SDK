@@ -870,7 +870,7 @@ export declare const facadeManifest: {
         readonly rawMethods: readonly [readonly ["dirtybombsRaw", "dirtybombs"], readonly ["inventoryRaw", "inventory"], readonly ["warfarechainsRaw", "warfarechains"], readonly ["warfareraidsRaw", "warfareraids"], readonly ["warfarerankedRaw", "warfareranked"], readonly ["warfareterritoryRaw", "warfareterritory"], readonly ["revivesRaw", "revives"], readonly ["reportsRaw", "reports"], readonly ["revivesfullRaw", "revivesfull"], readonly ["statsRaw", "stats"], readonly ["searchRaw", "search"], readonly ["rankedwarsRaw", "rankedwars"], readonly ["racketsRaw", "rackets"], readonly ["positionsRaw", "positions"], readonly ["raidreportRaw", "raidreport"], readonly ["rankedwarreportRaw", "rankedwarreport"], readonly ["raidsRaw", "raids"], readonly ["utilitiesRaw", "utilities"], readonly ["upgradesRaw", "upgrades"], readonly ["warfareRaw", "warfare"], readonly ["weaponsRaw", "weapons"], readonly ["warsRaw", "wars"], readonly ["timestampRaw", "timestamp"], readonly ["territoryRaw", "territory"], readonly ["temporaryRaw", "temporary"], readonly ["territoryownershipRaw", "territoryownership"], readonly ["territorywarsRaw", "territorywars"], readonly ["territorywarreportRaw", "territorywarreport"], readonly ["cachesRaw", "caches"], readonly ["boostersRaw", "boosters"], readonly ["cesiumRaw", "cesium"], readonly ["chainreportRaw", "chainreport"], readonly ["chainRaw", "chain"], readonly ["basicRaw", "basic"], readonly ["armorRaw", "armor"], readonly ["applicationsRaw", "applications"], readonly ["attacksRaw", "attacks"], readonly ["balanceRaw", "balance"], readonly ["attacksfullRaw", "attacksfull"], readonly ["lookupRaw", "lookup"], readonly ["hofRaw", "hof"], readonly ["medicalRaw", "medical"], readonly ["newsRaw", "news"], readonly ["membersRaw", "members"], readonly ["drugsRaw", "drugs"], readonly ["contributorsRaw", "contributors"], readonly ["chainsRaw", "chains"], readonly ["crimeRaw", "crime"], readonly ["crimesRaw", "crimes"], readonly ["crimeexpRaw", "crimeexp"], readonly ["headlinesRaw", "headlines"], readonly ["ochistoryRaw", "ochistory"]];
     };
     readonly forum: {
-        readonly selections: readonly ["thread", "threads", "timestamp", "categories", "lookup", "posts"];
+        readonly selections: readonly ["thread", "threads", "timestamp", "categories", "lookup", "posts", "search"];
         readonly options: readonly ["category_ids", "thread_id"];
         readonly methods: readonly [{
             readonly method: "thread";
@@ -903,13 +903,19 @@ export declare const facadeManifest: {
             readonly alias: null;
             readonly idArgument: false;
         }, {
+            readonly method: "search";
+            readonly returnType: "ForumSearchResponse";
+            readonly selection: "search";
+            readonly alias: null;
+            readonly idArgument: false;
+        }, {
             readonly method: "timestamp";
             readonly returnType: "TimestampResponse";
             readonly selection: "timestamp";
             readonly alias: null;
             readonly idArgument: false;
         }];
-        readonly rawMethods: readonly [readonly ["threadRaw", "thread"], readonly ["threadsRaw", "threads"], readonly ["timestampRaw", "timestamp"], readonly ["categoriesRaw", "categories"], readonly ["lookupRaw", "lookup"], readonly ["postsRaw", "posts"]];
+        readonly rawMethods: readonly [readonly ["threadRaw", "thread"], readonly ["threadsRaw", "threads"], readonly ["timestampRaw", "timestamp"], readonly ["categoriesRaw", "categories"], readonly ["searchRaw", "search"], readonly ["lookupRaw", "lookup"], readonly ["postsRaw", "posts"]];
     };
     readonly key: {
         readonly selections: readonly ["log", "info"];

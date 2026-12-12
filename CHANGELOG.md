@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.0 — 2026-12-12
+
+Supports Torn API v2 6.24.1 (250 endpoints).
+
+- `sdk.forum().search()` / `searchRaw()` and the `searchForumPosts` endpoint method and pager for `GET /v2/forum/search`
+  (Public key). It is standalone: batches send it as its own request. Up to 20 posts per page; Torn allows 20 searches
+  per player per minute (code 5). Pagers follow Torn's links, including `cursor`, `filters` and `stripTags`.
+- `sortby` on faction crimes (`created_at`, `executed_at`, `ready_at`, `expired_at`) and on user and faction `attacks`,
+  `attacksfull`, `revives` and `revivesFull` (`timestamp` or `id`; with `id`, `from`/`to` are IDs). Facade options gain
+  `withSortBy()`. Crime `filters=<field>` and attack/revive `filters=idFilter` still work but are deprecated; the current
+  spec removes them on July 1, 2027 (Torn's December 8 post said June 1).
+- `httpStatusCodes: true` sends `X-Http-Status-Codes: true` on v2 requests (off by default). Torn errors decode from
+  the JSON envelope on 200 and non-2xx alike, keeping `code` and the real `status`. Torn plans this as the v2 default
+  on June 1, 2027. `TransportRequest.headers` carries it to custom transports.
+- Key-log rows gain `is_cached` and `parameters`; organized-crime reward items gain `uids`. These are optional in
+  tolerant decoding so payloads stored earlier still decode; strict mode reports them as missing.
+- `torn/stats` communication accepts the January 1, 2027 shape without `mails_friends`, `mails_coworkers` and
+  `mails_spouses` in tolerant mode. Attack `chain: null` and the array form of `itemdetails` were already accepted.
+
+Compatibility notes: `mails_friends`, `mails_coworkers` and `mails_spouses` on `torn/stats` communication are now
+optional in the generated types, so strict TypeScript code that reads them must handle `undefined`. Torn removes them on
+January 1, 2027. Nothing else changes for existing callers.
+
 ## 1.0.0 — 2026-12-05
 
 First public release. Supports Torn API v2 6.22.0.

@@ -18,5 +18,52 @@ export const SPEC_OVERRIDES = [
     },
     "evidence": "GET /v2/torn/{ids}/itemstats returns item names (e.g. 'Katana') in 'name', not TornItemStatTitleEnum values (live validation, spec 6.21.0, 2026-11-27; unchanged at 6.22.0)",
     "since": "6.21.0"
+  },
+  {
+    "schema": "KeyLogResponse",
+    "within": "log",
+    "property": "is_cached",
+    "change": "optional",
+    "evidence": "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    "since": "6.24.1"
+  },
+  {
+    "schema": "KeyLogResponse",
+    "within": "log",
+    "property": "parameters",
+    "change": "optional",
+    "evidence": "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    "since": "6.24.1"
+  },
+  {
+    "schema": "FactionCrimeRewardItem",
+    "property": "uids",
+    "change": "optional",
+    "evidence": "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    "since": "6.24.1"
+  },
+  {
+    "schema": "TornCityStatsResponse",
+    "within": "stats.communication",
+    "property": "mails_friends",
+    "change": "optional",
+    "evidence": "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
+    "since": "6.24.1"
+  },
+  {
+    "schema": "TornCityStatsResponse",
+    "within": "stats.communication",
+    "property": "mails_coworkers",
+    "change": "optional",
+    "evidence": "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
+    "since": "6.24.1"
+  },
+  {
+    "schema": "TornCityStatsResponse",
+    "within": "stats.communication",
+    "property": "mails_spouses",
+    "change": "optional",
+    "evidence": "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
+    "since": "6.24.1"
   }
 ] as const;

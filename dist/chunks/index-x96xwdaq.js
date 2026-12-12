@@ -69,7 +69,7 @@ var enumValues2 = {
   FactionTerritoryWarsCategoryEnum: ["finished", "ongoing"],
   FactionWarfareTypeEnum: ["ranked", "territory", "raid", "chain", "chainOngoing", "db"],
   ForumFeedTypeEnum: [1, 2, 3, 4, 5, 6, 7],
-  ForumSelectionNameVariant1: ["categories", "posts", "thread", "threads", "lookup", "timestamp"],
+  ForumSelectionNameVariant1: ["categories", "posts", "search", "thread", "threads", "lookup", "timestamp"],
   GetCompaniesListStriptagsParameter: ["true", "false"],
   GetCompaniesSearchFiltersParameterItemVariant1: ["recruiting", "notRecruiting"],
   GetCompanyEmployeesStriptagsParameter: ["true", "false"],
@@ -79,6 +79,7 @@ var enumValues2 = {
   GetFactionGenericCatParameterVariant1: ["all", "current"],
   GetFactionGenericCatParameterVariant2: ["all", "recruiting", "planning", "failure", "successful", "expired", "available", "completed"],
   GetFactionGenericFiltersParameter: ["created_at", "executed_at", "ready_at", "expired_at", "incoming", "outgoing"],
+  GetFactionGenericSortbyParameter: ["created_at", "executed_at", "ready_at", "expired_at"],
   GetFactionGenericSortParameter: ["DESC", "ASC"],
   GetFactionGenericStriptagsParameter: ["true", "false"],
   GetFactionMembersStriptagsParameter: ["true", "false"],
@@ -98,7 +99,9 @@ var enumValues2 = {
   GetMarketPointsHistorySortParameter: ["DESC", "ASC"],
   GetMarketPropertiesRentalSortParameter: ["DESC", "ASC"],
   GetMarketPropertiesSortParameter: ["DESC", "ASC"],
+  GetMyAttacksSimplifiedSortbyParameter: ["timestamp", "id"],
   GetMyAttacksSimplifiedSortParameter: ["DESC", "ASC"],
+  GetMyAttacksSortbyParameter: ["timestamp", "id"],
   GetMyAttacksSortParameter: ["DESC", "ASC"],
   GetMyAuctionHouseListingsSortParameter: ["DESC", "ASC"],
   GetMyBasicInformationStriptagsParameter: ["true", "false"],
@@ -111,7 +114,9 @@ var enumValues2 = {
   GetMyContactsListStriptagsParameter: ["true", "false"],
   GetMyDisplayCaseSortParameter: ["DESC", "ASC"],
   GetMyEventsStriptagsParameter: ["true", "false"],
+  GetMyFactionAttacksSimplifiedSortbyParameter: ["timestamp", "id"],
   GetMyFactionAttacksSimplifiedSortParameter: ["DESC", "ASC"],
+  GetMyFactionAttacksSortbyParameter: ["timestamp", "id"],
   GetMyFactionAttacksSortParameter: ["DESC", "ASC"],
   GetMyFactionBalanceCatParameter: ["all", "current"],
   GetMyFactionCompletedChainsSortParameter: ["DESC", "ASC"],
@@ -123,12 +128,15 @@ var enumValues2 = {
   GetMyFactionOrganizedCrimeHistoryStriptagsParameter: ["true", "false"],
   GetMyFactionOrganizedCrimesCatParameter: ["all", "recruiting", "planning", "failure", "successful", "expired", "available", "completed"],
   GetMyFactionOrganizedCrimesFiltersParameter: ["created_at", "executed_at", "ready_at", "expired_at"],
+  GetMyFactionOrganizedCrimesSortbyParameter: ["created_at", "executed_at", "ready_at", "expired_at"],
   GetMyFactionOrganizedCrimesSortParameter: ["DESC", "ASC"],
   GetMyFactionRaidsHistorySortParameter: ["DESC", "ASC"],
   GetMyFactionRankedWarsHistorySortParameter: ["DESC", "ASC"],
   GetMyFactionReportsSortParameter: ["DESC", "ASC"],
+  GetMyFactionRevivesSimplifiedSortbyParameter: ["timestamp", "id"],
   GetMyFactionRevivesSimplifiedSortParameter: ["DESC", "ASC"],
   GetMyFactionRevivesSimplifiedStriptagsParameter: ["true", "false"],
+  GetMyFactionRevivesSortbyParameter: ["timestamp", "id"],
   GetMyFactionRevivesSortParameter: ["DESC", "ASC"],
   GetMyFactionRevivesStriptagsParameter: ["true", "false"],
   GetMyFactionTerritoryWarsHistorySortParameter: ["DESC", "ASC"],
@@ -141,8 +149,10 @@ var enumValues2 = {
   GetMyPropertiesFiltersParameter: ["ownedByUser", "ownedBySpouse"],
   GetMyRacesSortParameter: ["DESC", "ASC"],
   GetMyReportsSortParameter: ["DESC", "ASC"],
+  GetMyRevivesSimplifiedSortbyParameter: ["timestamp", "id"],
   GetMyRevivesSimplifiedSortParameter: ["DESC", "ASC"],
   GetMyRevivesSimplifiedStriptagsParameter: ["true", "false"],
+  GetMyRevivesSortbyParameter: ["timestamp", "id"],
   GetMyRevivesSortParameter: ["DESC", "ASC"],
   GetMyRevivesStriptagsParameter: ["true", "false"],
   GetMyTradesSortParameter: ["DESC", "ASC"],
@@ -186,6 +196,7 @@ var enumValues2 = {
   JobPositionLawEnum: ["Law Student", "Paralegal", "Probate Lawyer", "Trial Lawyer", "Circuit Court Judge", "Federal Judge"],
   JobPositionMedicalEnum: ["Medical Student", "Houseman", "Senior Houseman", "GP", "Consultant", "Surgeon", "Brain Surgeon"],
   JobTypeEnum: ["Army", "Casino", "Education", "Grocer", "Law", "Medical"],
+  KeyLogParameterNameEnum: ["bonus", "cache", "cat", "cursor", "filters", "from", "id", "ids", "legacy", "limit", "log", "name", "nanostamp", "offset", "report", "sort", "sortby", "stat", "striptags", "stripTags", "target", "test", "timestamp", "to", "type"],
   KeySelectionNameVariant1: ["info", "log"],
   MarketAuctionHouseCategory: ["complete", "ongoing"],
   MarketSelectionNameVariant1: ["auctionhouse", "auctionhouselisting", "bazaar", "itemhistory", "itemmarket", "pointshistory", "pointsmarket", "properties", "rentals", "lookup", "timestamp"],
@@ -208,6 +219,8 @@ var enumValues2 = {
   RacingSelectionNameVariant1: ["cars", "carupgrades", "race", "races", "records", "tracks", "lookup", "timestamp"],
   ReportTypeEnum: ["mostwanted", "money", "stats", "references", "friendorfoe", "companyfinancials", "truelevel", "stockanalysis", "anonymousbounties", "investment"],
   ReviveSetting: ["Everyone", "Friends & faction", "No one", "Unknown"],
+  SearchForumPostsFiltersParameter: ["all", "titles", "original_posts", "replies", "polls"],
+  SearchForumPostsStriptagsParameter: ["true", "false"],
   ShopNameEnum: ["Arms Dealer", "General Store", "Black Market", "Big Al's Gun Shop", "Sally's Sweet Shop", "TC Clothing", "Bits 'n' Bobs", "Jewelry Store", "Super Store", "Docks", "Post Office", "Pharmacy", "Nikeh Sports", "Print Shop", "Recycling Center", "Cyber Force", "Pawn Shop"],
   TornFactionHofCategory: ["respect", "chains", "rank"],
   TornHeadlineImportance: ["normal", "urgent"],
@@ -298,9 +311,56 @@ var SPEC_OVERRIDES2 = [
     },
     evidence: "GET /v2/torn/{ids}/itemstats returns item names (e.g. 'Katana') in 'name', not TornItemStatTitleEnum values (live validation, spec 6.21.0, 2026-11-27; unchanged at 6.22.0)",
     since: "6.21.0"
+  },
+  {
+    schema: "KeyLogResponse",
+    within: "log",
+    property: "is_cached",
+    change: "optional",
+    evidence: "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    since: "6.24.1"
+  },
+  {
+    schema: "KeyLogResponse",
+    within: "log",
+    property: "parameters",
+    change: "optional",
+    evidence: "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    since: "6.24.1"
+  },
+  {
+    schema: "FactionCrimeRewardItem",
+    property: "uids",
+    change: "optional",
+    evidence: "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    since: "6.24.1"
+  },
+  {
+    schema: "TornCityStatsResponse",
+    within: "stats.communication",
+    property: "mails_friends",
+    change: "optional",
+    evidence: "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
+    since: "6.24.1"
+  },
+  {
+    schema: "TornCityStatsResponse",
+    within: "stats.communication",
+    property: "mails_coworkers",
+    change: "optional",
+    evidence: "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
+    since: "6.24.1"
+  },
+  {
+    schema: "TornCityStatsResponse",
+    within: "stats.communication",
+    property: "mails_spouses",
+    change: "optional",
+    evidence: "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
+    since: "6.24.1"
   }
 ];
 export { enumValues2, knownEnumValues2, isKnownEnumValue2, SPEC_OVERRIDES2 };
 
-//# debugId=200BF0188136066564756E2164756E21
-//# sourceMappingURL=index-g0ff1r12.js.map
+//# debugId=0F882D94A4F52C2364756E2164756E21
+//# sourceMappingURL=index-x96xwdaq.js.map

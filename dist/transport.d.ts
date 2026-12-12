@@ -10,6 +10,8 @@ export interface TransportRequest {
     apiVersion?: ApiVersion;
     timeoutMs?: number;
     signal?: AbortSignal;
+    /** Extra request headers set by the SDK (for example `X-Http-Status-Codes` on v2). Custom transports should send them. */
+    headers?: Record<string, string>;
 }
 export interface TransportResponse {
     status: number;

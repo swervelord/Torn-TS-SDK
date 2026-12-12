@@ -1719,7 +1719,8 @@ export const facadeManifest = {
       "timestamp",
       "categories",
       "lookup",
-      "posts"
+      "posts",
+      "search"
     ],
     "options": [
       "category_ids",
@@ -1762,6 +1763,13 @@ export const facadeManifest = {
         "idArgument": false
       },
       {
+        "method": "search",
+        "returnType": "ForumSearchResponse",
+        "selection": "search",
+        "alias": null,
+        "idArgument": false
+      },
+      {
         "method": "timestamp",
         "returnType": "TimestampResponse",
         "selection": "timestamp",
@@ -1785,6 +1793,10 @@ export const facadeManifest = {
       [
         "categoriesRaw",
         "categories"
+      ],
+      [
+        "searchRaw",
+        "search"
       ],
       [
         "lookupRaw",

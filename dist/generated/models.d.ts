@@ -1,6 +1,14 @@
 import type { Integer, JsonValue } from '../types.js';
 export type AmmoId = Integer;
 export type ApiError = (ErrorUnknown) | (ErrorKeyEmpty) | (ErrorIncorrectKey) | (ErrorWrongType) | (ErrorWrongFields) | (ErrorTooManyRequests) | (ErrorIncorrectId) | (ErrorIncorrectIdEntityRelation) | (ErrorIpBlocked) | (ErrorApiDisabled) | (ErrorKeyOwnerInFederalJail) | (ErrorKeyChangeCooldown) | (ErrorKeyReadError) | (ErrorKeyTemporaryDisabled) | (ErrorDailyReadLimitReached) | (ErrorLogUnavailable) | (ErrorAccessLevelTooLow) | (ErrorBackendError) | (ErrorApiKeyPaused) | (ErrorMustMigrateToCrimesV2) | (ErrorRaceNotFinished) | (ErrorIncorrectCategory) | (ErrorOnlyAvailableInApiV1) | (ErrorOnlyAvailableInApiV2) | (ErrorClosedTemporarily) | (ErrorInvalidStatRequested) | (ErrorOnlyCategoryOrStatsAllowed) | (ErrorMustMigrateToOrganizedCrimesV2) | (ErrorIncorrectLogId) | (ErrorCategorySelectionUnavailableForInteractionLogs) | (ErrorFileDoesNotExist) | (ErrorCityStatsCronFailed) | (ErrorEndpointClosedUntilAttackingPeriod) | (ErrorNoCompetitionAvailable);
+export type ApiError400 = (ErrorWrongFields) | (ErrorIncorrectCategory) | (ErrorOnlyAvailableInApiV1) | (ErrorOnlyAvailableInApiV2) | (ErrorInvalidStatRequested) | (ErrorOnlyCategoryOrStatsAllowed) | (ErrorIncorrectLogId) | (ErrorCategorySelectionUnavailableForInteractionLogs);
+export type ApiError401 = (ErrorKeyEmpty) | (ErrorIncorrectKey);
+export type ApiError403 = (ErrorIncorrectIdEntityRelation) | (ErrorIpBlocked) | (ErrorKeyOwnerInFederalJail) | (ErrorKeyTemporaryDisabled) | (ErrorLogUnavailable) | (ErrorAccessLevelTooLow) | (ErrorApiKeyPaused);
+export type ApiError404 = (ErrorWrongType) | (ErrorIncorrectId) | (ErrorFileDoesNotExist) | (ErrorCityStatsCronFailed) | (ErrorNoCompetitionAvailable);
+export type ApiError409 = (ErrorMustMigrateToCrimesV2) | (ErrorRaceNotFinished) | (ErrorMustMigrateToOrganizedCrimesV2) | (ErrorEndpointClosedUntilAttackingPeriod);
+export type ApiError429 = (ErrorTooManyRequests) | (ErrorKeyChangeCooldown) | (ErrorDailyReadLimitReached);
+export type ApiError500 = (ErrorUnknown) | (ErrorKeyReadError) | (ErrorBackendError);
+export type ApiError503 = (ErrorApiDisabled) | (ErrorClosedTemporarily);
 export type ApiFiltersAttacksRevivesEnum = "incoming" | "outgoing" | "idFilter" | (string & {});
 export type ApiKeyAccessTypeEnum = "Custom" | "Public Only" | "Minimal Access" | "Limited Access" | "Full Access" | (string & {});
 export type ApplicationStatusEnum = "accepted" | "declined" | "withdrawn" | "active" | (string & {});
@@ -699,6 +707,7 @@ export type FactionCrimeReward = {
 export type FactionCrimeRewardItem = {
     "id": ItemId;
     "quantity": Integer;
+    "uids"?: Array<ItemUid> | null;
 };
 export type FactionCrimeRewardPayout = {
     "type": FactionOrganizedCrimePayoutType; /** Total percentage split between all participants. */
@@ -1313,7 +1322,15 @@ export type ForumPostsResponse = {
     "posts": Array<ForumPost>;
     "_metadata": RequestMetadataWithLinks;
 };
-export type ForumSelectionName = ("categories" | "posts" | "thread" | "threads" | "lookup" | "timestamp" | (string & {})) | (string);
+export type ForumSearchPost = (ForumPost) & ({
+    "thread_title": string;
+    "forum_id": ForumId;
+});
+export type ForumSearchResponse = {
+    "search": Array<ForumSearchPost>;
+    "_metadata": RequestMetadataWithLinksAndTotal;
+};
+export type ForumSelectionName = ("categories" | "posts" | "search" | "thread" | "threads" | "lookup" | "timestamp" | (string & {})) | (string);
 export type ForumSubscribedThread = {
     "id": ForumThreadId;
     "forum_id": ForumId;
@@ -1465,6 +1482,7 @@ export type KeyInfoResponse = {
         };
     };
 };
+export type KeyLogParameterNameEnum = "bonus" | "cache" | "cat" | "cursor" | "filters" | "from" | "id" | "ids" | "legacy" | "limit" | "log" | "name" | "nanostamp" | "offset" | "report" | "sort" | "sortby" | "stat" | "striptags" | "stripTags" | "target" | "test" | "timestamp" | "to" | "type" | (string & {});
 export type KeyLogResponse = {
     "log": Array<{
         "timestamp": Integer;
@@ -1473,6 +1491,11 @@ export type KeyLogResponse = {
         "id": (Integer) | (string) | (null);
         "comment"?: (string) | (null) | null;
         "ip": string;
+        "parameters"?: Array<{
+            "name": KeyLogParameterNameEnum;
+            "value": string;
+        }> | null;
+        "is_cached"?: boolean | null;
     }>;
 };
 export type KeySelectionName = ("info" | "log" | (string & {})) | (string);
@@ -2629,11 +2652,11 @@ export type TornCityStatsResponse = {
             "messages": Integer;
             "total_messages": Integer; /** Replaced with 'mails_friends' field. Will be removed on 1st of January 2027. */
             "friends"?: Integer | null;
-            "mails_friends": Integer; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
+            "mails_friends"?: Integer | null; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
             "coworkers"?: Integer | null;
-            "mails_coworkers": Integer; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
+            "mails_coworkers"?: Integer | null; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
             "spouses"?: Integer | null;
-            "mails_spouses": Integer;
+            "mails_spouses"?: Integer | null;
             "mails_faction": Integer;
             "mails_total": Integer;
             "chats": Integer;
@@ -4609,6 +4632,7 @@ export type GetFactionGenericFromParameter = Integer;
 export type GetFactionGenericToParameter = Integer;
 export type GetFactionGenericCatParameter = ("all" | "current" | (string & {})) | ("all" | "recruiting" | "planning" | "failure" | "successful" | "expired" | "available" | "completed" | (string & {})) | (FactionNewsCategory) | (FactionRankedWarsCategoryEnum) | (FactionArmoryCategoryEnum) | (ReportTypeEnum) | (FactionWarfareTypeEnum) | (FactionTerritoryWarsCategoryEnum);
 export type GetFactionGenericStatParameter = FactionStatEnum;
+export type GetFactionGenericSortbyParameter = "created_at" | "executed_at" | "ready_at" | "expired_at" | (string & {});
 export type GetFactionGenericFiltersParameter = "created_at" | "executed_at" | "ready_at" | "expired_at" | "incoming" | "outgoing" | (string & {});
 export type GetFactionGenericStriptagsParameter = "true" | "false" | (string & {});
 export type GetFactionGenericSortParameter = "DESC" | "ASC" | (string & {});
@@ -4624,6 +4648,7 @@ export type GetFactionGenericParams = {
     "to"?: Integer | null;
     "cat"?: ("all" | "current" | (string & {})) | ("all" | "recruiting" | "planning" | "failure" | "successful" | "expired" | "available" | "completed" | (string & {})) | (FactionNewsCategory) | (FactionRankedWarsCategoryEnum) | (FactionArmoryCategoryEnum) | (ReportTypeEnum) | (FactionWarfareTypeEnum) | (FactionTerritoryWarsCategoryEnum) | null;
     "stat"?: FactionStatEnum | null;
+    "sortby"?: "created_at" | "executed_at" | "ready_at" | "expired_at" | (string & {}) | null;
     "filters"?: "created_at" | "executed_at" | "ready_at" | "expired_at" | "incoming" | "outgoing" | (string & {}) | null;
     "striptags"?: "true" | "false" | (string & {}) | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
@@ -4896,6 +4921,7 @@ export type GetMyFactionApplicationsParams = {
 };
 export type GetMyFactionApplicationsResponse = FactionApplicationsResponse;
 export type GetMyFactionAttacksFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyFactionAttacksSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyFactionAttacksLimitParameter = Integer;
 export type GetMyFactionAttacksSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyFactionAttacksToParameter = Integer;
@@ -4904,6 +4930,7 @@ export type GetMyFactionAttacksTimestampParameter = (Integer) | (string);
 export type GetMyFactionAttacksCommentParameter = string;
 export type GetMyFactionAttacksParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -4913,6 +4940,7 @@ export type GetMyFactionAttacksParams = {
 };
 export type GetMyFactionAttacksResponse = AttacksResponse;
 export type GetMyFactionAttacksSimplifiedFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyFactionAttacksSimplifiedSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyFactionAttacksSimplifiedLimitParameter = Integer;
 export type GetMyFactionAttacksSimplifiedSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyFactionAttacksSimplifiedToParameter = Integer;
@@ -4921,6 +4949,7 @@ export type GetMyFactionAttacksSimplifiedTimestampParameter = (Integer) | (strin
 export type GetMyFactionAttacksSimplifiedCommentParameter = string;
 export type GetMyFactionAttacksSimplifiedParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -4993,6 +5022,7 @@ export type GetMyFactionCrimeExpParams = {
 };
 export type GetMyFactionCrimeExpResponse = FactionCrimeExpResponse;
 export type GetMyFactionOrganizedCrimesCatParameter = "all" | "recruiting" | "planning" | "failure" | "successful" | "expired" | "available" | "completed" | (string & {});
+export type GetMyFactionOrganizedCrimesSortbyParameter = "created_at" | "executed_at" | "ready_at" | "expired_at" | (string & {});
 export type GetMyFactionOrganizedCrimesFiltersParameter = "created_at" | "executed_at" | "ready_at" | "expired_at" | (string & {});
 export type GetMyFactionOrganizedCrimesLimitParameter = Integer;
 export type GetMyFactionOrganizedCrimesOffsetParameter = Integer;
@@ -5003,6 +5033,7 @@ export type GetMyFactionOrganizedCrimesTimestampParameter = (Integer) | (string)
 export type GetMyFactionOrganizedCrimesCommentParameter = string;
 export type GetMyFactionOrganizedCrimesParams = {
     "cat"?: "all" | "recruiting" | "planning" | "failure" | "successful" | "expired" | "available" | "completed" | (string & {}) | null;
+    "sortby"?: "created_at" | "executed_at" | "ready_at" | "expired_at" | (string & {}) | null;
     "filters"?: "created_at" | "executed_at" | "ready_at" | "expired_at" | (string & {}) | null;
     "limit"?: Integer | null;
     "offset"?: Integer | null;
@@ -5148,6 +5179,7 @@ export type GetMyFactionReportsParams = {
 };
 export type GetMyFactionReportsResponse = ReportsResponse;
 export type GetMyFactionRevivesFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyFactionRevivesSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyFactionRevivesLimitParameter = Integer;
 export type GetMyFactionRevivesSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyFactionRevivesToParameter = Integer;
@@ -5157,6 +5189,7 @@ export type GetMyFactionRevivesTimestampParameter = (Integer) | (string);
 export type GetMyFactionRevivesCommentParameter = string;
 export type GetMyFactionRevivesParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -5167,6 +5200,7 @@ export type GetMyFactionRevivesParams = {
 };
 export type GetMyFactionRevivesResponse = RevivesResponse;
 export type GetMyFactionRevivesSimplifiedFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyFactionRevivesSimplifiedSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyFactionRevivesSimplifiedLimitParameter = Integer;
 export type GetMyFactionRevivesSimplifiedSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyFactionRevivesSimplifiedToParameter = Integer;
@@ -5176,6 +5210,7 @@ export type GetMyFactionRevivesSimplifiedTimestampParameter = (Integer) | (strin
 export type GetMyFactionRevivesSimplifiedCommentParameter = string;
 export type GetMyFactionRevivesSimplifiedParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -5377,9 +5412,13 @@ export type GetForumGenericResponse = {
         "threads": Integer;
     }> | null;
     "threads"?: Array<ForumThreadBase> | null;
-    "_metadata"?: RequestMetadataWithLinks | null;
+    "_metadata"?: {
+        "links": RequestLinks;
+        "total"?: Integer | null;
+    } | null;
     "thread"?: ForumThreadExtended | null;
     "posts"?: Array<ForumPost> | null;
+    "search"?: Array<ForumSearchPost> | null;
     "selections"?: Array<ForumSelectionName> | null;
     "timestamp"?: Integer | null;
 };
@@ -5442,6 +5481,25 @@ export type GetForumLookupParams = {
     "comment"?: string | null;
 };
 export type GetForumLookupResponse = ForumLookupResponse;
+export type SearchForumPostsNameParameter = string;
+export type SearchForumPostsTargetParameter = Integer;
+export type SearchForumPostsFiltersParameter = "all" | "titles" | "original_posts" | "replies" | "polls" | (string & {});
+export type SearchForumPostsCatParameter = ForumId;
+export type SearchForumPostsStriptagsParameter = "true" | "false" | (string & {});
+export type SearchForumPostsCursorParameter = string;
+export type SearchForumPostsTimestampParameter = (Integer) | (string);
+export type SearchForumPostsCommentParameter = string;
+export type SearchForumPostsParams = {
+    "name"?: string | null;
+    "target"?: Integer | null;
+    "filters"?: "all" | "titles" | "original_posts" | "replies" | "polls" | (string & {}) | null;
+    "cat"?: ForumId | null;
+    "striptags"?: "true" | "false" | (string & {}) | null;
+    "cursor"?: string | null;
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type SearchForumPostsResponse = ForumSearchResponse;
 export type GetForumAllThreadsLimitParameter = Integer;
 export type GetForumAllThreadsSortParameter = "DESC" | "ASC" | (string & {});
 export type GetForumAllThreadsFromParameter = Integer;
@@ -5514,6 +5572,11 @@ export type GetKeyGenericResponse = {
         "id": (Integer) | (string) | (null);
         "comment"?: (string) | (null) | null;
         "ip": string;
+        "parameters"?: Array<{
+            "name": KeyLogParameterNameEnum;
+            "value": string;
+        }> | null;
+        "is_cached"?: boolean | null;
     }> | null;
 };
 export type GetKeyInfoTimestampParameter = (Integer) | (string);
@@ -6049,11 +6112,11 @@ export type GetTornGenericResponse = {
             "messages": Integer;
             "total_messages": Integer; /** Replaced with 'mails_friends' field. Will be removed on 1st of January 2027. */
             "friends"?: Integer | null;
-            "mails_friends": Integer; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
+            "mails_friends"?: Integer | null; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
             "coworkers"?: Integer | null;
-            "mails_coworkers": Integer; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
+            "mails_coworkers"?: Integer | null; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
             "spouses"?: Integer | null;
-            "mails_spouses": Integer;
+            "mails_spouses"?: Integer | null;
             "mails_faction": Integer;
             "mails_total": Integer;
             "chats": Integer;
@@ -7027,6 +7090,7 @@ export type GetMyAmmoParams = {
 };
 export type GetMyAmmoResponse = UserAmmoResponse;
 export type GetMyAttacksFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyAttacksSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyAttacksLimitParameter = Integer;
 export type GetMyAttacksSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyAttacksToParameter = Integer;
@@ -7035,6 +7099,7 @@ export type GetMyAttacksTimestampParameter = (Integer) | (string);
 export type GetMyAttacksCommentParameter = string;
 export type GetMyAttacksParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -7044,6 +7109,7 @@ export type GetMyAttacksParams = {
 };
 export type GetMyAttacksResponse = AttacksResponse;
 export type GetMyAttacksSimplifiedFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyAttacksSimplifiedSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyAttacksSimplifiedLimitParameter = Integer;
 export type GetMyAttacksSimplifiedSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyAttacksSimplifiedToParameter = Integer;
@@ -7052,6 +7118,7 @@ export type GetMyAttacksSimplifiedTimestampParameter = (Integer) | (string);
 export type GetMyAttacksSimplifiedCommentParameter = string;
 export type GetMyAttacksSimplifiedParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -7592,6 +7659,7 @@ export type GetMyReportsParams = {
 };
 export type GetMyReportsResponse = ReportsResponse;
 export type GetMyRevivesFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyRevivesSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyRevivesLimitParameter = Integer;
 export type GetMyRevivesSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyRevivesToParameter = Integer;
@@ -7601,6 +7669,7 @@ export type GetMyRevivesTimestampParameter = (Integer) | (string);
 export type GetMyRevivesCommentParameter = string;
 export type GetMyRevivesParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -7611,6 +7680,7 @@ export type GetMyRevivesParams = {
 };
 export type GetMyRevivesResponse = RevivesResponse;
 export type GetMyRevivesSimplifiedFiltersParameter = Array<ApiFiltersAttacksRevivesEnum>;
+export type GetMyRevivesSimplifiedSortbyParameter = "timestamp" | "id" | (string & {});
 export type GetMyRevivesSimplifiedLimitParameter = Integer;
 export type GetMyRevivesSimplifiedSortParameter = "DESC" | "ASC" | (string & {});
 export type GetMyRevivesSimplifiedToParameter = Integer;
@@ -7620,6 +7690,7 @@ export type GetMyRevivesSimplifiedTimestampParameter = (Integer) | (string);
 export type GetMyRevivesSimplifiedCommentParameter = string;
 export type GetMyRevivesSimplifiedParams = {
     "filters"?: Array<ApiFiltersAttacksRevivesEnum> | null;
+    "sortby"?: "timestamp" | "id" | (string & {}) | null;
     "limit"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "to"?: Integer | null;
@@ -7924,7 +7995,7 @@ export type ForumCategoriesResponseCategoriesItem = {
     "acronym": string;
     "threads": Integer;
 };
-export type ForumSelectionNameVariant1 = "categories" | "posts" | "thread" | "threads" | "lookup" | "timestamp" | (string & {});
+export type ForumSelectionNameVariant1 = "categories" | "posts" | "search" | "thread" | "threads" | "lookup" | "timestamp" | (string & {});
 export type GetCompaniesSearchFiltersParameterItem = ("recruiting" | "notRecruiting" | (string & {})) | (string);
 export type GetCompaniesSearchFiltersParameterItemVariant1 = "recruiting" | "notRecruiting" | (string & {});
 export type GetCompanyGenericResponseEmployees = (Array<(CompanyEmployee) | (CompanyEmployeeExtended) | (CompanyEmployeeFull)>) | (Array<CompanyEmployee>);
@@ -8032,6 +8103,10 @@ export type GetForumGenericResponseCategoriesItem = {
     "acronym": string;
     "threads": Integer;
 };
+export type GetForumGenericResponseMetadata = {
+    "links": RequestLinks;
+    "total"?: Integer | null;
+};
 export type GetKeyGenericResponseInfo = {
     "selections": {
         "company": Array<string>;
@@ -8101,8 +8176,17 @@ export type GetKeyGenericResponseLogItem = {
     "id": (Integer) | (string) | (null);
     "comment"?: (string) | (null) | null;
     "ip": string;
+    "parameters"?: Array<{
+        "name": KeyLogParameterNameEnum;
+        "value": string;
+    }> | null;
+    "is_cached"?: boolean | null;
 };
 export type GetKeyGenericResponseLogItemId = (Integer) | (string);
+export type GetKeyGenericResponseLogItemParametersItem = {
+    "name": KeyLogParameterNameEnum;
+    "value": string;
+};
 export type GetMarketGenericResponseBazaar = (BazaarWeekly) | (BazaarSpecialized);
 export type GetMarketGenericResponseMetadata = {
     "links": RequestLinks;
@@ -8257,11 +8341,11 @@ export type GetTornGenericResponseStats = {
         "messages": Integer;
         "total_messages": Integer; /** Replaced with 'mails_friends' field. Will be removed on 1st of January 2027. */
         "friends"?: Integer | null;
-        "mails_friends": Integer; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
+        "mails_friends"?: Integer | null; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
         "coworkers"?: Integer | null;
-        "mails_coworkers": Integer; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
+        "mails_coworkers"?: Integer | null; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
         "spouses"?: Integer | null;
-        "mails_spouses": Integer;
+        "mails_spouses"?: Integer | null;
         "mails_faction": Integer;
         "mails_total": Integer;
         "chats": Integer;
@@ -8312,11 +8396,11 @@ export type GetTornGenericResponseStatsCommunication = {
     "messages": Integer;
     "total_messages": Integer; /** Replaced with 'mails_friends' field. Will be removed on 1st of January 2027. */
     "friends"?: Integer | null;
-    "mails_friends": Integer; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
+    "mails_friends"?: Integer | null; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
     "coworkers"?: Integer | null;
-    "mails_coworkers": Integer; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
+    "mails_coworkers"?: Integer | null; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
     "spouses"?: Integer | null;
-    "mails_spouses": Integer;
+    "mails_spouses"?: Integer | null;
     "mails_faction": Integer;
     "mails_total": Integer;
     "chats": Integer;
@@ -8852,8 +8936,17 @@ export type KeyLogResponseLogItem = {
     "id": (Integer) | (string) | (null);
     "comment"?: (string) | (null) | null;
     "ip": string;
+    "parameters"?: Array<{
+        "name": KeyLogParameterNameEnum;
+        "value": string;
+    }> | null;
+    "is_cached"?: boolean | null;
 };
 export type KeyLogResponseLogItemId = (Integer) | (string);
+export type KeyLogResponseLogItemParametersItem = {
+    "name": KeyLogParameterNameEnum;
+    "value": string;
+};
 export type KeySelectionNameVariant1 = "info" | "log" | (string & {});
 export type MarketPropertyDetailsListingsItem = {
     "happy": Integer;
@@ -9947,11 +10040,11 @@ export type TornCityStatsResponseStats = {
         "messages": Integer;
         "total_messages": Integer; /** Replaced with 'mails_friends' field. Will be removed on 1st of January 2027. */
         "friends"?: Integer | null;
-        "mails_friends": Integer; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
+        "mails_friends"?: Integer | null; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
         "coworkers"?: Integer | null;
-        "mails_coworkers": Integer; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
+        "mails_coworkers"?: Integer | null; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
         "spouses"?: Integer | null;
-        "mails_spouses": Integer;
+        "mails_spouses"?: Integer | null;
         "mails_faction": Integer;
         "mails_total": Integer;
         "chats": Integer;
@@ -10002,11 +10095,11 @@ export type TornCityStatsResponseStatsCommunication = {
     "messages": Integer;
     "total_messages": Integer; /** Replaced with 'mails_friends' field. Will be removed on 1st of January 2027. */
     "friends"?: Integer | null;
-    "mails_friends": Integer; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
+    "mails_friends"?: Integer | null; /** Replaced with 'mails_coworkers' field. Will be removed on 1st of January 2027. */
     "coworkers"?: Integer | null;
-    "mails_coworkers": Integer; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
+    "mails_coworkers"?: Integer | null; /** Replaced with 'mails_spouses' field. Will be removed on 1st of January 2027. */
     "spouses"?: Integer | null;
-    "mails_spouses": Integer;
+    "mails_spouses"?: Integer | null;
     "mails_faction": Integer;
     "mails_total": Integer;
     "chats": Integer;

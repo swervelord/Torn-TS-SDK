@@ -155,6 +155,8 @@ export declare class OpenApi {
     getForumCategories(params?: M.GetForumCategoriesParams, options?: ExecutionOptions): Promise<M.GetForumCategoriesResponse>;
     /** Get all available forum selections. Requires public access key. Required key access: public. `GET /forum/lookup` */
     getForumLookup(params?: M.GetForumLookupParams, options?: ExecutionOptions): Promise<M.GetForumLookupResponse>;
+    /** Search forum posts. Requires public access key. Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. This selection is standalone and cannot be used together with other selections. Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. The 'target' parameter limits the search to posts of one player ID. The 'cat' parameter limits the search to one forum category ID. Examples: * `name=test` - posts containing 'test'. * `name=test&target=1` - posts by player 1 containing 'test'. * `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title. * `name=+test -bug` - posts containing 'test' but not 'bug'. * `name="test server"` - posts containing the exact phrase 'test server'. Required key access: public. `GET /forum/search` */
+    searchForumPosts(params?: M.SearchForumPostsParams, options?: ExecutionOptions): Promise<M.SearchForumPostsResponse>;
     /** Get threads across all forum categories. Requires public access key. Required key access: public. `GET /forum/threads` */
     getForumAllThreads(params?: M.GetForumAllThreadsParams, options?: ExecutionOptions): Promise<M.GetForumAllThreadsResponse>;
     /** Get current server time. Requires public access key. Required key access: public. `GET /forum/timestamp` */
@@ -481,7 +483,7 @@ export declare class OpenApi {
     getMyRevives(params?: M.GetMyRevivesParams, options?: ExecutionOptions): Promise<M.GetMyRevivesResponse>;
     /** Get your simplified revives. Requires minimal access key. Required key access: minimal. `GET /user/revivesFull` */
     getMyRevivesSimplified(params?: M.GetMyRevivesSimplifiedParams, options?: ExecutionOptions): Promise<M.GetMyRevivesSimplifiedResponse>;
-    /** Search users by name or other criteria. Requires public access key. This selection is standalone and cannot be used together with other selections. It's always limited to return just 25 records. Required key access: public. `GET /user/search` */
+    /** Search users by name or other criteria. Requires public access key. This selection is standalone and cannot be used together with other selections. It's always limited to return just 25 records. Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. Required key access: public. `GET /user/search` */
     getUsersSearch(params?: M.GetUsersSearchParams, options?: ExecutionOptions): Promise<M.GetUsersSearchResponse>;
     /** Get your skills. Requires minimal access key. Required key access: minimal. `GET /user/skills` */
     getMySkills(params?: M.GetMySkillsParams, options?: ExecutionOptions): Promise<M.GetMySkillsResponse>;

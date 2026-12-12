@@ -24,6 +24,8 @@ export interface RecordedRequest {
     /** Path relative to the API base, e.g. `/v2/user` or `/user/`. */
     path: string;
     query: Record<string, string>;
+    /** Extra request headers the SDK set (never the Authorization header). */
+    headers?: Record<string, string>;
     /** Full URL without any key. */
     url: string;
     /**
