@@ -1436,7 +1436,7 @@
         },
         {
           "method": "news",
-          "returnType": "NewsResponse",
+          "returnType": "FactionNewsResponse",
           "selection": "news",
           "alias": null,
           "idArgument": false

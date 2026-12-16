@@ -12,6 +12,7 @@ export interface SelectionModelMap {
     "basic": Generated.UserBasicResponse;
     "battlestats": Generated.UserBattleStatsResponse;
     "bazaar": Generated.UserBazaarResponse;
+    "bloodtype": Generated.UserBloodTypeResponse;
     "bounties": Generated.UserBountiesResponse;
     "calendar": Generated.UserCalendarResponse;
     "casino": Generated.UserCasinoResponse;
@@ -59,11 +60,13 @@ export interface SelectionModelMap {
     "organizedcrimes": Generated.UserOrganizedCrimesResponse;
     "perks": Generated.UserPerksResponse;
     "personalstats": Generated.UserPersonalStatsResponse;
+    "playerlists": Generated.UserPlayerListsResponse;
     "profile": Generated.UserProfileResponse;
     "properties": Generated.UserPropertiesResponse;
     "property": Generated.UserPropertyResponse;
     "races": Generated.UserRacesResponse;
     "racingrecords": Generated.UserRacingRecordsResponse;
+    "referrals": Generated.UserReferralsResponse;
     "refills": Generated.UserRefillsResponse;
     "reports": Generated.ReportsResponse;
     "revives": Generated.RevivesResponse;
@@ -85,6 +88,7 @@ export interface SelectionModelMap {
     "applications": Generated.CompanyApplicationsResponse;
     "companies": Generated.CompaniesResponse;
     "employees": Manual.CompanyEmployeesBundle;
+    "incomechart": Generated.CompanyIncomeChartResponse;
     "lookup": Generated.CompanyLookupResponse;
     "news": Generated.NewsResponse;
     "profile": Manual.CompanyProfileBundle;
@@ -118,7 +122,7 @@ export interface SelectionModelMap {
     "lookup": Generated.FactionLookupResponse;
     "medical": Manual.FactionMedicalBundle;
     "members": Generated.FactionMembersResponse;
-    "news": Generated.NewsResponse;
+    "news": Generated.FactionNewsResponse;
     "ochistory": Generated.FactionOcHistoryResponse;
     "positions": Generated.FactionPositionsResponse;
     "rackets": Generated.FactionRacketsResponse;
@@ -210,6 +214,7 @@ export interface SelectionModelMap {
     "hof": Generated.TornHofResponse;
     "honors": Generated.TornHonorsResponse;
     "itemammo": Generated.TornItemAmmoResponse;
+    "itembonuses": Generated.TornItemBonusesResponse;
     "itemdetails": Generated.TornItemDetailsResponse;
     "itemmods": Generated.TornItemModsResponse;
     "items": Generated.TornItemsResponse;
@@ -297,6 +302,13 @@ export const selectionModelDefinitions = {
       "inputRoots": [
         "bazaar",
         "_metadata"
+      ]
+    },
+    "bloodtype": {
+      "model": "UserBloodTypeResponse",
+      "manual": false,
+      "inputRoots": [
+        "bloodtype"
       ]
     },
     "bounties": {
@@ -638,6 +650,14 @@ export const selectionModelDefinitions = {
       "manual": false,
       "inputRoots": []
     },
+    "playerlists": {
+      "model": "UserPlayerListsResponse",
+      "manual": false,
+      "inputRoots": [
+        "playerlists",
+        "_metadata"
+      ]
+    },
     "profile": {
       "model": "UserProfileResponse",
       "manual": false,
@@ -673,6 +693,14 @@ export const selectionModelDefinitions = {
       "manual": false,
       "inputRoots": [
         "racingrecords"
+      ]
+    },
+    "referrals": {
+      "model": "UserReferralsResponse",
+      "manual": false,
+      "inputRoots": [
+        "referrals",
+        "_metadata"
       ]
     },
     "refills": {
@@ -818,6 +846,13 @@ export const selectionModelDefinitions = {
       "inputRoots": [
         "company_employees",
         "employees"
+      ]
+    },
+    "incomechart": {
+      "model": "CompanyIncomeChartResponse",
+      "manual": false,
+      "inputRoots": [
+        "incomechart"
       ]
     },
     "lookup": {
@@ -1049,7 +1084,7 @@ export const selectionModelDefinitions = {
       ]
     },
     "news": {
-      "model": "NewsResponse",
+      "model": "FactionNewsResponse",
       "manual": false,
       "inputRoots": [
         "news",
@@ -1656,6 +1691,13 @@ export const selectionModelDefinitions = {
       "manual": false,
       "inputRoots": [
         "itemammo"
+      ]
+    },
+    "itembonuses": {
+      "model": "TornItemBonusesResponse",
+      "manual": false,
+      "inputRoots": [
+        "itembonuses"
       ]
     },
     "itemdetails": {

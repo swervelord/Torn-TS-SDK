@@ -1,3 +1,4 @@
+import type { TornItemBonusesResponse } from "../generated/models.ts";
 import type { TornHalloweenResponse, TornHeadlinesResponse, TornRankedWarTemplatesResponse } from "../generated/models.ts";
 import type { AttackLogResponse, TimestampResponse, TornBountiesResponse, TornCalendarResponse, TornCrimesResponse, TornEducationResponse, TornEliminationTeamPlayersResponse, TornEliminationTeamsResponse, TornFactionHofResponse, TornFactionTreeResponse, TornHofResponse, TornHonorsResponse, TornItemAmmoResponse, TornItemModsResponse, TornItemsResponse, TornLogCategoriesResponse, TornLogTypesResponse, TornLookupResponse, TornMedalsResponse, TornMeritsResponse, TornOrganizedCrimeResponse, TornProperties, TornSubcrimesResponse, TornTerritoriesResponse } from "../generated/models.ts";
 import type { TornClient } from "../client.ts";
@@ -9,7 +10,7 @@ import type { TornBankResponse, TornCardsResponse, TornCityShopsResponse, TornCi
 export { TornOptions } from "./options.ts";
 
 export class TornApi extends ResourceApi<TornOptions, "torn"> {
-  static readonly SUPPORTED_SELECTIONS = ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"] as const;
+  static readonly SUPPORTED_SELECTIONS = ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "itembonuses", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"] as const;
   constructor(client: TornClient<HttpTransport>) { super(client, "torn", TornApi.SUPPORTED_SELECTIONS, () => new TornOptions()); }
   /** Halloween basket data from API v2. */
   async halloween(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<TornHalloweenResponse> {
@@ -34,6 +35,10 @@ export class TornApi extends ResourceApi<TornOptions, "torn"> {
   }
   async items(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<TornItemsResponse> {
     return this.executeTyped<TornItemsResponse>("items", options, "TornItemsResponse", false);
+  }
+  /** Typed helper for `torn.itembonuses` (Public key). Without ids it lists every weapon and armor bonus. */
+  async itembonuses(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<TornItemBonusesResponse> {
+    return this.executeTyped<TornItemBonusesResponse>("itembonuses", options, "TornItemBonusesResponse", false);
   }
   async honors(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<TornHonorsResponse> {
     return this.executeTyped<TornHonorsResponse>("honors", options, "TornHonorsResponse", false);
@@ -185,6 +190,7 @@ export class TornApi extends ResourceApi<TornOptions, "torn"> {
   bountiesRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("bounties", options); }
   cardsRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("cards", options); }
   calendarRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("calendar", options); }
+  itembonusesRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("itembonuses", options); }
   honorsRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("honors", options); }
   hofRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("hof", options); }
   itemammoRaw(options: OptionsOrId<TornOptions> = new TornOptions()): Promise<RawSelectionBundle> { return this.rawSelection("itemammo", options); }

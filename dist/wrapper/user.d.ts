@@ -1,3 +1,6 @@
+import type { UserReferralsResponse } from "../generated/models.js";
+import type { UserPlayerListsResponse } from "../generated/models.js";
+import type { UserBloodTypeResponse } from "../generated/models.js";
 import type { UserAuctionHouseResponse, UserBazaarResponse, UserCriminalRecordResponse, UserDisplayResponse, UserHalloweenResponse, UserHonorsCategory, UserHonorsDetailedResponse, UserMedalsCategory, UserMedalsDetailedResponse, UserTravelInventoryResponse } from "../generated/models.js";
 import type { AttacksFullResponse, AttacksResponse, ReportsResponse, RevivesFullResponse, RevivesResponse, TimestampResponse, UserAmmoResponse, UserBarsResponse, UserBasicResponse, UserBattleStatsResponse, UserBountiesResponse, UserCalendarResponse, UserCasinoResponse, UserCompetitionResponse, UserCooldownsResponse, UserCrimesResponse, UserDiscordResponse, UserEducationResponse, UserEnlistedCarsResponse, UserEquipmentResponse, UserEventsResponse, UserFactionResponse, UserForumFeedResponse, UserForumFriendsResponse, UserForumPostsResponse, UserForumSubscribedThreadsResponse, UserForumThreadsResponse, UserHofResponse, UserHonorsResponse, UserIconsResponse, UserInventoryResponse, UserItemMarketResponse, UserItemModsResponse, UserJobPointsResponse, UserJobRanksResponse, UserJobResponse, UserListResponse, UserLogsResponse, UserLookupResponse, UserMedalsResponse, UserMeritsResponse, UserMessagesResponse, UserMissionsResponse, UserMoneyResponse, UserNewEventsResponse, UserNewMessagesResponse, UserNotificationsResponse, UserOrganizedCrimeResponse, UserPersonalStatsResponse, UserProfileResponse, UserPropertiesResponse, UserPropertyResponse, UserRacesResponse, UserRacingRecordsResponse, UserRefillsResponse, UserSkillsResponse, UserStocksResponse, UserTradeResponse, UserTradesResponse, UserTravelResponse, UserWeaponExpResponse, UserWorkStatsResponse } from "../generated/models.js";
 import type { TornClient } from "../client.js";
@@ -7,7 +10,7 @@ import { UserOptions } from "./options.js";
 import type { UserGymResponse, UserNetworthResponse, UserOrganizedCrimesResponse, UserPerksResponse, UserSearchResponse, UserVirusResponse } from "../generated/models.js";
 export { UserOptions } from "./options.js";
 export declare class UserApi extends ResourceApi<UserOptions, "user"> {
-    static readonly SUPPORTED_SELECTIONS: readonly ["revivesFull", "search", "virus", "organizedcrimes", "snapshot", "ammo", "attacks", "attacksfull", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "hof", "honors", "icons", "inventory", "itemmods", "itemmod", "itemmarket", "job", "jobpoints", "jobranks", "list", "log", "lookup", "medals", "merits", "messages", "missions", "money", "newevents", "networth", "newmessages", "notifications", "organizedcrime", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "timestamp", "trade", "trades", "travel", "weaponexp", "workstats", "halloween", "travelinventory", "auctionhouse"];
+    static readonly SUPPORTED_SELECTIONS: readonly ["revivesFull", "search", "virus", "organizedcrimes", "snapshot", "ammo", "attacks", "attacksfull", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "hof", "honors", "icons", "inventory", "itemmods", "itemmod", "itemmarket", "job", "jobpoints", "jobranks", "bloodtype", "playerlists", "referrals", "list", "log", "lookup", "medals", "merits", "messages", "missions", "money", "newevents", "networth", "newmessages", "notifications", "organizedcrime", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "timestamp", "trade", "trades", "travel", "weaponexp", "workstats", "halloween", "travelinventory", "auctionhouse"];
     constructor(client: TornClient<HttpTransport>);
     /** Halloween basket data from API v2. Requires a Minimal access key. */
     halloween(options?: OptionsOrId<UserOptions>): Promise<UserHalloweenResponse>;
@@ -47,6 +50,12 @@ export declare class UserApi extends ResourceApi<UserOptions, "user"> {
     enlistedcars(options?: OptionsOrId<UserOptions>): Promise<UserEnlistedCarsResponse>;
     job(options?: OptionsOrId<UserOptions>): Promise<UserJobResponse>;
     jobpoints(options?: OptionsOrId<UserOptions>): Promise<UserJobPointsResponse>;
+    /** Typed helper for `user.bloodtype` (Minimal key). `bloodtype` is null until the user has withdrawn blood. */
+    bloodtype(options?: OptionsOrId<UserOptions>): Promise<UserBloodTypeResponse>;
+    /** Typed helper for `user.playerlists` (Limited key). Set `cat` to `friends`, `enemies`, `targets`, `ignored` or `ignoredby`. */
+    playerlists(options?: OptionsOrId<UserOptions>): Promise<UserPlayerListsResponse>;
+    /** Typed helper for `user.referrals` (Minimal key), sorted by level, highest first. */
+    referrals(options?: OptionsOrId<UserOptions>): Promise<UserReferralsResponse>;
     jobranks(options?: OptionsOrId<UserOptions>): Promise<UserJobRanksResponse>;
     refills(options?: OptionsOrId<UserOptions>): Promise<UserRefillsResponse>;
     skills(options?: OptionsOrId<UserOptions>): Promise<UserSkillsResponse>;
@@ -96,6 +105,7 @@ export declare class UserApi extends ResourceApi<UserOptions, "user"> {
     bazaar(options?: OptionsOrId<UserOptions>): Promise<UserBazaarResponse>;
     reports(options?: OptionsOrId<UserOptions>): Promise<ReportsResponse>;
     crimes(options?: OptionsOrId<UserOptions>): Promise<UserCrimesResponse>;
+    /** Torn replaced this selection with `playerlists` and removes it on June 1, 2027. */
     list(options?: OptionsOrId<UserOptions>): Promise<UserListResponse>;
     log(options?: OptionsOrId<UserOptions>): Promise<UserLogsResponse>;
     networth(options?: OptionsOrId<UserOptions>): Promise<UserNetworthResponse>;
@@ -114,6 +124,9 @@ export declare class UserApi extends ResourceApi<UserOptions, "user"> {
     listRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
     logRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
     jobpointsRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
+    bloodtypeRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
+    playerlistsRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
+    referralsRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
     jobranksRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
     meritsRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;
     messagesRaw(options?: OptionsOrId<UserOptions>): Promise<RawSelectionBundle>;

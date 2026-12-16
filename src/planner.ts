@@ -160,7 +160,9 @@ export class RequestPlanner {
   }
   private generic(resource: string, caps: ResourceCapabilities, request: PlanRequestData, selections: string[], strategy: PlannedRequest['strategy'], extra: Set<string> = new Set()): PlannedRequest {
     if (caps.generic_path === undefined || caps.generic_path === null) failure('MissingGenericEndpoint', { resource });
-    const allowed = new Set([...(caps.generic_parameters ?? []).map(item => item.name), ...extra]);
+    // The generic endpoint also honors filters that only a selection's own endpoint documents (`nanostamp` on user/log and faction/news).
+    const own = (caps.selections ?? []).filter(item => selections.includes(item.name)).flatMap(item => item.query_parameters ?? []);
+    const allowed = new Set([...(caps.generic_parameters ?? []).map(item => item.name), ...own, ...extra]);
     const query = this.filters(request, allowed);
     const legacy = uniqueSelections(request.legacySelections ?? []);
     if (legacy.length && allowed.has('legacy')) query.legacy = legacy.join(',');

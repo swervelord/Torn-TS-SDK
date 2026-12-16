@@ -17,6 +17,8 @@ export declare class OpenApi {
     getMyCompanyApplications(params?: M.GetMyCompanyApplicationsParams, options?: ExecutionOptions): Promise<M.GetMyCompanyApplicationsResponse>;
     /** Get my company's employees. Requires public access key. When using Limited, Custom or Full access API keys, the response will be: * for director: CompanyEmployeeFull * for employee: CompanyEmployeeExtended * anyone else: CompanyEmployee. Required key access: public. `GET /company/employees` */
     getMyCompanyEmployees(params?: M.GetMyCompanyEmployeesParams, options?: ExecutionOptions): Promise<M.GetMyCompanyEmployeesResponse>;
+    /** Get your company's income chart. Requires limited access key. Only available to the company director. Returns the income of the last month by default, or the full history of the company with the 'full' category. The totals cover the returned days. Required key access: limited. `GET /company/incomechart` */
+    getMyCompanyIncomeChart(params?: M.GetMyCompanyIncomeChartParams, options?: ExecutionOptions): Promise<M.GetMyCompanyIncomeChartResponse>;
     /** Requires public access key. Required key access: public. `GET /company/lookup` */
     getCompanyLookup(params?: M.GetCompanyLookupParams, options?: ExecutionOptions): Promise<M.GetCompanyLookupResponse>;
     /** Get your company's news details. Requires limited access key. Required key access: limited. `GET /company/news` */
@@ -99,7 +101,7 @@ export declare class OpenApi {
     getFactionLookup(params?: M.GetFactionLookupParams, options?: ExecutionOptions): Promise<M.GetFactionLookupResponse>;
     /** Get a list of your faction's members. Requires public access key. The 'revive_setting' value will be populated (not Unknown) if you have faction permissions (with custom, limited or full access keys), otherwise it will be set as 'Unknown'. Required key access: public. `GET /faction/members` */
     getMyFactionMembers(params?: M.GetMyFactionMembersParams, options?: ExecutionOptions): Promise<M.GetMyFactionMembersResponse>;
-    /** Get your faction's news details. Requires minimal access key with faction API access permissions. It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys. Required key access: minimal. `GET /faction/news` */
+    /** Get your faction's news details. Requires minimal access key with faction API access permissions. It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys. Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending. Required key access: minimal. `GET /faction/news` */
     getMyFactionNews(params: M.GetMyFactionNewsParams, options?: ExecutionOptions): Promise<M.GetMyFactionNewsResponse>;
     /** Get your faction's positions details. Requires minimal access key with faction API access permissions. Required key access: minimal. `GET /faction/positions` */
     getMyFactionPositions(params?: M.GetMyFactionPositionsParams, options?: ExecutionOptions): Promise<M.GetMyFactionPositionsResponse>;
@@ -215,7 +217,7 @@ export declare class OpenApi {
     getRacingCarUpgrades(params?: M.GetRacingCarUpgradesParams, options?: ExecutionOptions): Promise<M.GetRacingCarUpgradesResponse>;
     /** Get all available racing selections. Requires public access key. Required key access: public. `GET /racing/lookup` */
     getRacingLookup(params?: M.GetRacingLookupParams, options?: ExecutionOptions): Promise<M.GetRacingLookupResponse>;
-    /** Get races. Requires public access key. Returns a list of races, ordered by race start timestamp. The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category. Required key access: public. `GET /racing/races` */
+    /** Get races. Requires public access key. Returns a list of races, ordered by race start timestamp. Official races are only listed once they have started. The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category. Required key access: public. `GET /racing/races` */
     getRacingRaces(params?: M.GetRacingRacesParams, options?: ExecutionOptions): Promise<M.GetRacingRacesResponse>;
     /** Get current server time. Requires public access key. Required key access: public. `GET /racing/timestamp` */
     getRacingTimestamp(params?: M.GetRacingTimestampParams, options?: ExecutionOptions): Promise<M.GetRacingTimestampResponse>;
@@ -229,6 +231,8 @@ export declare class OpenApi {
     getTornEliminationTeam(params: M.GetTornEliminationTeamParams, options?: ExecutionOptions): Promise<M.GetTornEliminationTeamResponse>;
     /** Get specific honors. Requires public access key. Required key access: public. `GET /torn/{ids}/honors` */
     getTornHonorsSpecific(params: M.GetTornHonorsSpecificParams, options?: ExecutionOptions): Promise<M.GetTornHonorsSpecificResponse>;
+    /** Get information about specific weapon and armor bonuses. Requires public key. For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it. For armor bonuses, 'items' lists the armor pieces that have the bonus. Required key access: public. `GET /torn/{ids}/itembonuses` */
+    getTornItemBonusesSpecific(params: M.GetTornItemBonusesSpecificParams, options?: ExecutionOptions): Promise<M.GetTornItemBonusesSpecificResponse>;
     /** Get details for specific item(s). Requires public key. Required key access: public. `GET /torn/{ids}/itemdetails` */
     getTornItemDetails(params: M.GetTornItemDetailsParams, options?: ExecutionOptions): Promise<M.GetTornItemDetailsResponse>;
     /** Get information about items. Requires public key. Details are always populated when available. Required key access: public. `GET /torn/{ids}/items` */
@@ -241,7 +245,7 @@ export declare class OpenApi {
     getTornLogTypesSpecific(params: M.GetTornLogTypesSpecificParams, options?: ExecutionOptions): Promise<M.GetTornLogTypesSpecificResponse>;
     /** Get stock information for a specific shop. Requires public access key. Required key access: public. `GET /torn/{shopId}/cityshops` */
     getTornCityShopSpecific(params: M.GetTornCityShopSpecificParams, options?: ExecutionOptions): Promise<M.GetTornCityShopSpecificResponse>;
-    /** Get specific stock with chart history. Requires public access key. Required key access: public. `GET /torn/{stockId}/stocks` */
+    /** Get specific stock with chart history. Requires public access key. The 'cat' parameter selects the period of 'chart.history', which is the last hour by default. Required key access: public. `GET /torn/{stockId}/stocks` */
     getSpecificTornStock(params: M.GetSpecificTornStockParams, options?: ExecutionOptions): Promise<M.GetSpecificTornStockResponse>;
     /** Get specific company details. Requires public access key. Required key access: public. `GET /torn/{typeId}/companies` */
     getTornCompaniesSpecific(params: M.GetTornCompaniesSpecificParams, options?: ExecutionOptions): Promise<M.GetTornCompaniesSpecificResponse>;
@@ -281,6 +285,8 @@ export declare class OpenApi {
     getTornHonors(params?: M.GetTornHonorsParams, options?: ExecutionOptions): Promise<M.GetTornHonorsResponse>;
     /** Get information about ammo. Requires public key. Required key access: public. `GET /torn/itemammo` */
     getTornItemAmmo(params?: M.GetTornItemAmmoParams, options?: ExecutionOptions): Promise<M.GetTornItemAmmoResponse>;
+    /** Get information about weapon and armor bonuses. Requires public key. For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it. For armor bonuses, 'items' lists the armor pieces that have the bonus. Required key access: public. `GET /torn/itembonuses` */
+    getTornItemBonuses(params?: M.GetTornItemBonusesParams, options?: ExecutionOptions): Promise<M.GetTornItemBonusesResponse>;
     /** Get information about weapon upgrades. Requires public key. Required key access: public. `GET /torn/itemmods` */
     getTornItemMods(params?: M.GetTornItemModsParams, options?: ExecutionOptions): Promise<M.GetTornItemModsResponse>;
     /** Get information about items. Requires public key. Default category is 'All'. Details are not populated when requesting the category 'All'. Required key access: public. `GET /torn/items` */
@@ -375,6 +381,8 @@ export declare class OpenApi {
     getMyBattlestats(params?: M.GetMyBattlestatsParams, options?: ExecutionOptions): Promise<M.GetMyBattlestatsResponse>;
     /** Get your bazaar. Requires Limited, Full or Custom key with sensitive data enabled. Item details are included only for the Primary, Secondary, Melee and Defensive categories. The All category returns every item unless a limit is given. Identical items are grouped into one row with their uids listed; limit and offset count individual items. Required key access: limited. `GET /user/bazaar` */
     getMyBazaar(params?: M.GetMyBazaarParams, options?: ExecutionOptions): Promise<M.GetMyBazaarResponse>;
+    /** Get your blood type and compatible blood bags. Requires minimal access key. Required key access: minimal. `GET /user/bloodtype` */
+    getMyBloodType(params?: M.GetMyBloodTypeParams, options?: ExecutionOptions): Promise<M.GetMyBloodTypeResponse>;
     /** Get bounties placed on you. Globally cached selection (5 minutes). Requires public access key. Required key access: public. `GET /user/bounties` */
     getMyBounties(params?: M.GetMyBountiesParams, options?: ExecutionOptions): Promise<M.GetMyBountiesResponse>;
     /** Get your calendar events start time. Requires minimal access key. Only available to yourself. Required key access: minimal. `GET /user/calendar` */
@@ -433,7 +441,7 @@ export declare class OpenApi {
     getMyJobPoints(params?: M.GetMyJobPointsParams, options?: ExecutionOptions): Promise<M.GetMyJobPointsResponse>;
     /** Get your starter job positions. Requires minimal access key. Required key access: minimal. `GET /user/jobranks` */
     getMyJobRanks(params?: M.GetMyJobRanksParams, options?: ExecutionOptions): Promise<M.GetMyJobRanksResponse>;
-    /** Get your friends, enemies or targets list. Requires limited access key. Required key access: limited. `GET /user/list` */
+    /** Get your friends, enemies or targets list. This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027. Requires limited access key. Required key access: limited. `GET /user/list` */
     getMyContactsList(params: M.GetMyContactsListParams, options?: ExecutionOptions): Promise<M.GetMyContactsListResponse>;
     /** Get your logs. Requires full access key. It's possible to pass a list of log ids or a log category id. This selection is standalone and cannot be used together with other selections. Pagination: `from` and `to` are inclusive bounds at one-second resolution. Log timestamps are nanosecond-precise, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically. Required key access: full. `GET /user/log` */
     getMyLogs(params?: M.GetMyLogsParams, options?: ExecutionOptions): Promise<M.GetMyLogsResponse>;
@@ -465,6 +473,8 @@ export declare class OpenApi {
     getMyPerks(params?: M.GetMyPerksParams, options?: ExecutionOptions): Promise<M.GetMyPerksResponse>;
     /** Get your personal stats. Requires public access key. * UserPersonalStatsFull is returned only when this selection is requested with Limited, Full or Custom key access key. * UserPersonalStatsFullPublic is returned when the requested category is 'all'. * UserPersonalStatsPopular is returned when the requested category is 'popular'. Please try to use UserPersonalStatsPopular over UserPersonalStatsFullPublic wherever possible in order to reduce the server load. * Otherwise, UserPersonalStatsCategory is returned for the matched category. * Historical stats can be fetched via 'stat' query parameter. It's only possible to pass up to 10 historical stats at once (the rest is trimmed). When requesting historical stats the response will be of type UserPersonalStatsHistoric. * Use 'timestamp' query parameter to get historical stats at the certain point in time. It's possible some historical stats didn't exist at the given timestamp, and for such stats you will not receive anything back. Required key access: public. `GET /user/personalstats` */
     getMyPersonalStats(params?: M.GetMyPersonalStatsParams, options?: ExecutionOptions): Promise<M.GetMyPersonalStatsResponse>;
+    /** Get your friends, enemies, targets or ignore lists. Requires limited access key. The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you. The 'description' field is only populated for full access keys and custom keys with sensitive data enabled. Required key access: limited. `GET /user/playerlists` */
+    getMyPlayerLists(params: M.GetMyPlayerListsParams, options?: ExecutionOptions): Promise<M.GetMyPlayerListsResponse>;
     /** Get your own profile. Requires public access key. Required key access: public. `GET /user/profile` */
     getMyProfile(params?: M.GetMyProfileParams, options?: ExecutionOptions): Promise<M.GetMyProfileResponse>;
     /** Get your own properties. Cached selection (1 hour). Requires public access key. Extended responses are available when requesting the data with Limited or higher access keys. The cache is skipped when requesting your own or your spouse's properties with a Limited or higher access key. Required key access: public. `GET /user/properties` */
@@ -475,6 +485,8 @@ export declare class OpenApi {
     getMyRaces(params?: M.GetMyRacesParams, options?: ExecutionOptions): Promise<M.GetMyRacesResponse>;
     /** Get your current racing records. Requires minimal access key. Required key access: minimal. `GET /user/racingrecords` */
     getMyRacingRecords(params?: M.GetMyRacingRecordsParams, options?: ExecutionOptions): Promise<M.GetMyRacingRecordsResponse>;
+    /** Get the players you referred. Requires minimal access key. Sorted by level, highest first. Required key access: minimal. `GET /user/referrals` */
+    getMyReferrals(params?: M.GetMyReferralsParams, options?: ExecutionOptions): Promise<M.GetMyReferralsResponse>;
     /** Get your refills information. Requires minimal access key. Required key access: minimal. `GET /user/refills` */
     getMyRefills(params?: M.GetMyRefillsParams, options?: ExecutionOptions): Promise<M.GetMyRefillsResponse>;
     /** Get your reports. Requires limited access key. The limit is set to 25 when requesting any category other than 'stats'. When requesting the 'stats' category, limit can be increased up to 100. Required key access: limited. `GET /user/reports` */

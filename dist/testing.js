@@ -5,11 +5,11 @@ import {
   buildUrl2,
   TornClient2,
   TornSdk2
-} from "./chunks/index-0yb37rqp.js";
+} from "./chunks/index-e3xn2gdh.js";
 import {
   keyHint2,
   TransportError2
-} from "./chunks/index-gmqjmbqh.js";
+} from "./chunks/index-7ds6fgve.js";
 
 // src/testing.ts
 class MockTransport {

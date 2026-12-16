@@ -8,9 +8,9 @@ describe('Typing coverage report', () => {
     const report = buildTypingGapReport();
     // Every helper with a spec schema returns the generated model; the four multi-endpoint helpers
     // (company.employees, company.profile, market.bazaar, torn.stocks) return manual models.
-    expect(report.classCounts()).toEqual({ 'dynamic facade': 4, 'missing schema': 15, 'strict typed': 196 });
-    expect(report.total_selections).toBe(215);
-    expect(report.typed_helpers).toBe(215);
+    expect(report.classCounts()).toEqual({ 'dynamic facade': 4, 'missing schema': 15, 'strict typed': 201 });
+    expect(report.total_selections).toBe(220);
+    expect(report.typed_helpers).toBe(220);
     expect(report.missingHelpers()).toEqual([]);
     expect(report.unexpectedRawHelpers()).toEqual([]);
     expect(Object.keys(report.resources)).toHaveLength(9);
@@ -48,7 +48,7 @@ describe('Typing coverage report', () => {
     const child = Bun.spawn([process.execPath, 'tools/typing-gap-report.ts', '--json'], { cwd: fileURLToPath(new URL('..', import.meta.url)), stdout: 'pipe', stderr: 'pipe' });
     const output = await new Response(child.stdout).text();
     expect(await child.exited).toBe(0);
-    expect(JSON.parse(output).total_selections).toBe(215);
+    expect(JSON.parse(output).total_selections).toBe(220);
   });
   test('the report lists exactly the spec-only escapes, which are exactly the untyped JSON fields of the generated models', async () => {
     const escapes = specOnlyEscapes();
@@ -57,9 +57,9 @@ describe('Typing coverage report', () => {
     const untyped = models.split(String.fromCharCode(10)).filter(line => line.startsWith('export type ') && line.includes('JsonValue'));
     expect(untyped.map(line => line.split(' ')[2])).toEqual(['UserLog']);
     expect([...untyped[0]!.matchAll(/"(\w+)": Record<string, JsonValue>/g)].map(match => match[1])).toEqual(['data', 'params']);
-    const current = formatTypingGapReport(buildTypingGapReport(), { apiVersion: '6.24.1', escapes });
+    const current = formatTypingGapReport(buildTypingGapReport(), { apiVersion: '6.28.0', escapes });
     expect(current).toContain('| `UserLog.data` | open map |');
-    expect(current).toContain('- Torn API: 6.24.1');
-    expect(formatTypingGapReport(buildTypingGapReport())).toContain('- Torn API: 6.24.1');
+    expect(current).toContain('- Torn API: 6.28.0');
+    expect(formatTypingGapReport(buildTypingGapReport())).toContain('- Torn API: 6.28.0');
   });
 });

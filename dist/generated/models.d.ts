@@ -302,6 +302,29 @@ export type CompanyIncome = {
     "daily": Integer;
     "weekly": Integer;
 };
+export type CompanyIncomeChart = {
+    "chart": Array<CompanyIncomeChartDay>;
+    "totals": CompanyIncomeChartTotals;
+};
+export type CompanyIncomeChartCategoryEnum = "month" | "full" | (string & {});
+export type CompanyIncomeChartDay = {
+    "timestamp": Integer;
+    "income": Integer;
+    "stock": Array<CompanyIncomeChartStock>;
+};
+export type CompanyIncomeChartResponse = {
+    "incomechart": CompanyIncomeChart;
+};
+export type CompanyIncomeChartStock = {
+    "id": CompanyStockId;
+    "income": Integer;
+    "amount": Integer;
+};
+export type CompanyIncomeChartTotals = {
+    "income": Integer;
+    "amount": Integer;
+    "stock": Array<CompanyIncomeChartStock>;
+};
 export type CompanyLookupResponse = {
     "selections": Array<CompanySelectionName>;
 };
@@ -353,7 +376,7 @@ export type CompanySearchProfile = {
     "customers": CompanyCustomers;
     "applications_allowed": boolean;
 };
-export type CompanySelectionName = ("applications" | "companies" | "employees" | "news" | "profile" | "stock" | "lookup" | "timestamp" | (string & {})) | (string);
+export type CompanySelectionName = ("applications" | "companies" | "employees" | "incomechart" | "news" | "profile" | "stock" | "lookup" | "timestamp" | (string & {})) | (string);
 export type CompanySpecialId = Integer;
 export type CompanyStaffRoomSizeEnum = "No staff room" | "Small staff room" | "Standard staff room" | "Large staff room" | "Very large staff room" | "Huge staff room" | "Colossal staff room" | (string & {});
 export type CompanyStockId = Integer;
@@ -711,7 +734,8 @@ export type FactionCrimeRewardItem = {
 };
 export type FactionCrimeRewardPayout = {
     "type": FactionOrganizedCrimePayoutType; /** Total percentage split between all participants. */
-    "percentage": number;
+    "percentage": number; /** Total money split between all participants. Null if the rewards included items. */
+    "amount"?: (Integer) | (null) | null;
     "paid_by": UserId;
     "paid_at": Integer;
 };
@@ -732,7 +756,8 @@ export type FactionCrimesResponse = {
 };
 export type FactionCrimeStatusEnum = "Recruiting" | "Planning" | "Successful" | "Failure" | "Expired" | (string & {});
 export type FactionCrimeUser = {
-    "id": UserId; /** This field will be null for old crimes. */
+    "id": UserId;
+    "name"?: string | null; /** This field will be null for old crimes. */
     "outcome": (FactionCrimeUserOutcome) | (null); /** This field is only populated for crimes completed after 25/07/2025 and only if the outcome is 'Jailed' or 'Hospitalized'. */
     "outcome_duration"?: (Integer) | (null) | null; /** This field is only populated for crimes completed after 25/07/2025 and only if the item was used or lost. */
     "item_outcome": (FactionCrimeUserItemOutcome) | (null); /** The timestamp at which the user joined the slot. */
@@ -802,6 +827,10 @@ export type FactionMembersResponse = {
     "members": Array<FactionMember>;
 };
 export type FactionNewsCategory = "main" | "attack" | "armoryDeposit" | "armoryAction" | "territoryWar" | "rankedWar" | "territoryGain" | "chain" | "crime" | "membership" | "depositFunds" | "giveFunds" | (string & {});
+export type FactionNewsResponse = {
+    "news": Array<News>;
+    "_metadata": RequestMetadataWithLinksAndNanostamp;
+};
 export type FactionOcHistory = {
     "crime_id": FactionCrimeId;
     "history": Array<FactionOcHistoryEntry>;
@@ -1396,6 +1425,7 @@ export type HofValueString = {
 export type HonorId = Integer;
 export type HonorRarityEnum = "Extremely Rare" | "Very Rare" | "Rare" | "Limited" | "Uncommon" | "Common" | "Very Common" | "Unknown" | "Unknown Rarity" | (string & {});
 export type HonorTypeEnum = "attacking" | "camo" | "weapons" | "education" | "crimes" | "drugs" | "jail" | "hospital" | "travel" | "gym" | "level" | "competitions" | "money" | "items" | "commitment" | "casino" | "missions" | "misc" | "default" | (string & {});
+export type ItemBonusId = Integer;
 export type ItemId = Integer;
 export type ItemMarket = {
     "item": ItemMarketItem;
@@ -1493,7 +1523,7 @@ export type KeyLogResponse = {
         "ip": string;
         "parameters"?: Array<{
             "name": KeyLogParameterNameEnum;
-            "value": string;
+            "value": (string) | (Integer);
         }> | null;
         "is_cached"?: boolean | null;
     }>;
@@ -2414,7 +2444,7 @@ export type RequestMetadataWithLinks = {
     "links": RequestLinks;
 };
 export type RequestMetadataWithLinksAndNanostamp = {
-    "links": RequestLinks; /** Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more logs share the same second. */
+    "links": RequestLinks; /** Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more entries share the same second. */
     "nanostamp"?: string | null;
 };
 export type RequestMetadataWithLinksAndTotal = {
@@ -2476,7 +2506,7 @@ export type RevivesResponse = {
     "revives": Array<Revive>;
     "_metadata": RequestMetadataWithLinks;
 };
-export type SelectionCategoryEnum = (ReportTypeEnum) | (UserListEnum) | (PersonalStatsCategoryEnum) | (RacingRaceTypeEnum);
+export type SelectionCategoryEnum = (ReportTypeEnum) | (UserListEnum) | (UserPlayerListsCategoryEnum) | (PersonalStatsCategoryEnum) | (RacingRaceTypeEnum);
 export type ShopNameEnum = "Arms Dealer" | "General Store" | "Black Market" | "Big Al's Gun Shop" | "Sally's Sweet Shop" | "TC Clothing" | "Bits 'n' Bobs" | "Jewelry Store" | "Super Store" | "Docks" | "Post Office" | "Pharmacy" | "Nikeh Sports" | "Print Shop" | "Recycling Center" | "Cyber Force" | "Pawn Shop" | (string & {});
 export type StockId = Integer;
 export type TerritoryWarId = Integer;
@@ -2983,6 +3013,17 @@ export type TornItemBaseStats = {
     "accuracy": Integer;
     "armor": Integer;
 };
+export type TornItemBonus = {
+    "id": ItemBonusId;
+    "name": string;
+    "description": string;
+    "type": TornItemBonusTypeEnum;
+    "items": Array<ItemId>;
+};
+export type TornItemBonusesResponse = {
+    "itembonuses": Array<TornItemBonus>;
+};
+export type TornItemBonusTypeEnum = "Weapon" | "Armor" | (string & {});
 export type TornItemCategory = "All" | "Alcohol" | "Armor" | "Artifact" | "Book" | "Booster" | "Candy" | "Car" | "Clothing" | "Collectible" | "Defensive" | "Drug" | "Energy Drink" | "Enhancer" | "Flower" | "Jewelry" | "Material" | "Medical" | "Melee" | "Other" | "Plushie" | "Primary" | "Secondary" | "Special" | "Supply Pack" | "Temporary" | "Tool" | "Unused" | "Weapon" | (string & {});
 export type TornItemDetails = (ItemMarketListingItemDetails) & ({
     "id": ItemId;
@@ -3203,7 +3244,7 @@ export type TornSearchForCash = {
 export type TornSearchForCashResponse = {
     "searchforcash": Array<TornSearchForCash>;
 };
-export type TornSelectionName = ("attacklog" | "bank" | "bounties" | "calendar" | "cards" | "cityshops" | "companies" | "crimes" | "education" | "elimination" | "eliminationteam" | "factionhof" | "factiontree" | "gyms" | "halloween" | "headlines" | "hof" | "honors" | "itemammo" | "itemdetails" | "itemmods" | "items" | "itemstats" | "logcategories" | "logtypes" | "medals" | "merits" | "museum" | "organizedcrimes" | "pokertables" | "properties" | "rankedwartemplates" | "rockpaperscissors" | "searchforcash" | "shoplifting" | "stats" | "stocks" | "subcrimes" | "territory" | "lookup" | "timestamp" | "competition" | "organisedcrimes" | (string & {})) | (string);
+export type TornSelectionName = ("attacklog" | "bank" | "bounties" | "calendar" | "cards" | "cityshops" | "companies" | "crimes" | "education" | "elimination" | "eliminationteam" | "factionhof" | "factiontree" | "gyms" | "halloween" | "headlines" | "hof" | "honors" | "itemammo" | "itembonuses" | "itemdetails" | "itemmods" | "items" | "itemstats" | "logcategories" | "logtypes" | "medals" | "merits" | "museum" | "organizedcrimes" | "pokertables" | "properties" | "rankedwartemplates" | "rockpaperscissors" | "searchforcash" | "shoplifting" | "stats" | "stocks" | "subcrimes" | "territory" | "lookup" | "timestamp" | "competition" | "organisedcrimes" | (string & {})) | (string);
 export type TornShoplifting = {
     "id": TornSubCrimeId;
     "status": Array<TornShopliftingSecurityStatus>;
@@ -3237,6 +3278,7 @@ export type TornStock = {
         "description": string;
     };
 };
+export type TornStockChartCategoryEnum = "hour" | "day" | "week" | "month" | "year" | "full" | (string & {});
 export type TornStockDetailed = (TornStock) & ({
     "chart": {
         "performance": {
@@ -3452,6 +3494,18 @@ export type UserBazaarItemUid = {
 export type UserBazaarResponse = {
     "bazaar": UserBazaar;
     "_metadata": RequestMetadataWithLinks;
+};
+export type UserBloodType = {
+    "type": "A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-" | (string & {});
+    "bag": UserBloodTypeBag;
+    "compatible_bags": Array<UserBloodTypeBag>;
+};
+export type UserBloodTypeBag = {
+    "id": ItemId;
+    "name": string;
+};
+export type UserBloodTypeResponse = {
+    "bloodtype": (UserBloodType) | (null);
 };
 export type UserBountiesResponse = {
     "bounties": Array<Bounty>;
@@ -4185,6 +4239,20 @@ export type UserPersonalStatsPopular = {
 };
 export type UserPersonalStatsResponse = (UserPersonalStatsFull) | (UserPersonalStatsFullPublic) | (UserPersonalStatsPopular) | (UserPersonalStatsCategory) | (UserPersonalStatsHistoric);
 export type UserPlaneImageTypeEnum = "private_jet" | "light_aircraft" | "airliner" | (string & {});
+export type UserPlayerList = {
+    "id": UserId; /** Null if the user is added without a description, if the key is not a full access key or a custom key with sensitive data enabled, or if the category is 'ignored' or 'ignoredby'. */
+    "description": (string) | (null);
+    "name": string;
+    "level": Integer;
+    "faction_id": (FactionId) | (null);
+    "last_action": UserLastAction;
+    "status": UserStatus;
+};
+export type UserPlayerListsCategoryEnum = "friends" | "enemies" | "targets" | "ignored" | "ignoredby" | (string & {});
+export type UserPlayerListsResponse = {
+    "playerlists": Array<UserPlayerList>;
+    "_metadata": RequestMetadataWithLinks;
+};
 export type UserProfileResponse = {
     "profile": {
         "id": UserId;
@@ -4312,6 +4380,18 @@ export type UserRacingRecordsResponse = {
     }>;
 };
 export type UserRankEnum = "Absolute beginner" | "Beginner" | "Inexperienced" | "Rookie" | "Novice" | "Below average" | "Average" | "Reasonable" | "Above average" | "Competent" | "Highly competent" | "Veteran" | "Distinguished" | "Highly distinguished" | "Professional" | "Star" | "Master" | "Outstanding" | "Celebrity" | "Supreme" | "Idolized" | "Champion" | "Heroic" | "Legendary" | "Elite" | "Invincible" | (string & {});
+export type UserReferral = {
+    "id": UserId;
+    "name": string;
+    "level": Integer;
+    "status": UserStatus;
+    "signed_up": Integer;
+    "last_action": UserLastAction;
+};
+export type UserReferralsResponse = {
+    "referrals": Array<UserReferral>;
+    "_metadata": RequestMetadataWithLinksAndTotal;
+};
 export type UserRefillsResponse = {
     "refills": {
         "energy": boolean;
@@ -4334,7 +4414,7 @@ export type UserSearchResponse = {
     "search": Array<UserSearch>;
     "_metadata": RequestMetadataWithLinksAndTotal;
 };
-export type UserSelectionName = ("ammo" | "attacks" | "attacksfull" | "auctionhouse" | "bars" | "basic" | "battlestats" | "bazaar" | "bounties" | "calendar" | "casino" | "competition" | "cooldowns" | "crimes" | "criminalrecord" | "discord" | "display" | "education" | "enlistedcars" | "equipment" | "events" | "faction" | "forumfeed" | "forumfriends" | "forumposts" | "forumsubscribedthreads" | "forumthreads" | "gym" | "halloween" | "hof" | "honors" | "icons" | "inventory" | "itemmarket" | "itemmods" | "job" | "jobpoints" | "jobranks" | "list" | "log" | "medals" | "merits" | "messages" | "missions" | "money" | "networth" | "newevents" | "newmessages" | "notifications" | "organizedcrime" | "organizedcrimes" | "perks" | "personalstats" | "profile" | "properties" | "property" | "races" | "racingrecords" | "refills" | "reports" | "revives" | "revivesfull" | "skills" | "stocks" | "trade" | "trades" | "travel" | "travelinventory" | "virus" | "weaponexp" | "workstats" | "lookup" | "timestamp" | (string & {})) | (string);
+export type UserSelectionName = ("ammo" | "attacks" | "attacksfull" | "auctionhouse" | "bars" | "basic" | "battlestats" | "bazaar" | "bloodtype" | "bounties" | "calendar" | "casino" | "competition" | "cooldowns" | "crimes" | "criminalrecord" | "discord" | "display" | "education" | "enlistedcars" | "equipment" | "events" | "faction" | "forumfeed" | "forumfriends" | "forumposts" | "forumsubscribedthreads" | "forumthreads" | "gym" | "halloween" | "hof" | "honors" | "icons" | "inventory" | "itemmarket" | "itemmods" | "job" | "jobpoints" | "jobranks" | "list" | "log" | "medals" | "merits" | "messages" | "missions" | "money" | "networth" | "newevents" | "newmessages" | "notifications" | "organizedcrime" | "organizedcrimes" | "perks" | "personalstats" | "playerlists" | "profile" | "properties" | "property" | "races" | "racingrecords" | "referrals" | "refills" | "reports" | "revives" | "revivesfull" | "skills" | "stocks" | "trade" | "trades" | "travel" | "travelinventory" | "virus" | "weaponexp" | "workstats" | "lookup" | "timestamp" | (string & {})) | (string);
 export type UserSkillDetail = {
     "slug": (UserSkillSlugEnum) | (string);
     "name": string;
@@ -4473,7 +4553,7 @@ export type WeaponBonusEnum = "Any" | "Double" | "Yellow" | "Orange" | "Red" | "
 export type GetCompanyGenericSelectionsParameter = Array<CompanySelectionName>;
 export type GetCompanyGenericIdParameter = (CompanyId);
 export type GetCompanyGenericLegacyParameter = Array<CompanySelectionName>;
-export type GetCompanyGenericCatParameter = (CompanyNewsCategory);
+export type GetCompanyGenericCatParameter = (CompanyNewsCategory) | (CompanyIncomeChartCategoryEnum);
 export type GetCompanyGenericLimitParameter = Integer;
 export type GetCompanyGenericStriptagsParameter = "true" | "false" | (string & {});
 export type GetCompanyGenericOffsetParameter = Integer;
@@ -4483,7 +4563,7 @@ export type GetCompanyGenericParams = {
     "selections"?: Array<CompanySelectionName> | null;
     "id"?: (CompanyId) | null;
     "legacy"?: Array<CompanySelectionName> | null;
-    "cat"?: (CompanyNewsCategory) | null;
+    "cat"?: (CompanyNewsCategory) | (CompanyIncomeChartCategoryEnum) | null;
     "limit"?: Integer | null;
     "striptags"?: "true" | "false" | (string & {}) | null;
     "offset"?: Integer | null;
@@ -4496,6 +4576,7 @@ export type GetCompanyGenericResponse = {
     "profile"?: (CompanyProfile) | (CompanyProfileExtended) | null;
     "news"?: Array<News> | null;
     "_metadata"?: RequestMetadataWithLinks | null;
+    "incomechart"?: CompanyIncomeChart | null;
     "stock"?: Array<CompanyStockItem> | null;
     "selections"?: Array<CompanySelectionName> | null;
     "timestamp"?: Integer | null;
@@ -4553,6 +4634,17 @@ export type GetMyCompanyEmployeesParams = {
     "comment"?: string | null;
 };
 export type GetMyCompanyEmployeesResponse = CompanyEmployeesResponse;
+export type GetMyCompanyIncomeChartCatParameter = CompanyIncomeChartCategoryEnum;
+export type GetMyCompanyIncomeChartSortParameter = "DESC" | "ASC" | (string & {});
+export type GetMyCompanyIncomeChartTimestampParameter = (Integer) | (string);
+export type GetMyCompanyIncomeChartCommentParameter = string;
+export type GetMyCompanyIncomeChartParams = {
+    "cat"?: CompanyIncomeChartCategoryEnum | null;
+    "sort"?: "DESC" | "ASC" | (string & {}) | null;
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type GetMyCompanyIncomeChartResponse = CompanyIncomeChartResponse;
 export type GetCompanyLookupTimestampParameter = (Integer) | (string);
 export type GetCompanyLookupCommentParameter = string;
 export type GetCompanyLookupParams = {
@@ -4664,7 +4756,8 @@ export type GetFactionGenericResponse = {
     "wars"?: FactionWars | null;
     "news"?: Array<News> | null;
     "_metadata"?: {
-        "links": RequestLinks;
+        "links": RequestLinks; /** Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more entries share the same second. */
+        "nanostamp"?: string | null;
         "total"?: Integer | null;
     } | null;
     "headlines"?: Array<TornHeadline> | null;
@@ -5103,6 +5196,7 @@ export type GetMyFactionNewsToParameter = Integer;
 export type GetMyFactionNewsFromParameter = Integer;
 export type GetMyFactionNewsCatParameter = FactionNewsCategory;
 export type GetMyFactionNewsTimestampParameter = (Integer) | (string);
+export type GetMyFactionNewsNanostampParameter = string;
 export type GetMyFactionNewsCommentParameter = string;
 export type GetMyFactionNewsParams = {
     "striptags"?: "true" | "false" | (string & {}) | null;
@@ -5112,9 +5206,10 @@ export type GetMyFactionNewsParams = {
     "from"?: Integer | null;
     "cat": FactionNewsCategory;
     "timestamp"?: (Integer) | (string) | null;
+    "nanostamp"?: string | null;
     "comment"?: string | null;
 };
-export type GetMyFactionNewsResponse = NewsResponse;
+export type GetMyFactionNewsResponse = FactionNewsResponse;
 export type GetMyFactionPositionsTimestampParameter = (Integer) | (string);
 export type GetMyFactionPositionsCommentParameter = string;
 export type GetMyFactionPositionsParams = {
@@ -5574,7 +5669,7 @@ export type GetKeyGenericResponse = {
         "ip": string;
         "parameters"?: Array<{
             "name": KeyLogParameterNameEnum;
-            "value": string;
+            "value": (string) | (Integer);
         }> | null;
         "is_cached"?: boolean | null;
     }> | null;
@@ -5959,7 +6054,7 @@ export type GetTornGenericLimitParameter = Integer;
 export type GetTornGenericToParameter = Integer;
 export type GetTornGenericFromParameter = Integer;
 export type GetTornGenericSortParameter = "DESC" | "ASC" | (string & {});
-export type GetTornGenericCatParameter = (TornFactionHofCategory) | (TornHofCategory) | (TornItemCategory);
+export type GetTornGenericCatParameter = (TornFactionHofCategory) | (TornHofCategory) | (TornItemCategory) | (TornStockChartCategoryEnum);
 export type GetTornGenericOffsetParameter = Integer;
 export type GetTornGenericTimestampParameter = (Integer) | (string);
 export type GetTornGenericCommentParameter = string;
@@ -5972,7 +6067,7 @@ export type GetTornGenericParams = {
     "to"?: Integer | null;
     "from"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
-    "cat"?: (TornFactionHofCategory) | (TornHofCategory) | (TornItemCategory) | null;
+    "cat"?: (TornFactionHofCategory) | (TornHofCategory) | (TornItemCategory) | (TornStockChartCategoryEnum) | null;
     "offset"?: Integer | null;
     "timestamp"?: (Integer) | (string) | null;
     "comment"?: string | null;
@@ -6163,6 +6258,7 @@ export type GetTornGenericResponse = {
     "gyms"?: Array<TornGym> | null;
     "pokertables"?: Array<TornPokerTable> | null;
     "itemammo"?: Array<TornItemAmmo> | null;
+    "itembonuses"?: Array<TornItemBonus> | null;
     "properties"?: Array<{
         "id": PropertyTypeId;
         "name": string;
@@ -6216,6 +6312,15 @@ export type GetTornHonorsSpecificParams = {
     "comment"?: string | null;
 };
 export type GetTornHonorsSpecificResponse = TornHonorsResponse;
+export type GetTornItemBonusesSpecificIdsParameter = Array<ItemBonusId>;
+export type GetTornItemBonusesSpecificTimestampParameter = (Integer) | (string);
+export type GetTornItemBonusesSpecificCommentParameter = string;
+export type GetTornItemBonusesSpecificParams = {
+    "ids": Array<ItemBonusId>;
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type GetTornItemBonusesSpecificResponse = TornItemBonusesResponse;
 export type GetTornItemDetailsIdsParameter = Array<ItemUid>;
 export type GetTornItemDetailsTimestampParameter = (Integer) | (string);
 export type GetTornItemDetailsCommentParameter = string;
@@ -6273,10 +6378,12 @@ export type GetTornCityShopSpecificParams = {
 };
 export type GetTornCityShopSpecificResponse = TornCityShopsResponse;
 export type GetSpecificTornStockStockIdParameter = StockId;
+export type GetSpecificTornStockCatParameter = TornStockChartCategoryEnum;
 export type GetSpecificTornStockTimestampParameter = (Integer) | (string);
 export type GetSpecificTornStockCommentParameter = string;
 export type GetSpecificTornStockParams = {
     "stockId": StockId;
+    "cat"?: TornStockChartCategoryEnum | null;
     "timestamp"?: (Integer) | (string) | null;
     "comment"?: string | null;
 };
@@ -6448,6 +6555,13 @@ export type GetTornItemAmmoParams = {
     "comment"?: string | null;
 };
 export type GetTornItemAmmoResponse = TornItemAmmoResponse;
+export type GetTornItemBonusesTimestampParameter = (Integer) | (string);
+export type GetTornItemBonusesCommentParameter = string;
+export type GetTornItemBonusesParams = {
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type GetTornItemBonusesResponse = TornItemBonusesResponse;
 export type GetTornItemModsTimestampParameter = (Integer) | (string);
 export type GetTornItemModsCommentParameter = string;
 export type GetTornItemModsParams = {
@@ -6598,7 +6712,7 @@ export type GetUserGenericLimitParameter = Integer;
 export type GetUserGenericFromParameter = Integer;
 export type GetUserGenericToParameter = Integer;
 export type GetUserGenericSortParameter = "DESC" | "ASC" | (string & {});
-export type GetUserGenericCatParameter = (ReportTypeEnum) | (UserListEnum) | (PersonalStatsCategoryEnum) | (RacingRaceTypeEnum) | (TornInventoryItemType) | (TradeCategoryEnum);
+export type GetUserGenericCatParameter = (ReportTypeEnum) | (UserListEnum) | (UserPlayerListsCategoryEnum) | (PersonalStatsCategoryEnum) | (RacingRaceTypeEnum) | (TornInventoryItemType) | (TradeCategoryEnum);
 export type GetUserGenericStatParameter = Array<PersonalStatsStatName>;
 export type GetUserGenericFiltersParameter = "incoming" | "outgoing" | "ownedByUser" | "ownedBySpouse" | (string & {});
 export type GetUserGenericStriptagsParameter = "true" | "false" | (string & {});
@@ -6613,7 +6727,7 @@ export type GetUserGenericParams = {
     "from"?: Integer | null;
     "to"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
-    "cat"?: (ReportTypeEnum) | (UserListEnum) | (PersonalStatsCategoryEnum) | (RacingRaceTypeEnum) | (TornInventoryItemType) | (TradeCategoryEnum) | null;
+    "cat"?: (ReportTypeEnum) | (UserListEnum) | (UserPlayerListsCategoryEnum) | (PersonalStatsCategoryEnum) | (RacingRaceTypeEnum) | (TornInventoryItemType) | (TradeCategoryEnum) | null;
     "stat"?: Array<PersonalStatsStatName> | null;
     "filters"?: "incoming" | "outgoing" | "ownedByUser" | "ownedBySpouse" | (string & {}) | null;
     "striptags"?: "true" | "false" | (string & {}) | null;
@@ -6705,6 +6819,7 @@ export type GetUserGenericResponse = {
     "icons"?: (Array<UserIconPrivate>) | (Array<UserIconPublic>) | null;
     "itemmarket"?: Array<UserItemMarketListing> | null;
     "list"?: Array<UserList> | null;
+    "playerlists"?: Array<UserPlayerList> | null;
     "equipment"?: Array<UserEquipment> | null;
     "clothing"?: Array<UserClothing> | null;
     "missions"?: {
@@ -6737,7 +6852,8 @@ export type GetUserGenericResponse = {
     "organizedCrime"?: (FactionCrime) | (UserOrganizedCrimeError) | (null) | null;
     "itemmods"?: Array<UserItemMod> | null;
     "attacks"?: (Array<Attack>) | (Array<AttackSimplified>) | null;
-    "bars"?: UserBars | null;
+    "bars"?: UserBars | null; /** Null if the user has not withdrawn blood yet. */
+    "bloodtype"?: (UserBloodType) | (null) | null;
     "cooldowns"?: {
         "drug": Integer;
         "medical": Integer;
@@ -6759,6 +6875,7 @@ export type GetUserGenericResponse = {
         "stock": Array<string>;
         "merit": Array<string>;
     } | null;
+    "referrals"?: Array<UserReferral> | null;
     "refills"?: {
         "energy": boolean;
         "nerve": boolean;
@@ -7182,6 +7299,13 @@ export type GetMyBazaarParams = {
     "comment"?: string | null;
 };
 export type GetMyBazaarResponse = UserBazaarResponse;
+export type GetMyBloodTypeTimestampParameter = (Integer) | (string);
+export type GetMyBloodTypeCommentParameter = string;
+export type GetMyBloodTypeParams = {
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type GetMyBloodTypeResponse = UserBloodTypeResponse;
 export type GetMyBountiesTimestampParameter = (Integer) | (string);
 export type GetMyBountiesCommentParameter = string;
 export type GetMyBountiesParams = {
@@ -7581,6 +7705,23 @@ export type GetMyPersonalStatsParams = {
     "comment"?: string | null;
 };
 export type GetMyPersonalStatsResponse = UserPersonalStatsResponse;
+export type GetMyPlayerListsCatParameter = UserPlayerListsCategoryEnum;
+export type GetMyPlayerListsStriptagsParameter = "true" | "false" | (string & {});
+export type GetMyPlayerListsLimitParameter = Integer;
+export type GetMyPlayerListsOffsetParameter = Integer;
+export type GetMyPlayerListsSortParameter = "DESC" | "ASC" | (string & {});
+export type GetMyPlayerListsTimestampParameter = (Integer) | (string);
+export type GetMyPlayerListsCommentParameter = string;
+export type GetMyPlayerListsParams = {
+    "cat": UserPlayerListsCategoryEnum;
+    "striptags"?: "true" | "false" | (string & {}) | null;
+    "limit"?: Integer | null;
+    "offset"?: Integer | null;
+    "sort"?: "DESC" | "ASC" | (string & {}) | null;
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type GetMyPlayerListsResponse = UserPlayerListsResponse;
 export type GetMyProfileStriptagsParameter = "true" | "false" | (string & {});
 export type GetMyProfileTimestampParameter = (Integer) | (string);
 export type GetMyProfileCommentParameter = string;
@@ -7634,6 +7775,19 @@ export type GetMyRacingRecordsParams = {
     "comment"?: string | null;
 };
 export type GetMyRacingRecordsResponse = UserRacingRecordsResponse;
+export type GetMyReferralsStriptagsParameter = "true" | "false" | (string & {});
+export type GetMyReferralsLimitParameter = Integer;
+export type GetMyReferralsOffsetParameter = Integer;
+export type GetMyReferralsTimestampParameter = (Integer) | (string);
+export type GetMyReferralsCommentParameter = string;
+export type GetMyReferralsParams = {
+    "striptags"?: "true" | "false" | (string & {}) | null;
+    "limit"?: Integer | null;
+    "offset"?: Integer | null;
+    "timestamp"?: (Integer) | (string) | null;
+    "comment"?: string | null;
+};
+export type GetMyReferralsResponse = UserReferralsResponse;
 export type GetMyRefillsTimestampParameter = (Integer) | (string);
 export type GetMyRefillsCommentParameter = string;
 export type GetMyRefillsParams = {
@@ -7701,7 +7855,7 @@ export type GetMyRevivesSimplifiedParams = {
 };
 export type GetMyRevivesSimplifiedResponse = RevivesFullResponse;
 export type GetUsersSearchNameParameter = string;
-export type GetUsersSearchFiltersParameter = Array<("married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {})) | (string) | (string)>;
+export type GetUsersSearchFiltersParameter = Array<("married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "isOkay" | "notIsOkay" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {})) | (string) | (string)>;
 export type GetUsersSearchOffsetParameter = Integer;
 export type GetUsersSearchSortParameter = "DESC" | "ASC" | (string & {});
 export type GetUsersSearchCursorParameter = string;
@@ -7709,7 +7863,7 @@ export type GetUsersSearchTimestampParameter = (Integer) | (string);
 export type GetUsersSearchCommentParameter = string;
 export type GetUsersSearchParams = {
     "name"?: string | null;
-    "filters"?: Array<("married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {})) | (string) | (string)> | null;
+    "filters"?: Array<("married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "isOkay" | "notIsOkay" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {})) | (string) | (string)> | null;
     "offset"?: Integer | null;
     "sort"?: "DESC" | "ASC" | (string & {}) | null;
     "cursor"?: string | null;
@@ -7814,7 +7968,7 @@ export type AuctionHouseListingItem = (AuctionHouseStackableItem) | (TornItemDet
 export type BazaarResponseBazaar = (BazaarWeekly) | (BazaarSpecialized);
 export type CompanyEmployeesResponseEmployeesItem = (CompanyEmployee) | (CompanyEmployeeExtended) | (CompanyEmployeeFull);
 export type CompanyProfileResponseMixedProfile = (CompanyProfile) | (CompanyProfileExtended);
-export type CompanySelectionNameVariant1 = "applications" | "companies" | "employees" | "news" | "profile" | "stock" | "lookup" | "timestamp" | (string & {});
+export type CompanySelectionNameVariant1 = "applications" | "companies" | "employees" | "incomechart" | "news" | "profile" | "stock" | "lookup" | "timestamp" | (string & {});
 export type ErrorAccessLevelTooLowCode = 16 | (number & {});
 export type ErrorApiDisabledCode = 9 | (number & {});
 export type ErrorApiKeyPausedCode = 18 | (number & {});
@@ -8005,7 +8159,8 @@ export type GetFactionGenericCatParameterVariant1 = "all" | "current" | (string 
 export type GetFactionGenericCatParameterVariant2 = "all" | "recruiting" | "planning" | "failure" | "successful" | "expired" | "available" | "completed" | (string & {});
 export type GetFactionGenericResponseAttacks = (Array<Attack>) | (Array<AttackSimplified>);
 export type GetFactionGenericResponseMetadata = {
-    "links": RequestLinks;
+    "links": RequestLinks; /** Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more entries share the same second. */
+    "nanostamp"?: string | null;
     "total"?: Integer | null;
 };
 export type GetFactionGenericResponseRankedwarreport = {
@@ -8178,15 +8333,16 @@ export type GetKeyGenericResponseLogItem = {
     "ip": string;
     "parameters"?: Array<{
         "name": KeyLogParameterNameEnum;
-        "value": string;
+        "value": (string) | (Integer);
     }> | null;
     "is_cached"?: boolean | null;
 };
 export type GetKeyGenericResponseLogItemId = (Integer) | (string);
 export type GetKeyGenericResponseLogItemParametersItem = {
     "name": KeyLogParameterNameEnum;
-    "value": string;
+    "value": (string) | (Integer);
 };
+export type GetKeyGenericResponseLogItemParametersItemValue = (string) | (Integer);
 export type GetMarketGenericResponseBazaar = (BazaarWeekly) | (BazaarSpecialized);
 export type GetMarketGenericResponseMetadata = {
     "links": RequestLinks;
@@ -8863,8 +9019,8 @@ export type GetUserGenericResponseWorkstats = {
     "manual_labor": Integer;
     "total": Integer;
 };
-export type GetUsersSearchFiltersParameterItem = ("married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {})) | (string) | (string);
-export type GetUsersSearchFiltersParameterItemVariant1 = "married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {});
+export type GetUsersSearchFiltersParameterItem = ("married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "isOkay" | "notIsOkay" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {})) | (string) | (string);
+export type GetUsersSearchFiltersParameterItemVariant1 = "married" | "notMarried" | "traveling" | "notTraveling" | "inFaction" | "notInFaction" | "inCompany" | "notInCompany" | "inHospital" | "notInHospital" | "inJail" | "notInJail" | "inFederalJail" | "notInFederalJail" | "isOkay" | "notIsOkay" | "male" | "female" | "enby" | "lastActionNow" | "lastActionRecent" | "lastActionHourAgo" | "lastActionDayAgo" | "lastActionWeekAgo" | "lastActionMonthAgo" | "lastActionYearAgo" | (string & {});
 export type ItemMarketListingItemDetailsRarity = "yellow" | "orange" | "red" | (string & {});
 export type ItemMarketListingsItem = (ItemMarketListingNonstackable) | (ItemMarketListingStackable);
 export type KeyInfoResponseInfo = {
@@ -8938,15 +9094,16 @@ export type KeyLogResponseLogItem = {
     "ip": string;
     "parameters"?: Array<{
         "name": KeyLogParameterNameEnum;
-        "value": string;
+        "value": (string) | (Integer);
     }> | null;
     "is_cached"?: boolean | null;
 };
 export type KeyLogResponseLogItemId = (Integer) | (string);
 export type KeyLogResponseLogItemParametersItem = {
     "name": KeyLogParameterNameEnum;
-    "value": string;
+    "value": (string) | (Integer);
 };
+export type KeyLogResponseLogItemParametersItemValue = (string) | (Integer);
 export type KeySelectionNameVariant1 = "info" | "log" | (string & {});
 export type MarketPropertyDetailsListingsItem = {
     "happy": Integer;
@@ -10326,7 +10483,7 @@ export type TornRockPaperScissorsResponseRockpaperscissorsItem = {
     "count": Integer;
 };
 export type TornRockPaperScissorsResponseRockpaperscissorsItemType = "rock" | "paper" | "scissors" | (string & {});
-export type TornSelectionNameVariant1 = "attacklog" | "bank" | "bounties" | "calendar" | "cards" | "cityshops" | "companies" | "crimes" | "education" | "elimination" | "eliminationteam" | "factionhof" | "factiontree" | "gyms" | "halloween" | "headlines" | "hof" | "honors" | "itemammo" | "itemdetails" | "itemmods" | "items" | "itemstats" | "logcategories" | "logtypes" | "medals" | "merits" | "museum" | "organizedcrimes" | "pokertables" | "properties" | "rankedwartemplates" | "rockpaperscissors" | "searchforcash" | "shoplifting" | "stats" | "stocks" | "subcrimes" | "territory" | "lookup" | "timestamp" | "competition" | "organisedcrimes" | (string & {});
+export type TornSelectionNameVariant1 = "attacklog" | "bank" | "bounties" | "calendar" | "cards" | "cityshops" | "companies" | "crimes" | "education" | "elimination" | "eliminationteam" | "factionhof" | "factiontree" | "gyms" | "halloween" | "headlines" | "hof" | "honors" | "itemammo" | "itembonuses" | "itemdetails" | "itemmods" | "items" | "itemstats" | "logcategories" | "logtypes" | "medals" | "merits" | "museum" | "organizedcrimes" | "pokertables" | "properties" | "rankedwartemplates" | "rockpaperscissors" | "searchforcash" | "shoplifting" | "stats" | "stocks" | "subcrimes" | "territory" | "lookup" | "timestamp" | "competition" | "organisedcrimes" | (string & {});
 export type TornStockBonus = {
     "passive": boolean;
     "frequency": Integer;
@@ -10419,6 +10576,7 @@ export type UserBattleStatsResponseBattlestats = {
     "dexterity": UserBattleStatDetail;
     "total": Integer;
 };
+export type UserBloodTypeType = "A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-" | (string & {});
 export type UserCasinoResponseCasino = {
     "tokens": Integer;
     "streak": Integer;
@@ -12662,7 +12820,7 @@ export type UserRefillsResponseRefills = {
     "token": boolean;
     "special_count": Integer;
 };
-export type UserSelectionNameVariant1 = "ammo" | "attacks" | "attacksfull" | "auctionhouse" | "bars" | "basic" | "battlestats" | "bazaar" | "bounties" | "calendar" | "casino" | "competition" | "cooldowns" | "crimes" | "criminalrecord" | "discord" | "display" | "education" | "enlistedcars" | "equipment" | "events" | "faction" | "forumfeed" | "forumfriends" | "forumposts" | "forumsubscribedthreads" | "forumthreads" | "gym" | "halloween" | "hof" | "honors" | "icons" | "inventory" | "itemmarket" | "itemmods" | "job" | "jobpoints" | "jobranks" | "list" | "log" | "medals" | "merits" | "messages" | "missions" | "money" | "networth" | "newevents" | "newmessages" | "notifications" | "organizedcrime" | "organizedcrimes" | "perks" | "personalstats" | "profile" | "properties" | "property" | "races" | "racingrecords" | "refills" | "reports" | "revives" | "revivesfull" | "skills" | "stocks" | "trade" | "trades" | "travel" | "travelinventory" | "virus" | "weaponexp" | "workstats" | "lookup" | "timestamp" | (string & {});
+export type UserSelectionNameVariant1 = "ammo" | "attacks" | "attacksfull" | "auctionhouse" | "bars" | "basic" | "battlestats" | "bazaar" | "bloodtype" | "bounties" | "calendar" | "casino" | "competition" | "cooldowns" | "crimes" | "criminalrecord" | "discord" | "display" | "education" | "enlistedcars" | "equipment" | "events" | "faction" | "forumfeed" | "forumfriends" | "forumposts" | "forumsubscribedthreads" | "forumthreads" | "gym" | "halloween" | "hof" | "honors" | "icons" | "inventory" | "itemmarket" | "itemmods" | "job" | "jobpoints" | "jobranks" | "list" | "log" | "medals" | "merits" | "messages" | "missions" | "money" | "networth" | "newevents" | "newmessages" | "notifications" | "organizedcrime" | "organizedcrimes" | "perks" | "personalstats" | "playerlists" | "profile" | "properties" | "property" | "races" | "racingrecords" | "referrals" | "refills" | "reports" | "revives" | "revivesfull" | "skills" | "stocks" | "trade" | "trades" | "travel" | "travelinventory" | "virus" | "weaponexp" | "workstats" | "lookup" | "timestamp" | (string & {});
 export type UserSkillDetailSlug = (UserSkillSlugEnum) | (string);
 export type UserStatusState = (UserStatusStateEnum) | (string);
 export type UserStockBonus = {

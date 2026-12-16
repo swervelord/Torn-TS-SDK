@@ -1,4 +1,4 @@
-import type { AttacksFullResponse, AttacksResponse, FactionApplicationsResponse, FactionBalanceResponse, FactionBasicResponse, FactionChainReportResponse, FactionChainsResponse, FactionContributorsResponse, FactionCrimeExpResponse, FactionCrimeResponse, FactionCrimesResponse, FactionHofResponse, FactionLookupResponse, FactionMembersResponse, FactionOngoingChainResponse, FactionPositionsResponse, FactionRacketsResponse, FactionRaidWarReportResponse, FactionRaidsResponse, FactionRankedWarReportResponse, FactionRankedWarResponse, FactionSearchResponse, FactionStatsResponse, FactionTerritoriesOwnershipResponse, FactionTerritoriesResponse, FactionTerritoryWarReportResponse, FactionTerritoryWarsHistoryResponse, FactionUpgradesResponse, FactionWarfareResponse, FactionWarsResponse, NewsResponse, ReportsResponse, RevivesFullResponse, RevivesResponse, TimestampResponse } from "../generated/models.ts";
+import type { FactionNewsResponse, AttacksFullResponse, AttacksResponse, FactionApplicationsResponse, FactionBalanceResponse, FactionBasicResponse, FactionChainReportResponse, FactionChainsResponse, FactionContributorsResponse, FactionCrimeExpResponse, FactionCrimeResponse, FactionCrimesResponse, FactionHofResponse, FactionLookupResponse, FactionMembersResponse, FactionOngoingChainResponse, FactionPositionsResponse, FactionRacketsResponse, FactionRaidWarReportResponse, FactionRaidsResponse, FactionRankedWarReportResponse, FactionRankedWarResponse, FactionSearchResponse, FactionStatsResponse, FactionTerritoriesOwnershipResponse, FactionTerritoriesResponse, FactionTerritoryWarReportResponse, FactionTerritoryWarsHistoryResponse, FactionUpgradesResponse, FactionWarfareResponse, FactionWarsResponse, ReportsResponse, RevivesFullResponse, RevivesResponse, TimestampResponse } from "../generated/models.ts";
 import type { TornClient } from "../client.ts";
 import type { HttpTransport } from "../transport.ts";
 import { ResourceApi, RawSelectionBundle, type OptionsOrId } from "./runtime.ts";
@@ -171,8 +171,8 @@ export class FactionApi extends ResourceApi<FactionOptions, "faction"> {
   async weapons(options: OptionsOrId<FactionOptions> = new FactionOptions()): Promise<FactionWeaponsBundle> {
     return this.executeTyped<FactionWeaponsBundle>("weapons", options, "FactionWeaponsBundle", true);
   }
-  async news(options: OptionsOrId<FactionOptions> = new FactionOptions()): Promise<NewsResponse> {
-    return this.executeTyped<NewsResponse>("news", options, "NewsResponse", false);
+  async news(options: OptionsOrId<FactionOptions> = new FactionOptions()): Promise<FactionNewsResponse> {
+    return this.executeTyped<FactionNewsResponse>("news", options, "FactionNewsResponse", false);
   }
   async upgrades(options: OptionsOrId<FactionOptions> = new FactionOptions()): Promise<FactionUpgradesResponse> {
     return this.executeTyped<FactionUpgradesResponse>("upgrades", options, "FactionUpgradesResponse", false);

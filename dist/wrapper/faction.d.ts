@@ -1,4 +1,4 @@
-import type { AttacksFullResponse, AttacksResponse, FactionApplicationsResponse, FactionBalanceResponse, FactionBasicResponse, FactionChainReportResponse, FactionChainsResponse, FactionContributorsResponse, FactionCrimeExpResponse, FactionCrimeResponse, FactionCrimesResponse, FactionHofResponse, FactionLookupResponse, FactionMembersResponse, FactionOngoingChainResponse, FactionPositionsResponse, FactionRacketsResponse, FactionRaidWarReportResponse, FactionRaidsResponse, FactionRankedWarReportResponse, FactionRankedWarResponse, FactionSearchResponse, FactionStatsResponse, FactionTerritoriesOwnershipResponse, FactionTerritoriesResponse, FactionTerritoryWarReportResponse, FactionTerritoryWarsHistoryResponse, FactionUpgradesResponse, FactionWarfareResponse, FactionWarsResponse, NewsResponse, ReportsResponse, RevivesFullResponse, RevivesResponse, TimestampResponse } from "../generated/models.js";
+import type { FactionNewsResponse, AttacksFullResponse, AttacksResponse, FactionApplicationsResponse, FactionBalanceResponse, FactionBasicResponse, FactionChainReportResponse, FactionChainsResponse, FactionContributorsResponse, FactionCrimeExpResponse, FactionCrimeResponse, FactionCrimesResponse, FactionHofResponse, FactionLookupResponse, FactionMembersResponse, FactionOngoingChainResponse, FactionPositionsResponse, FactionRacketsResponse, FactionRaidWarReportResponse, FactionRaidsResponse, FactionRankedWarReportResponse, FactionRankedWarResponse, FactionSearchResponse, FactionStatsResponse, FactionTerritoriesOwnershipResponse, FactionTerritoriesResponse, FactionTerritoryWarReportResponse, FactionTerritoryWarsHistoryResponse, FactionUpgradesResponse, FactionWarfareResponse, FactionWarsResponse, ReportsResponse, RevivesFullResponse, RevivesResponse, TimestampResponse } from "../generated/models.js";
 import type { TornClient } from "../client.js";
 import type { HttpTransport } from "../transport.js";
 import { ResourceApi, RawSelectionBundle, type OptionsOrId } from "./runtime.js";
@@ -66,7 +66,7 @@ export declare class FactionApi extends ResourceApi<FactionOptions, "faction"> {
     utilities(options?: OptionsOrId<FactionOptions>): Promise<FactionUtilitiesBundle>;
     warfare(options?: OptionsOrId<FactionOptions>): Promise<FactionWarfareResponse>;
     weapons(options?: OptionsOrId<FactionOptions>): Promise<FactionWeaponsBundle>;
-    news(options?: OptionsOrId<FactionOptions>): Promise<NewsResponse>;
+    news(options?: OptionsOrId<FactionOptions>): Promise<FactionNewsResponse>;
     upgrades(options?: OptionsOrId<FactionOptions>): Promise<FactionUpgradesResponse>;
     dirtybombsRaw(options?: OptionsOrId<FactionOptions>): Promise<RawSelectionBundle>;
     inventoryRaw(options?: OptionsOrId<FactionOptions>): Promise<RawSelectionBundle>;

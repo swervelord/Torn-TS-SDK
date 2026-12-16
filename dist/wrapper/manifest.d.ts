@@ -1,7 +1,7 @@
 /** Public facade inventory retained for exhaustive dispatch and coverage tests. */
 export declare const facadeManifest: {
     readonly user: {
-        readonly selections: readonly ["revivesFull", "search", "virus", "organizedcrimes", "snapshot", "ammo", "attacks", "attacksfull", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "hof", "honors", "icons", "inventory", "itemmods", "itemmod", "itemmarket", "job", "jobpoints", "jobranks", "list", "log", "lookup", "medals", "merits", "messages", "missions", "money", "newevents", "networth", "newmessages", "notifications", "organizedcrime", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "timestamp", "trade", "trades", "travel", "weaponexp", "workstats", "halloween", "travelinventory", "auctionhouse"];
+        readonly selections: readonly ["revivesFull", "search", "virus", "organizedcrimes", "snapshot", "ammo", "attacks", "attacksfull", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "hof", "honors", "icons", "inventory", "itemmods", "itemmod", "itemmarket", "job", "jobpoints", "jobranks", "bloodtype", "playerlists", "referrals", "list", "log", "lookup", "medals", "merits", "messages", "missions", "money", "newevents", "networth", "newmessages", "notifications", "organizedcrime", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "timestamp", "trade", "trades", "travel", "weaponexp", "workstats", "halloween", "travelinventory", "auctionhouse"];
         readonly options: readonly ["crime_id", "trade_id"];
         readonly methods: readonly [{
             readonly method: "search";
@@ -139,6 +139,24 @@ export declare const facadeManifest: {
             readonly method: "jobpoints";
             readonly returnType: "UserJobPointsResponse";
             readonly selection: "jobpoints";
+            readonly alias: null;
+            readonly idArgument: false;
+        }, {
+            readonly method: "bloodtype";
+            readonly returnType: "UserBloodTypeResponse";
+            readonly selection: "bloodtype";
+            readonly alias: null;
+            readonly idArgument: false;
+        }, {
+            readonly method: "playerlists";
+            readonly returnType: "UserPlayerListsResponse";
+            readonly selection: "playerlists";
+            readonly alias: null;
+            readonly idArgument: false;
+        }, {
+            readonly method: "referrals";
+            readonly returnType: "UserReferralsResponse";
+            readonly selection: "referrals";
             readonly alias: null;
             readonly idArgument: false;
         }, {
@@ -467,10 +485,10 @@ export declare const facadeManifest: {
             readonly selection: "medals";
             readonly alias: null;
         }];
-        readonly rawMethods: readonly [readonly ["searchRaw", "search"], readonly ["virusRaw", "virus"], readonly ["organizedcrimesRaw", "organizedcrimes"], readonly ["networthRaw", "networth"], readonly ["neweventsRaw", "newevents"], readonly ["missionsRaw", "missions"], readonly ["moneyRaw", "money"], readonly ["organizedcrimeRaw", "organizedcrime"], readonly ["perksRaw", "perks"], readonly ["newmessagesRaw", "newmessages"], readonly ["notificationsRaw", "notifications"], readonly ["listRaw", "list"], readonly ["logRaw", "log"], readonly ["jobpointsRaw", "jobpoints"], readonly ["jobranksRaw", "jobranks"], readonly ["meritsRaw", "merits"], readonly ["messagesRaw", "messages"], readonly ["lookupRaw", "lookup"], readonly ["medalsRaw", "medals"], readonly ["personalstatsRaw", "personalstats"], readonly ["stocksRaw", "stocks"], readonly ["timestampRaw", "timestamp"], readonly ["tradeRaw", "trade"], readonly ["tradesRaw", "trades"], readonly ["revivesfullRaw", "revivesfull"], readonly ["skillsRaw", "skills"], readonly ["workstatsRaw", "workstats"], readonly ["travelRaw", "travel"], readonly ["weaponexpRaw", "weaponexp"], readonly ["propertyRaw", "property"], readonly ["racesRaw", "races"], readonly ["profileRaw", "profile"], readonly ["propertiesRaw", "properties"], readonly ["reportsRaw", "reports"], readonly ["revivesRaw", "revives"], readonly ["racingrecordsRaw", "racingrecords"], readonly ["refillsRaw", "refills"], readonly ["cooldownsRaw", "cooldowns"], readonly ["crimesRaw", "crimes"], readonly ["calendarRaw", "calendar"], readonly ["casinoRaw", "casino"], readonly ["competitionRaw", "competition"], readonly ["displayRaw", "display"], readonly ["educationRaw", "education"], readonly ["criminalrecordRaw", "criminalrecord"], readonly ["discordRaw", "discord"], readonly ["attacksfullRaw", "attacksfull"], readonly ["barsRaw", "bars"], readonly ["ammoRaw", "ammo"], readonly ["attacksRaw", "attacks"], readonly ["bazaarRaw", "bazaar"], readonly ["bountiesRaw", "bounties"], readonly ["basicRaw", "basic"], readonly ["battlestatsRaw", "battlestats"], readonly ["enlistedcarsRaw", "enlistedcars"], readonly ["hofRaw", "hof"], readonly ["honorsRaw", "honors"], readonly ["forumthreadsRaw", "forumthreads"], readonly ["gymRaw", "gym"], readonly ["itemmarketRaw", "itemmarket"], readonly ["itemmodsRaw", "itemmods"], readonly ["jobRaw", "job"], readonly ["iconsRaw", "icons"], readonly ["inventoryRaw", "inventory"], readonly ["factionRaw", "faction"], readonly ["equipmentRaw", "equipment"], readonly ["eventsRaw", "events"], readonly ["forumpostsRaw", "forumposts"], readonly ["forumsubscribedthreadsRaw", "forumsubscribedthreads"], readonly ["forumfeedRaw", "forumfeed"], readonly ["forumfriendsRaw", "forumfriends"], readonly ["halloweenRaw", "halloween"], readonly ["travelinventoryRaw", "travelinventory"], readonly ["auctionhouseRaw", "auctionhouse"]];
+        readonly rawMethods: readonly [readonly ["searchRaw", "search"], readonly ["virusRaw", "virus"], readonly ["organizedcrimesRaw", "organizedcrimes"], readonly ["networthRaw", "networth"], readonly ["neweventsRaw", "newevents"], readonly ["missionsRaw", "missions"], readonly ["moneyRaw", "money"], readonly ["organizedcrimeRaw", "organizedcrime"], readonly ["perksRaw", "perks"], readonly ["newmessagesRaw", "newmessages"], readonly ["notificationsRaw", "notifications"], readonly ["listRaw", "list"], readonly ["logRaw", "log"], readonly ["jobpointsRaw", "jobpoints"], readonly ["bloodtypeRaw", "bloodtype"], readonly ["playerlistsRaw", "playerlists"], readonly ["referralsRaw", "referrals"], readonly ["jobranksRaw", "jobranks"], readonly ["meritsRaw", "merits"], readonly ["messagesRaw", "messages"], readonly ["lookupRaw", "lookup"], readonly ["medalsRaw", "medals"], readonly ["personalstatsRaw", "personalstats"], readonly ["stocksRaw", "stocks"], readonly ["timestampRaw", "timestamp"], readonly ["tradeRaw", "trade"], readonly ["tradesRaw", "trades"], readonly ["revivesfullRaw", "revivesfull"], readonly ["skillsRaw", "skills"], readonly ["workstatsRaw", "workstats"], readonly ["travelRaw", "travel"], readonly ["weaponexpRaw", "weaponexp"], readonly ["propertyRaw", "property"], readonly ["racesRaw", "races"], readonly ["profileRaw", "profile"], readonly ["propertiesRaw", "properties"], readonly ["reportsRaw", "reports"], readonly ["revivesRaw", "revives"], readonly ["racingrecordsRaw", "racingrecords"], readonly ["refillsRaw", "refills"], readonly ["cooldownsRaw", "cooldowns"], readonly ["crimesRaw", "crimes"], readonly ["calendarRaw", "calendar"], readonly ["casinoRaw", "casino"], readonly ["competitionRaw", "competition"], readonly ["displayRaw", "display"], readonly ["educationRaw", "education"], readonly ["criminalrecordRaw", "criminalrecord"], readonly ["discordRaw", "discord"], readonly ["attacksfullRaw", "attacksfull"], readonly ["barsRaw", "bars"], readonly ["ammoRaw", "ammo"], readonly ["attacksRaw", "attacks"], readonly ["bazaarRaw", "bazaar"], readonly ["bountiesRaw", "bounties"], readonly ["basicRaw", "basic"], readonly ["battlestatsRaw", "battlestats"], readonly ["enlistedcarsRaw", "enlistedcars"], readonly ["hofRaw", "hof"], readonly ["honorsRaw", "honors"], readonly ["forumthreadsRaw", "forumthreads"], readonly ["gymRaw", "gym"], readonly ["itemmarketRaw", "itemmarket"], readonly ["itemmodsRaw", "itemmods"], readonly ["jobRaw", "job"], readonly ["iconsRaw", "icons"], readonly ["inventoryRaw", "inventory"], readonly ["factionRaw", "faction"], readonly ["equipmentRaw", "equipment"], readonly ["eventsRaw", "events"], readonly ["forumpostsRaw", "forumposts"], readonly ["forumsubscribedthreadsRaw", "forumsubscribedthreads"], readonly ["forumfeedRaw", "forumfeed"], readonly ["forumfriendsRaw", "forumfriends"], readonly ["halloweenRaw", "halloween"], readonly ["travelinventoryRaw", "travelinventory"], readonly ["auctionhouseRaw", "auctionhouse"]];
     };
     readonly company: {
-        readonly selections: readonly ["applications", "companies", "employees", "lookup", "news", "profile", "search", "snapshot", "stock", "timestamp"];
+        readonly selections: readonly ["applications", "companies", "employees", "lookup", "news", "profile", "search", "snapshot", "stock", "incomechart", "timestamp"];
         readonly options: readonly [];
         readonly methods: readonly [{
             readonly method: "lookup";
@@ -533,13 +551,19 @@ export declare const facadeManifest: {
             readonly alias: null;
             readonly idArgument: false;
         }, {
+            readonly method: "incomechart";
+            readonly returnType: "CompanyIncomeChartResponse";
+            readonly selection: "incomechart";
+            readonly alias: null;
+            readonly idArgument: false;
+        }, {
             readonly method: "stock";
             readonly returnType: "CompanyStockResponse";
             readonly selection: "stock";
             readonly alias: null;
             readonly idArgument: false;
         }];
-        readonly rawMethods: readonly [readonly ["applicationsRaw", "applications"], readonly ["companiesRaw", "companies"], readonly ["employeesRaw", "employees"], readonly ["lookupRaw", "lookup"], readonly ["newsRaw", "news"], readonly ["profileRaw", "profile"], readonly ["searchRaw", "search"], readonly ["stockRaw", "stock"], readonly ["timestampRaw", "timestamp"]];
+        readonly rawMethods: readonly [readonly ["applicationsRaw", "applications"], readonly ["companiesRaw", "companies"], readonly ["employeesRaw", "employees"], readonly ["lookupRaw", "lookup"], readonly ["newsRaw", "news"], readonly ["profileRaw", "profile"], readonly ["searchRaw", "search"], readonly ["incomechartRaw", "incomechart"], readonly ["stockRaw", "stock"], readonly ["timestampRaw", "timestamp"]];
     };
     readonly faction: {
         readonly selections: readonly ["revivesFull", "dirtybombs", "dirtbombs", "inventory", "warfarechains", "warfareraids", "warfareranked", "warfareterritory", "snapshot", "revives", "reports", "revivesfull", "stats", "search", "rankedwars", "rackets", "positions", "raidreport", "rankedwarreport", "raids", "utilities", "upgrades", "warfare", "weapons", "wars", "timestamp", "territory", "temporary", "territoryownership", "territorywars", "territorywarreport", "caches", "boosters", "cesium", "chainreport", "chain", "basic", "armor", "applications", "attacks", "balance", "attacksfull", "lookup", "hof", "medical", "news", "members", "drugs", "contributors", "chains", "crime", "crimes", "crimeexp", "headlines", "ochistory"];
@@ -846,7 +870,7 @@ export declare const facadeManifest: {
             readonly idArgument: false;
         }, {
             readonly method: "news";
-            readonly returnType: "NewsResponse";
+            readonly returnType: "FactionNewsResponse";
             readonly selection: "news";
             readonly alias: null;
             readonly idArgument: false;
@@ -1084,7 +1108,7 @@ export declare const facadeManifest: {
         readonly rawMethods: readonly [readonly ["recordsRaw", "records"], readonly ["racesRaw", "races"], readonly ["tracksRaw", "tracks"], readonly ["timestampRaw", "timestamp"], readonly ["carupgradesRaw", "carupgrades"], readonly ["carsRaw", "cars"], readonly ["raceRaw", "race"], readonly ["lookupRaw", "lookup"]];
     };
     readonly torn: {
-        readonly selections: readonly ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"];
+        readonly selections: readonly ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "itembonuses", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"];
         readonly options: readonly ["crime_id", "ids", "log_category_id", "stock_id"];
         readonly methods: readonly [{
             readonly method: "museum";
@@ -1102,6 +1126,12 @@ export declare const facadeManifest: {
             readonly method: "items";
             readonly returnType: "TornItemsResponse";
             readonly selection: "items";
+            readonly alias: null;
+            readonly idArgument: false;
+        }, {
+            readonly method: "itembonuses";
+            readonly returnType: "TornItemBonusesResponse";
+            readonly selection: "itembonuses";
             readonly alias: null;
             readonly idArgument: false;
         }, {
@@ -1354,6 +1384,6 @@ export declare const facadeManifest: {
             readonly selection: "rankedwartemplates";
             readonly alias: null;
         }];
-        readonly rawMethods: readonly [readonly ["museumRaw", "museum"], readonly ["meritsRaw", "merits"], readonly ["medalsRaw", "medals"], readonly ["organisedcrimesRaw", "organisedcrimes"], readonly ["pawnshopRaw", "pawnshop"], readonly ["organizedcrimesRaw", "organizedcrimes"], readonly ["itemstatsRaw", "itemstats"], readonly ["itemsRaw", "items"], readonly ["logcategoriesRaw", "logcategories"], readonly ["lookupRaw", "lookup"], readonly ["logtypesRaw", "logtypes"], readonly ["stocksRaw", "stocks"], readonly ["statsRaw", "stats"], readonly ["subcrimesRaw", "subcrimes"], readonly ["timestampRaw", "timestamp"], readonly ["territoryRaw", "territory"], readonly ["propertiesRaw", "properties"], readonly ["pokertablesRaw", "pokertables"], readonly ["rockpaperscissorsRaw", "rockpaperscissors"], readonly ["shopliftingRaw", "shoplifting"], readonly ["searchforcashRaw", "searchforcash"], readonly ["companiesRaw", "companies"], readonly ["cityshopsRaw", "cityshops"], readonly ["competitionRaw", "competition"], readonly ["educationRaw", "education"], readonly ["crimesRaw", "crimes"], readonly ["bankRaw", "bank"], readonly ["attacklogRaw", "attacklog"], readonly ["bountiesRaw", "bounties"], readonly ["cardsRaw", "cards"], readonly ["calendarRaw", "calendar"], readonly ["honorsRaw", "honors"], readonly ["hofRaw", "hof"], readonly ["itemammoRaw", "itemammo"], readonly ["itemmodsRaw", "itemmods"], readonly ["itemdetailsRaw", "itemdetails"], readonly ["eliminationteamRaw", "eliminationteam"], readonly ["eliminationRaw", "elimination"], readonly ["factionhofRaw", "factionhof"], readonly ["gymsRaw", "gyms"], readonly ["factiontreeRaw", "factiontree"], readonly ["halloweenRaw", "halloween"], readonly ["headlinesRaw", "headlines"], readonly ["rankedwartemplatesRaw", "rankedwartemplates"]];
+        readonly rawMethods: readonly [readonly ["museumRaw", "museum"], readonly ["meritsRaw", "merits"], readonly ["medalsRaw", "medals"], readonly ["organisedcrimesRaw", "organisedcrimes"], readonly ["pawnshopRaw", "pawnshop"], readonly ["organizedcrimesRaw", "organizedcrimes"], readonly ["itemstatsRaw", "itemstats"], readonly ["itemsRaw", "items"], readonly ["logcategoriesRaw", "logcategories"], readonly ["lookupRaw", "lookup"], readonly ["logtypesRaw", "logtypes"], readonly ["stocksRaw", "stocks"], readonly ["statsRaw", "stats"], readonly ["subcrimesRaw", "subcrimes"], readonly ["timestampRaw", "timestamp"], readonly ["territoryRaw", "territory"], readonly ["propertiesRaw", "properties"], readonly ["pokertablesRaw", "pokertables"], readonly ["rockpaperscissorsRaw", "rockpaperscissors"], readonly ["shopliftingRaw", "shoplifting"], readonly ["searchforcashRaw", "searchforcash"], readonly ["companiesRaw", "companies"], readonly ["cityshopsRaw", "cityshops"], readonly ["competitionRaw", "competition"], readonly ["educationRaw", "education"], readonly ["crimesRaw", "crimes"], readonly ["bankRaw", "bank"], readonly ["attacklogRaw", "attacklog"], readonly ["bountiesRaw", "bounties"], readonly ["cardsRaw", "cards"], readonly ["calendarRaw", "calendar"], readonly ["itembonusesRaw", "itembonuses"], readonly ["honorsRaw", "honors"], readonly ["hofRaw", "hof"], readonly ["itemammoRaw", "itemammo"], readonly ["itemmodsRaw", "itemmods"], readonly ["itemdetailsRaw", "itemdetails"], readonly ["eliminationteamRaw", "eliminationteam"], readonly ["eliminationRaw", "elimination"], readonly ["factionhofRaw", "factionhof"], readonly ["gymsRaw", "gyms"], readonly ["factiontreeRaw", "factiontree"], readonly ["halloweenRaw", "halloween"], readonly ["headlinesRaw", "headlines"], readonly ["rankedwartemplatesRaw", "rankedwartemplates"]];
     };
 };

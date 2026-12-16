@@ -76,7 +76,7 @@ export class BaseOptions {
   withStat(value: string): this {this.stat=value;return this;}
   withFilters(value: string): this {this.filters=value;return this;}
   withSort(value: SortOrder | "ASC" | "DESC"): this {this.sort=value;return this;}
-  /** Sets `sortby` (spec 6.24). Prefer this over the deprecated crime `filters` field values and attack/revive `filters=idFilter` (removal scheduled July 1, 2027). */
+  /** Sets `sortby` (spec 6.24). Prefer this over the deprecated crime `filters` field values and attack/revive `filters=idFilter` (removal scheduled June 1, 2027). */
   withSortBy(value: SortBy): this {this.sortby=value;return this;}
   withStriptags(value: boolean): this {this.striptags=value;return this;}
   withTarget(value: string): this {this.target=value;return this;}
@@ -87,7 +87,7 @@ export class BaseOptions {
   withComment(value: string): this {this.comment=value;return this;}
   withTimestamp(value: string): this {this.timestamp=value;return this;}
   withCursor(value: string): this {return this.withExtraFilter("cursor",value);}
-  /** Sets `nanostamp` (user `log` paging cursor, spec 6.22). */
+  /** Sets `nanostamp` (paging cursor for user `log` and faction `news`). */
   withNanostamp(value: string | number | bigint): this {return this.withExtraFilter("nanostamp",String(value));}
   withExecutionOptions(value: ExecutionOptions): this {this.executionOptions={...value};return this;}
   withMaxAttempts(value: number): this {this.executionOptions.maxAttempts=value;return this;}

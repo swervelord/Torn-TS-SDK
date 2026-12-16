@@ -8,8 +8,8 @@ import type { TornClient } from '../src/client.ts';
 import type { RequestPlan } from '../src/types.ts';
 
 describe('complete pinned OpenAPI surface',()=>{
- test('all 786 schemas and 250 operations are exported as methods',()=>{
-  expect(componentSchemaNames).toHaveLength(786);expect(operationIds).toHaveLength(250);
+ test('all 806 schemas and 256 operations are exported as methods',()=>{
+  expect(componentSchemaNames).toHaveLength(806);expect(operationIds).toHaveLength(256);
   for(const name of componentSchemaNames)expect(schemas[name]).toBeDefined();
   const api=new OpenApi({} as TornClient);
   for(const id of operationIds){const d=operationDefinitions[id]!;expect(typeof Reflect.get(api,d.camel)).toBe('function');}

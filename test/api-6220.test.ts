@@ -27,14 +27,14 @@ const liveItemStats = await fixture<JsonValue>('torn_itemstats');
 const clone = <T>(value: T): T => structuredClone(value);
 
 describe('6.22.0 inventory', () => {
-  test('pinned version, 250 operations, 786 schemas, 215 capability selections, 72 paginated operations (6.24.1 pin)', () => {
-    expect(SPEC_VERSION).toBe('6.24.1');
-    expect((spec as { info: { version: string } }).info.version).toBe('6.24.1');
-    expect(operationIds).toHaveLength(250);
-    expect(componentSchemaNames).toHaveLength(786);
+  test('pinned version, 256 operations, 806 schemas, 220 capability selections, 74 paginated operations (6.28.0 pin)', () => {
+    expect(SPEC_VERSION).toBe('6.28.0');
+    expect((spec as { info: { version: string } }).info.version).toBe('6.28.0');
+    expect(operationIds).toHaveLength(256);
+    expect(componentSchemaNames).toHaveLength(806);
     const selections = Object.values(defaultCapabilities.resources).reduce((n, r) => n + (r.selections?.length ?? 0), 0);
-    expect(selections).toBe(215);
-    expect(paginatedOperationIds).toHaveLength(72);
+    expect(selections).toBe(220);
+    expect(paginatedOperationIds).toHaveLength(74);
   });
 });
 
@@ -69,7 +69,7 @@ describe('getTornRankedWarTemplates', () => {
 
 describe('wire_name and type overrides (TornItemStatsResponse.itemdetails sent as itemstats; TornItemStats.name is a string)', () => {
   test('the shared overrides are embedded and the generated type exposes both names', () => {
-    expect(SPEC_OVERRIDES.map(o => `${o.schema}.${o.property}:${o.change}`)).toEqual(['TornItemStatsResponse.itemdetails:wire_name', 'TornItemStats.name:type', 'KeyLogResponse.is_cached:optional', 'KeyLogResponse.parameters:optional', 'FactionCrimeRewardItem.uids:optional', 'TornCityStatsResponse.mails_friends:optional', 'TornCityStatsResponse.mails_coworkers:optional', 'TornCityStatsResponse.mails_spouses:optional']);
+    expect(SPEC_OVERRIDES.map(o => `${o.schema}.${o.property}:${o.change}`)).toEqual(['TornItemStatsResponse.itemdetails:wire_name', 'TornItemStats.name:type', 'KeyLogResponse.is_cached:optional', 'KeyLogResponse.parameters:optional', 'KeyLogResponse.value:type', 'FactionCrimeRewardItem.uids:optional', 'TornCityStatsResponse.mails_friends:optional', 'TornCityStatsResponse.mails_coworkers:optional', 'TornCityStatsResponse.mails_spouses:optional', 'FactionCrimeRewardPayout.amount:optional', 'FactionCrimeUser.name:optional']);
     expect(schemas.TornItemStatsResponse!['x-sdk-wire-names']).toEqual({ itemdetails: 'itemstats' });
     expect(schemas.TornItemStats!.properties!.name).toMatchObject({ type: 'string' });
   });

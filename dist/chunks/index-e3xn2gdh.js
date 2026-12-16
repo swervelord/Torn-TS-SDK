@@ -1,6 +1,6 @@
 import {
   decodeManualModel2
-} from "./index-v2mz2kvz.js";
+} from "./index-1hg18d3z.js";
 import {
   accessLevelOrder2,
   selectionAccessLevels2,
@@ -12,7 +12,7 @@ import {
   OperationPager2,
   Pagers2,
   OpenApi2
-} from "./index-q577yar9.js";
+} from "./index-1nxteahn.js";
 import {
   tornErrorCodeInfo2,
   defaultRetryPolicy2,
@@ -38,7 +38,7 @@ import {
   decodeModel2,
   operationPlan2,
   clientValidationMode
-} from "./index-gmqjmbqh.js";
+} from "./index-7ds6fgve.js";
 
 // src/json.ts
 function parseLosslessJson2(text) {
@@ -131,6 +131,13 @@ var selectionModelDefinitions2 = {
       inputRoots: [
         "bazaar",
         "_metadata"
+      ]
+    },
+    bloodtype: {
+      model: "UserBloodTypeResponse",
+      manual: false,
+      inputRoots: [
+        "bloodtype"
       ]
     },
     bounties: {
@@ -472,6 +479,14 @@ var selectionModelDefinitions2 = {
       manual: false,
       inputRoots: []
     },
+    playerlists: {
+      model: "UserPlayerListsResponse",
+      manual: false,
+      inputRoots: [
+        "playerlists",
+        "_metadata"
+      ]
+    },
     profile: {
       model: "UserProfileResponse",
       manual: false,
@@ -507,6 +522,14 @@ var selectionModelDefinitions2 = {
       manual: false,
       inputRoots: [
         "racingrecords"
+      ]
+    },
+    referrals: {
+      model: "UserReferralsResponse",
+      manual: false,
+      inputRoots: [
+        "referrals",
+        "_metadata"
       ]
     },
     refills: {
@@ -652,6 +675,13 @@ var selectionModelDefinitions2 = {
       inputRoots: [
         "company_employees",
         "employees"
+      ]
+    },
+    incomechart: {
+      model: "CompanyIncomeChartResponse",
+      manual: false,
+      inputRoots: [
+        "incomechart"
       ]
     },
     lookup: {
@@ -883,7 +913,7 @@ var selectionModelDefinitions2 = {
       ]
     },
     news: {
-      model: "NewsResponse",
+      model: "FactionNewsResponse",
       manual: false,
       inputRoots: [
         "news",
@@ -1492,6 +1522,13 @@ var selectionModelDefinitions2 = {
         "itemammo"
       ]
     },
+    itembonuses: {
+      model: "TornItemBonusesResponse",
+      manual: false,
+      inputRoots: [
+        "itembonuses"
+      ]
+    },
     itemdetails: {
       model: "TornItemDetailsResponse",
       manual: false,
@@ -1739,7 +1776,7 @@ function decodeSelectionBatchSettled2(resource, selections, value, detailStock =
 
 // src/config.ts
 var DEFAULT_PER_IP_PER_MINUTE2 = 5000;
-var SDK_VERSION2 = "1.1.0";
+var SDK_VERSION2 = "1.2.0";
 var DEFAULT_USER_AGENT2 = `torn-sdk-typescript/${SDK_VERSION2}`;
 var INSPECT = Symbol.for("nodejs.util.inspect.custom");
 function defaultRateLimitConfig2() {
@@ -1966,7 +2003,7 @@ function redactedConfig2(config) {
 var capabilities_default = {
   spec: {
     title: "Torn API",
-    version: "6.24.1",
+    version: "6.28.0",
     openapi: "3.1.0",
     source_file: "spec/torn-openapi-current.json"
   },
@@ -1982,7 +2019,7 @@ var capabilities_default = {
       selection_schema: "CompanySelectionName",
       selection_schema_ref: "#/components/schemas/CompanySelectionName",
       selections_accept_unknown_strings: true,
-      selection_count: 10,
+      selection_count: 11,
       generic_supports_legacy: true,
       generic_parameters: [
         {
@@ -1993,6 +2030,9 @@ var capabilities_default = {
             oneOf: [
               {
                 $ref: "#/components/schemas/CompanyNewsCategory"
+              },
+              {
+                $ref: "#/components/schemas/CompanyIncomeChartCategoryEnum"
               }
             ]
           }
@@ -2105,6 +2145,9 @@ var capabilities_default = {
             oneOf: [
               {
                 $ref: "#/components/schemas/CompanyNewsCategory"
+              },
+              {
+                $ref: "#/components/schemas/CompanyIncomeChartCategoryEnum"
               }
             ]
           }
@@ -2378,6 +2421,58 @@ var capabilities_default = {
           notes: [],
           can_use_generic_endpoint: false,
           requires_direct_endpoint_only: true
+        },
+        {
+          name: "incomechart",
+          in_selection_enum: true,
+          standalone_only: false,
+          fallback_to_v1: false,
+          unavailable_in_v2: false,
+          endpoints: [
+            "/company/incomechart"
+          ],
+          query_parameters: [
+            "cat",
+            "comment",
+            "key",
+            "sort",
+            "timestamp"
+          ],
+          required_path_parameters: [],
+          response_schema_refs: [
+            "#/components/schemas/CompanyIncomeChart",
+            "#/components/schemas/CompanyIncomeChartDay",
+            "#/components/schemas/CompanyIncomeChartResponse",
+            "#/components/schemas/CompanyIncomeChartStock",
+            "#/components/schemas/CompanyIncomeChartTotals",
+            "#/components/schemas/CompanyStockId"
+          ],
+          response_top_level_fields: [
+            "incomechart"
+          ],
+          response_field_paths: [
+            "incomechart",
+            "incomechart.chart",
+            "incomechart.chart[]",
+            "incomechart.chart[].income",
+            "incomechart.chart[].stock",
+            "incomechart.chart[].stock[]",
+            "incomechart.chart[].stock[].amount",
+            "incomechart.chart[].stock[].id",
+            "incomechart.chart[].stock[].income",
+            "incomechart.chart[].timestamp",
+            "incomechart.totals",
+            "incomechart.totals.amount",
+            "incomechart.totals.income",
+            "incomechart.totals.stock",
+            "incomechart.totals.stock[]",
+            "incomechart.totals.stock[].amount",
+            "incomechart.totals.stock[].id",
+            "incomechart.totals.stock[].income"
+          ],
+          notes: [],
+          can_use_generic_endpoint: true,
+          requires_direct_endpoint_only: false
         },
         {
           name: "lookup",
@@ -2890,6 +2985,102 @@ var capabilities_default = {
             "employees[].status.until",
             "employees[].value",
             "employees[].wage"
+          ]
+        },
+        {
+          path: "/company/incomechart",
+          method: "get",
+          operation_id: "getMyCompanyIncomeChart",
+          selection_hint: "incomechart",
+          standalone_only: false,
+          parameters: [
+            {
+              name: "cat",
+              in: "query",
+              required: false,
+              schema: {
+                $ref: "#/components/schemas/CompanyIncomeChartCategoryEnum"
+              }
+            },
+            {
+              name: "comment",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "key",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "sort",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string",
+                default: "DESC",
+                enum: [
+                  "DESC",
+                  "ASC"
+                ]
+              }
+            },
+            {
+              name: "timestamp",
+              in: "query",
+              required: false,
+              schema: {
+                oneOf: [
+                  {
+                    type: "integer",
+                    format: "int32"
+                  },
+                  {
+                    type: "string"
+                  }
+                ]
+              }
+            }
+          ],
+          response_content_types: [
+            "application/json"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/CompanyIncomeChart",
+            "#/components/schemas/CompanyIncomeChartDay",
+            "#/components/schemas/CompanyIncomeChartResponse",
+            "#/components/schemas/CompanyIncomeChartStock",
+            "#/components/schemas/CompanyIncomeChartTotals",
+            "#/components/schemas/CompanyStockId"
+          ],
+          response_top_level_fields: [
+            "incomechart"
+          ],
+          response_field_paths: [
+            "incomechart",
+            "incomechart.chart",
+            "incomechart.chart[]",
+            "incomechart.chart[].income",
+            "incomechart.chart[].stock",
+            "incomechart.chart[].stock[]",
+            "incomechart.chart[].stock[].amount",
+            "incomechart.chart[].stock[].id",
+            "incomechart.chart[].stock[].income",
+            "incomechart.chart[].timestamp",
+            "incomechart.totals",
+            "incomechart.totals.amount",
+            "incomechart.totals.income",
+            "incomechart.totals.stock",
+            "incomechart.totals.stock[]",
+            "incomechart.totals.stock[].amount",
+            "incomechart.totals.stock[].id",
+            "incomechart.totals.stock[].income"
           ]
         },
         {
@@ -4932,6 +5123,7 @@ var capabilities_default = {
             "crime.rewards.items[].uids[]",
             "crime.rewards.money",
             "crime.rewards.payout",
+            "crime.rewards.payout.amount",
             "crime.rewards.payout.paid_at",
             "crime.rewards.payout.paid_by",
             "crime.rewards.payout.percentage",
@@ -4958,6 +5150,7 @@ var capabilities_default = {
             "crime.slots[].user.item_outcome.outcome",
             "crime.slots[].user.item_outcome.owned_by",
             "crime.slots[].user.joined_at",
+            "crime.slots[].user.name",
             "crime.slots[].user.outcome",
             "crime.slots[].user.outcome_duration",
             "crime.slots[].user.progress",
@@ -5073,6 +5266,7 @@ var capabilities_default = {
             "crimes[].rewards.items[].uids[]",
             "crimes[].rewards.money",
             "crimes[].rewards.payout",
+            "crimes[].rewards.payout.amount",
             "crimes[].rewards.payout.paid_at",
             "crimes[].rewards.payout.paid_by",
             "crimes[].rewards.payout.percentage",
@@ -5099,6 +5293,7 @@ var capabilities_default = {
             "crimes[].slots[].user.item_outcome.outcome",
             "crimes[].slots[].user.item_outcome.owned_by",
             "crimes[].slots[].user.joined_at",
+            "crimes[].slots[].user.name",
             "crimes[].slots[].user.outcome",
             "crimes[].slots[].user.outcome_duration",
             "crimes[].slots[].user.progress",
@@ -5475,6 +5670,7 @@ var capabilities_default = {
             "from",
             "key",
             "limit",
+            "nanostamp",
             "sort",
             "striptags",
             "timestamp",
@@ -5482,10 +5678,10 @@ var capabilities_default = {
           ],
           required_path_parameters: [],
           response_schema_refs: [
+            "#/components/schemas/FactionNewsResponse",
             "#/components/schemas/News",
-            "#/components/schemas/NewsResponse",
             "#/components/schemas/RequestLinks",
-            "#/components/schemas/RequestMetadataWithLinks"
+            "#/components/schemas/RequestMetadataWithLinksAndNanostamp"
           ],
           response_top_level_fields: [
             "_metadata",
@@ -5496,6 +5692,7 @@ var capabilities_default = {
             "_metadata.links",
             "_metadata.links.next",
             "_metadata.links.prev",
+            "_metadata.nanostamp",
             "news",
             "news[]",
             "news[].id",
@@ -8288,6 +8485,7 @@ var capabilities_default = {
             "crimes[].rewards.items[].uids[]",
             "crimes[].rewards.money",
             "crimes[].rewards.payout",
+            "crimes[].rewards.payout.amount",
             "crimes[].rewards.payout.paid_at",
             "crimes[].rewards.payout.paid_by",
             "crimes[].rewards.payout.percentage",
@@ -8314,6 +8512,7 @@ var capabilities_default = {
             "crimes[].slots[].user.item_outcome.outcome",
             "crimes[].slots[].user.item_outcome.owned_by",
             "crimes[].slots[].user.joined_at",
+            "crimes[].slots[].user.name",
             "crimes[].slots[].user.outcome",
             "crimes[].slots[].user.outcome_duration",
             "crimes[].slots[].user.progress",
@@ -8844,6 +9043,14 @@ var capabilities_default = {
               }
             },
             {
+              name: "nanostamp",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
               name: "sort",
               in: "query",
               required: false,
@@ -8899,10 +9106,10 @@ var capabilities_default = {
             "application/json"
           ],
           response_schema_refs: [
+            "#/components/schemas/FactionNewsResponse",
             "#/components/schemas/News",
-            "#/components/schemas/NewsResponse",
             "#/components/schemas/RequestLinks",
-            "#/components/schemas/RequestMetadataWithLinks"
+            "#/components/schemas/RequestMetadataWithLinksAndNanostamp"
           ],
           response_top_level_fields: [
             "_metadata",
@@ -8913,6 +9120,7 @@ var capabilities_default = {
             "_metadata.links",
             "_metadata.links.next",
             "_metadata.links.prev",
+            "_metadata.nanostamp",
             "news",
             "news[]",
             "news[].id",
@@ -11520,6 +11728,7 @@ var capabilities_default = {
             "crime.rewards.items[].uids[]",
             "crime.rewards.money",
             "crime.rewards.payout",
+            "crime.rewards.payout.amount",
             "crime.rewards.payout.paid_at",
             "crime.rewards.payout.paid_by",
             "crime.rewards.payout.percentage",
@@ -11546,6 +11755,7 @@ var capabilities_default = {
             "crime.slots[].user.item_outcome.outcome",
             "crime.slots[].user.item_outcome.owned_by",
             "crime.slots[].user.joined_at",
+            "crime.slots[].user.name",
             "crime.slots[].user.outcome",
             "crime.slots[].user.outcome_duration",
             "crime.slots[].user.progress",
@@ -18732,7 +18942,7 @@ var capabilities_default = {
       selection_schema: "TornSelectionName",
       selection_schema_ref: "#/components/schemas/TornSelectionName",
       selections_accept_unknown_strings: true,
-      selection_count: 44,
+      selection_count: 45,
       generic_supports_legacy: true,
       generic_parameters: [
         {
@@ -18749,6 +18959,9 @@ var capabilities_default = {
               },
               {
                 $ref: "#/components/schemas/TornItemCategory"
+              },
+              {
+                $ref: "#/components/schemas/TornStockChartCategoryEnum"
               }
             ]
           }
@@ -18936,6 +19149,9 @@ var capabilities_default = {
               },
               {
                 $ref: "#/components/schemas/TornItemCategory"
+              },
+              {
+                $ref: "#/components/schemas/TornStockChartCategoryEnum"
               }
             ]
           }
@@ -19979,6 +20195,48 @@ var capabilities_default = {
           requires_direct_endpoint_only: false
         },
         {
+          name: "itembonuses",
+          in_selection_enum: true,
+          standalone_only: false,
+          fallback_to_v1: false,
+          unavailable_in_v2: false,
+          endpoints: [
+            "/torn/itembonuses",
+            "/torn/{ids}/itembonuses"
+          ],
+          query_parameters: [
+            "comment",
+            "key",
+            "timestamp"
+          ],
+          required_path_parameters: [
+            "ids"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/ItemBonusId",
+            "#/components/schemas/ItemId",
+            "#/components/schemas/TornItemBonus",
+            "#/components/schemas/TornItemBonusTypeEnum",
+            "#/components/schemas/TornItemBonusesResponse"
+          ],
+          response_top_level_fields: [
+            "itembonuses"
+          ],
+          response_field_paths: [
+            "itembonuses",
+            "itembonuses[]",
+            "itembonuses[].description",
+            "itembonuses[].id",
+            "itembonuses[].items",
+            "itembonuses[].items[]",
+            "itembonuses[].name",
+            "itembonuses[].type"
+          ],
+          notes: [],
+          can_use_generic_endpoint: true,
+          requires_direct_endpoint_only: false
+        },
+        {
           name: "itemdetails",
           in_selection_enum: true,
           standalone_only: false,
@@ -20930,6 +21188,7 @@ var capabilities_default = {
             "/torn/{stockId}/stocks"
           ],
           query_parameters: [
+            "cat",
             "comment",
             "key",
             "timestamp"
@@ -22638,6 +22897,70 @@ var capabilities_default = {
           ]
         },
         {
+          path: "/torn/itembonuses",
+          method: "get",
+          operation_id: "getTornItemBonuses",
+          selection_hint: "itembonuses",
+          standalone_only: false,
+          parameters: [
+            {
+              name: "comment",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "key",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "timestamp",
+              in: "query",
+              required: false,
+              schema: {
+                oneOf: [
+                  {
+                    type: "integer",
+                    format: "int32"
+                  },
+                  {
+                    type: "string"
+                  }
+                ]
+              }
+            }
+          ],
+          response_content_types: [
+            "application/json"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/ItemBonusId",
+            "#/components/schemas/ItemId",
+            "#/components/schemas/TornItemBonus",
+            "#/components/schemas/TornItemBonusTypeEnum",
+            "#/components/schemas/TornItemBonusesResponse"
+          ],
+          response_top_level_fields: [
+            "itembonuses"
+          ],
+          response_field_paths: [
+            "itembonuses",
+            "itembonuses[]",
+            "itembonuses[].description",
+            "itembonuses[].id",
+            "itembonuses[].items",
+            "itembonuses[].items[]",
+            "itembonuses[].name",
+            "itembonuses[].type"
+          ]
+        },
+        {
           path: "/torn/itemmods",
           method: "get",
           operation_id: "getTornItemMods",
@@ -24215,6 +24538,81 @@ var capabilities_default = {
           ]
         },
         {
+          path: "/torn/{ids}/itembonuses",
+          method: "get",
+          operation_id: "getTornItemBonusesSpecific",
+          selection_hint: "itembonuses",
+          standalone_only: false,
+          parameters: [
+            {
+              name: "ids",
+              in: "path",
+              required: true,
+              schema: {
+                type: "array",
+                items: {
+                  $ref: "#/components/schemas/ItemBonusId"
+                }
+              }
+            },
+            {
+              name: "comment",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "key",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "timestamp",
+              in: "query",
+              required: false,
+              schema: {
+                oneOf: [
+                  {
+                    type: "integer",
+                    format: "int32"
+                  },
+                  {
+                    type: "string"
+                  }
+                ]
+              }
+            }
+          ],
+          response_content_types: [
+            "application/json"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/ItemBonusId",
+            "#/components/schemas/ItemId",
+            "#/components/schemas/TornItemBonus",
+            "#/components/schemas/TornItemBonusTypeEnum",
+            "#/components/schemas/TornItemBonusesResponse"
+          ],
+          response_top_level_fields: [
+            "itembonuses"
+          ],
+          response_field_paths: [
+            "itembonuses",
+            "itembonuses[]",
+            "itembonuses[].description",
+            "itembonuses[].id",
+            "itembonuses[].items",
+            "itembonuses[].items[]",
+            "itembonuses[].name",
+            "itembonuses[].type"
+          ]
+        },
+        {
           path: "/torn/{ids}/itemdetails",
           method: "get",
           operation_id: "getTornItemDetails",
@@ -24894,6 +25292,14 @@ var capabilities_default = {
               }
             },
             {
+              name: "cat",
+              in: "query",
+              required: false,
+              schema: {
+                $ref: "#/components/schemas/TornStockChartCategoryEnum"
+              }
+            },
+            {
               name: "comment",
               in: "query",
               required: false,
@@ -25120,7 +25526,7 @@ var capabilities_default = {
       selection_schema: "UserSelectionName",
       selection_schema_ref: "#/components/schemas/UserSelectionName",
       selections_accept_unknown_strings: true,
-      selection_count: 76,
+      selection_count: 79,
       generic_supports_legacy: true,
       generic_parameters: [
         {
@@ -25134,6 +25540,9 @@ var capabilities_default = {
               },
               {
                 $ref: "#/components/schemas/UserListEnum"
+              },
+              {
+                $ref: "#/components/schemas/UserPlayerListsCategoryEnum"
               },
               {
                 $ref: "#/components/schemas/PersonalStatsCategoryEnum"
@@ -25325,6 +25734,9 @@ var capabilities_default = {
               },
               {
                 $ref: "#/components/schemas/UserListEnum"
+              },
+              {
+                $ref: "#/components/schemas/UserPlayerListsCategoryEnum"
               },
               {
                 $ref: "#/components/schemas/PersonalStatsCategoryEnum"
@@ -25971,6 +26383,45 @@ var capabilities_default = {
             "bazaar.items[].uids[]",
             "bazaar.items[].uids[].price",
             "bazaar.items[].uids[].uid"
+          ],
+          notes: [],
+          can_use_generic_endpoint: true,
+          requires_direct_endpoint_only: false
+        },
+        {
+          name: "bloodtype",
+          in_selection_enum: true,
+          standalone_only: false,
+          fallback_to_v1: false,
+          unavailable_in_v2: false,
+          endpoints: [
+            "/user/bloodtype"
+          ],
+          query_parameters: [
+            "comment",
+            "key",
+            "timestamp"
+          ],
+          required_path_parameters: [],
+          response_schema_refs: [
+            "#/components/schemas/ItemId",
+            "#/components/schemas/UserBloodType",
+            "#/components/schemas/UserBloodTypeBag",
+            "#/components/schemas/UserBloodTypeResponse"
+          ],
+          response_top_level_fields: [
+            "bloodtype"
+          ],
+          response_field_paths: [
+            "bloodtype",
+            "bloodtype.bag",
+            "bloodtype.bag.id",
+            "bloodtype.bag.name",
+            "bloodtype.compatible_bags",
+            "bloodtype.compatible_bags[]",
+            "bloodtype.compatible_bags[].id",
+            "bloodtype.compatible_bags[].name",
+            "bloodtype.type"
           ],
           notes: [],
           can_use_generic_endpoint: true,
@@ -28188,6 +28639,7 @@ var capabilities_default = {
             "organizedCrime.rewards.items[].uids[]",
             "organizedCrime.rewards.money",
             "organizedCrime.rewards.payout",
+            "organizedCrime.rewards.payout.amount",
             "organizedCrime.rewards.payout.paid_at",
             "organizedCrime.rewards.payout.paid_by",
             "organizedCrime.rewards.payout.percentage",
@@ -28214,6 +28666,7 @@ var capabilities_default = {
             "organizedCrime.slots[].user.item_outcome.outcome",
             "organizedCrime.slots[].user.item_outcome.owned_by",
             "organizedCrime.slots[].user.joined_at",
+            "organizedCrime.slots[].user.name",
             "organizedCrime.slots[].user.outcome",
             "organizedCrime.slots[].user.outcome_duration",
             "organizedCrime.slots[].user.progress",
@@ -28284,6 +28737,7 @@ var capabilities_default = {
             "organizedcrimes[].rewards.items[].uids[]",
             "organizedcrimes[].rewards.money",
             "organizedcrimes[].rewards.payout",
+            "organizedcrimes[].rewards.payout.amount",
             "organizedcrimes[].rewards.payout.paid_at",
             "organizedcrimes[].rewards.payout.paid_by",
             "organizedcrimes[].rewards.payout.percentage",
@@ -28310,6 +28764,7 @@ var capabilities_default = {
             "organizedcrimes[].slots[].user.item_outcome.outcome",
             "organizedcrimes[].slots[].user.item_outcome.owned_by",
             "organizedcrimes[].slots[].user.joined_at",
+            "organizedcrimes[].slots[].user.name",
             "organizedcrimes[].slots[].user.outcome",
             "organizedcrimes[].slots[].user.outcome_duration",
             "organizedcrimes[].slots[].user.progress",
@@ -28716,6 +29171,71 @@ var capabilities_default = {
           requires_direct_endpoint_only: false
         },
         {
+          name: "playerlists",
+          in_selection_enum: true,
+          standalone_only: false,
+          fallback_to_v1: false,
+          unavailable_in_v2: false,
+          endpoints: [
+            "/user/playerlists"
+          ],
+          query_parameters: [
+            "cat",
+            "comment",
+            "key",
+            "limit",
+            "offset",
+            "sort",
+            "striptags",
+            "timestamp"
+          ],
+          required_path_parameters: [],
+          response_schema_refs: [
+            "#/components/schemas/FactionId",
+            "#/components/schemas/RequestLinks",
+            "#/components/schemas/RequestMetadataWithLinks",
+            "#/components/schemas/UserId",
+            "#/components/schemas/UserLastAction",
+            "#/components/schemas/UserLastActionStatusEnum",
+            "#/components/schemas/UserPlaneImageTypeEnum",
+            "#/components/schemas/UserPlayerList",
+            "#/components/schemas/UserPlayerListsResponse",
+            "#/components/schemas/UserStatus",
+            "#/components/schemas/UserStatusStateEnum"
+          ],
+          response_top_level_fields: [
+            "_metadata",
+            "playerlists"
+          ],
+          response_field_paths: [
+            "_metadata",
+            "_metadata.links",
+            "_metadata.links.next",
+            "_metadata.links.prev",
+            "playerlists",
+            "playerlists[]",
+            "playerlists[].description",
+            "playerlists[].faction_id",
+            "playerlists[].id",
+            "playerlists[].last_action",
+            "playerlists[].last_action.relative",
+            "playerlists[].last_action.status",
+            "playerlists[].last_action.timestamp",
+            "playerlists[].level",
+            "playerlists[].name",
+            "playerlists[].status",
+            "playerlists[].status.color",
+            "playerlists[].status.description",
+            "playerlists[].status.details",
+            "playerlists[].status.plane_image_type",
+            "playerlists[].status.state",
+            "playerlists[].status.until"
+          ],
+          notes: [],
+          can_use_generic_endpoint: true,
+          requires_direct_endpoint_only: false
+        },
+        {
           name: "profile",
           in_selection_enum: true,
           standalone_only: false,
@@ -29081,6 +29601,68 @@ var capabilities_default = {
             "racingrecords[].track",
             "racingrecords[].track.id",
             "racingrecords[].track.name"
+          ],
+          notes: [],
+          can_use_generic_endpoint: true,
+          requires_direct_endpoint_only: false
+        },
+        {
+          name: "referrals",
+          in_selection_enum: true,
+          standalone_only: false,
+          fallback_to_v1: false,
+          unavailable_in_v2: false,
+          endpoints: [
+            "/user/referrals"
+          ],
+          query_parameters: [
+            "comment",
+            "key",
+            "limit",
+            "offset",
+            "striptags",
+            "timestamp"
+          ],
+          required_path_parameters: [],
+          response_schema_refs: [
+            "#/components/schemas/RequestLinks",
+            "#/components/schemas/RequestMetadataWithLinksAndTotal",
+            "#/components/schemas/UserId",
+            "#/components/schemas/UserLastAction",
+            "#/components/schemas/UserLastActionStatusEnum",
+            "#/components/schemas/UserPlaneImageTypeEnum",
+            "#/components/schemas/UserReferral",
+            "#/components/schemas/UserReferralsResponse",
+            "#/components/schemas/UserStatus",
+            "#/components/schemas/UserStatusStateEnum"
+          ],
+          response_top_level_fields: [
+            "_metadata",
+            "referrals"
+          ],
+          response_field_paths: [
+            "_metadata",
+            "_metadata.links",
+            "_metadata.links.next",
+            "_metadata.links.prev",
+            "_metadata.total",
+            "referrals",
+            "referrals[]",
+            "referrals[].id",
+            "referrals[].last_action",
+            "referrals[].last_action.relative",
+            "referrals[].last_action.status",
+            "referrals[].last_action.timestamp",
+            "referrals[].level",
+            "referrals[].name",
+            "referrals[].signed_up",
+            "referrals[].status",
+            "referrals[].status.color",
+            "referrals[].status.description",
+            "referrals[].status.details",
+            "referrals[].status.plane_image_type",
+            "referrals[].status.state",
+            "referrals[].status.until"
           ],
           notes: [],
           can_use_generic_endpoint: true,
@@ -30830,6 +31412,70 @@ var capabilities_default = {
             "bazaar.items[].uids[]",
             "bazaar.items[].uids[].price",
             "bazaar.items[].uids[].uid"
+          ]
+        },
+        {
+          path: "/user/bloodtype",
+          method: "get",
+          operation_id: "getMyBloodType",
+          selection_hint: "bloodtype",
+          standalone_only: false,
+          parameters: [
+            {
+              name: "comment",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "key",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "timestamp",
+              in: "query",
+              required: false,
+              schema: {
+                oneOf: [
+                  {
+                    type: "integer",
+                    format: "int32"
+                  },
+                  {
+                    type: "string"
+                  }
+                ]
+              }
+            }
+          ],
+          response_content_types: [
+            "application/json"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/ItemId",
+            "#/components/schemas/UserBloodType",
+            "#/components/schemas/UserBloodTypeBag",
+            "#/components/schemas/UserBloodTypeResponse"
+          ],
+          response_top_level_fields: [
+            "bloodtype"
+          ],
+          response_field_paths: [
+            "bloodtype",
+            "bloodtype.bag",
+            "bloodtype.bag.id",
+            "bloodtype.bag.name",
+            "bloodtype.compatible_bags",
+            "bloodtype.compatible_bags[]",
+            "bloodtype.compatible_bags[].id",
+            "bloodtype.compatible_bags[].name",
+            "bloodtype.type"
           ]
         },
         {
@@ -34249,6 +34895,7 @@ var capabilities_default = {
             "organizedCrime.rewards.items[].uids[]",
             "organizedCrime.rewards.money",
             "organizedCrime.rewards.payout",
+            "organizedCrime.rewards.payout.amount",
             "organizedCrime.rewards.payout.paid_at",
             "organizedCrime.rewards.payout.paid_by",
             "organizedCrime.rewards.payout.percentage",
@@ -34275,6 +34922,7 @@ var capabilities_default = {
             "organizedCrime.slots[].user.item_outcome.outcome",
             "organizedCrime.slots[].user.item_outcome.owned_by",
             "organizedCrime.slots[].user.joined_at",
+            "organizedCrime.slots[].user.name",
             "organizedCrime.slots[].user.outcome",
             "organizedCrime.slots[].user.outcome_duration",
             "organizedCrime.slots[].user.progress",
@@ -34370,6 +35018,7 @@ var capabilities_default = {
             "organizedcrimes[].rewards.items[].uids[]",
             "organizedcrimes[].rewards.money",
             "organizedcrimes[].rewards.payout",
+            "organizedcrimes[].rewards.payout.amount",
             "organizedcrimes[].rewards.payout.paid_at",
             "organizedcrimes[].rewards.payout.paid_by",
             "organizedcrimes[].rewards.payout.percentage",
@@ -34396,6 +35045,7 @@ var capabilities_default = {
             "organizedcrimes[].slots[].user.item_outcome.outcome",
             "organizedcrimes[].slots[].user.item_outcome.owned_by",
             "organizedcrimes[].slots[].user.joined_at",
+            "organizedcrimes[].slots[].user.name",
             "organizedcrimes[].slots[].user.outcome",
             "organizedcrimes[].slots[].user.outcome_duration",
             "organizedcrimes[].slots[].user.progress",
@@ -34853,6 +35503,147 @@ var capabilities_default = {
             "personalstats[].name",
             "personalstats[].timestamp",
             "personalstats[].value"
+          ]
+        },
+        {
+          path: "/user/playerlists",
+          method: "get",
+          operation_id: "getMyPlayerLists",
+          selection_hint: "playerlists",
+          standalone_only: false,
+          parameters: [
+            {
+              name: "cat",
+              in: "query",
+              required: true,
+              schema: {
+                $ref: "#/components/schemas/UserPlayerListsCategoryEnum"
+              }
+            },
+            {
+              name: "comment",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "key",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "limit",
+              in: "query",
+              required: false,
+              schema: {
+                type: "integer",
+                format: "int32",
+                default: 50,
+                maximum: 50,
+                minimum: 1
+              }
+            },
+            {
+              name: "offset",
+              in: "query",
+              required: false,
+              schema: {
+                type: "integer",
+                format: "int32",
+                minimum: 0
+              }
+            },
+            {
+              name: "sort",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string",
+                default: "ASC",
+                enum: [
+                  "DESC",
+                  "ASC"
+                ]
+              }
+            },
+            {
+              name: "striptags",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string",
+                default: "true",
+                enum: [
+                  "true",
+                  "false"
+                ]
+              }
+            },
+            {
+              name: "timestamp",
+              in: "query",
+              required: false,
+              schema: {
+                oneOf: [
+                  {
+                    type: "integer",
+                    format: "int32"
+                  },
+                  {
+                    type: "string"
+                  }
+                ]
+              }
+            }
+          ],
+          response_content_types: [
+            "application/json"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/FactionId",
+            "#/components/schemas/RequestLinks",
+            "#/components/schemas/RequestMetadataWithLinks",
+            "#/components/schemas/UserId",
+            "#/components/schemas/UserLastAction",
+            "#/components/schemas/UserLastActionStatusEnum",
+            "#/components/schemas/UserPlaneImageTypeEnum",
+            "#/components/schemas/UserPlayerList",
+            "#/components/schemas/UserPlayerListsResponse",
+            "#/components/schemas/UserStatus",
+            "#/components/schemas/UserStatusStateEnum"
+          ],
+          response_top_level_fields: [
+            "_metadata",
+            "playerlists"
+          ],
+          response_field_paths: [
+            "_metadata",
+            "_metadata.links",
+            "_metadata.links.next",
+            "_metadata.links.prev",
+            "playerlists",
+            "playerlists[]",
+            "playerlists[].description",
+            "playerlists[].faction_id",
+            "playerlists[].id",
+            "playerlists[].last_action",
+            "playerlists[].last_action.relative",
+            "playerlists[].last_action.status",
+            "playerlists[].last_action.timestamp",
+            "playerlists[].level",
+            "playerlists[].name",
+            "playerlists[].status",
+            "playerlists[].status.color",
+            "playerlists[].status.description",
+            "playerlists[].status.details",
+            "playerlists[].status.plane_image_type",
+            "playerlists[].status.state",
+            "playerlists[].status.until"
           ]
         },
         {
@@ -35429,6 +36220,126 @@ var capabilities_default = {
             "racingrecords[].track",
             "racingrecords[].track.id",
             "racingrecords[].track.name"
+          ]
+        },
+        {
+          path: "/user/referrals",
+          method: "get",
+          operation_id: "getMyReferrals",
+          selection_hint: "referrals",
+          standalone_only: false,
+          parameters: [
+            {
+              name: "comment",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "key",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string"
+              }
+            },
+            {
+              name: "limit",
+              in: "query",
+              required: false,
+              schema: {
+                type: "integer",
+                format: "int32",
+                default: 100,
+                maximum: 100,
+                minimum: 1
+              }
+            },
+            {
+              name: "offset",
+              in: "query",
+              required: false,
+              schema: {
+                type: "integer",
+                format: "int32",
+                default: 0,
+                minimum: 0
+              }
+            },
+            {
+              name: "striptags",
+              in: "query",
+              required: false,
+              schema: {
+                type: "string",
+                default: "true",
+                enum: [
+                  "true",
+                  "false"
+                ]
+              }
+            },
+            {
+              name: "timestamp",
+              in: "query",
+              required: false,
+              schema: {
+                oneOf: [
+                  {
+                    type: "integer",
+                    format: "int32"
+                  },
+                  {
+                    type: "string"
+                  }
+                ]
+              }
+            }
+          ],
+          response_content_types: [
+            "application/json"
+          ],
+          response_schema_refs: [
+            "#/components/schemas/RequestLinks",
+            "#/components/schemas/RequestMetadataWithLinksAndTotal",
+            "#/components/schemas/UserId",
+            "#/components/schemas/UserLastAction",
+            "#/components/schemas/UserLastActionStatusEnum",
+            "#/components/schemas/UserPlaneImageTypeEnum",
+            "#/components/schemas/UserReferral",
+            "#/components/schemas/UserReferralsResponse",
+            "#/components/schemas/UserStatus",
+            "#/components/schemas/UserStatusStateEnum"
+          ],
+          response_top_level_fields: [
+            "_metadata",
+            "referrals"
+          ],
+          response_field_paths: [
+            "_metadata",
+            "_metadata.links",
+            "_metadata.links.next",
+            "_metadata.links.prev",
+            "_metadata.total",
+            "referrals",
+            "referrals[]",
+            "referrals[].id",
+            "referrals[].last_action",
+            "referrals[].last_action.relative",
+            "referrals[].last_action.status",
+            "referrals[].last_action.timestamp",
+            "referrals[].level",
+            "referrals[].name",
+            "referrals[].signed_up",
+            "referrals[].status",
+            "referrals[].status.color",
+            "referrals[].status.description",
+            "referrals[].status.details",
+            "referrals[].status.plane_image_type",
+            "referrals[].status.state",
+            "referrals[].status.until"
           ]
         },
         {
@@ -36066,6 +36977,8 @@ var capabilities_default = {
                         "notInJail",
                         "inFederalJail",
                         "notInFederalJail",
+                        "isOkay",
+                        "notIsOkay",
                         "male",
                         "female",
                         "enby",
@@ -39559,7 +40472,8 @@ class RequestPlanner2 {
   generic(resource, caps, request, selections, strategy, extra = new Set) {
     if (caps.generic_path === undefined || caps.generic_path === null)
       failure("MissingGenericEndpoint", { resource });
-    const allowed = new Set([...(caps.generic_parameters ?? []).map((item) => item.name), ...extra]);
+    const own = (caps.selections ?? []).filter((item) => selections.includes(item.name)).flatMap((item) => item.query_parameters ?? []);
+    const allowed = new Set([...(caps.generic_parameters ?? []).map((item) => item.name), ...own, ...extra]);
     const query = this.filters(request, allowed);
     const legacy = uniqueSelections(request.legacySelections ?? []);
     if (legacy.length && allowed.has("legacy"))
@@ -41262,7 +42176,7 @@ class ResourceApi2 {
 
 // src/wrapper/user.ts
 class UserApi2 extends ResourceApi2 {
-  static SUPPORTED_SELECTIONS = ["revivesFull", "search", "virus", "organizedcrimes", "snapshot", "ammo", "attacks", "attacksfull", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "hof", "honors", "icons", "inventory", "itemmods", "itemmod", "itemmarket", "job", "jobpoints", "jobranks", "list", "log", "lookup", "medals", "merits", "messages", "missions", "money", "newevents", "networth", "newmessages", "notifications", "organizedcrime", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "timestamp", "trade", "trades", "travel", "weaponexp", "workstats", "halloween", "travelinventory", "auctionhouse"];
+  static SUPPORTED_SELECTIONS = ["revivesFull", "search", "virus", "organizedcrimes", "snapshot", "ammo", "attacks", "attacksfull", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "hof", "honors", "icons", "inventory", "itemmods", "itemmod", "itemmarket", "job", "jobpoints", "jobranks", "bloodtype", "playerlists", "referrals", "list", "log", "lookup", "medals", "merits", "messages", "missions", "money", "newevents", "networth", "newmessages", "notifications", "organizedcrime", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "timestamp", "trade", "trades", "travel", "weaponexp", "workstats", "halloween", "travelinventory", "auctionhouse"];
   constructor(client) {
     super(client, "user", UserApi2.SUPPORTED_SELECTIONS, () => new UserOptions2);
   }
@@ -41373,6 +42287,15 @@ class UserApi2 extends ResourceApi2 {
   }
   async jobpoints(options = new UserOptions2) {
     return this.executeTyped("jobpoints", options, "UserJobPointsResponse", false);
+  }
+  async bloodtype(options = new UserOptions2) {
+    return this.executeTyped("bloodtype", options, "UserBloodTypeResponse", false);
+  }
+  async playerlists(options = new UserOptions2) {
+    return this.executeTyped("playerlists", options, "UserPlayerListsResponse", false);
+  }
+  async referrals(options = new UserOptions2) {
+    return this.executeTyped("referrals", options, "UserReferralsResponse", false);
   }
   async jobranks(options = new UserOptions2) {
     return this.executeTyped("jobranks", options, "UserJobRanksResponse", false);
@@ -41578,6 +42501,15 @@ class UserApi2 extends ResourceApi2 {
   jobpointsRaw(options = new UserOptions2) {
     return this.rawSelection("jobpoints", options);
   }
+  bloodtypeRaw(options = new UserOptions2) {
+    return this.rawSelection("bloodtype", options);
+  }
+  playerlistsRaw(options = new UserOptions2) {
+    return this.rawSelection("playerlists", options);
+  }
+  referralsRaw(options = new UserOptions2) {
+    return this.rawSelection("referrals", options);
+  }
   jobranksRaw(options = new UserOptions2) {
     return this.rawSelection("jobranks", options);
   }
@@ -41753,7 +42685,7 @@ class UserApi2 extends ResourceApi2 {
 
 // src/wrapper/company.ts
 class CompanyApi2 extends ResourceApi2 {
-  static SUPPORTED_SELECTIONS = ["applications", "companies", "employees", "lookup", "news", "profile", "search", "snapshot", "stock", "timestamp"];
+  static SUPPORTED_SELECTIONS = ["applications", "companies", "employees", "lookup", "news", "profile", "search", "snapshot", "stock", "incomechart", "timestamp"];
   constructor(client) {
     super(client, "company", CompanyApi2.SUPPORTED_SELECTIONS, () => new CompanyOptions2);
   }
@@ -41790,6 +42722,9 @@ class CompanyApi2 extends ResourceApi2 {
   async snapshot(options = new CompanyOptions2) {
     return this.executeText("snapshot", options);
   }
+  async incomechart(options = new CompanyOptions2) {
+    return this.executeTyped("incomechart", options, "CompanyIncomeChartResponse", false);
+  }
   async stock(options = new CompanyOptions2) {
     return this.executeTyped("stock", options, "CompanyStockResponse", false);
   }
@@ -41813,6 +42748,9 @@ class CompanyApi2 extends ResourceApi2 {
   }
   searchRaw(options = new CompanyOptions2) {
     return this.rawSelection("search", options);
+  }
+  incomechartRaw(options = new CompanyOptions2) {
+    return this.rawSelection("incomechart", options);
   }
   stockRaw(options = new CompanyOptions2) {
     return this.rawSelection("stock", options);
@@ -41991,7 +42929,7 @@ class FactionApi2 extends ResourceApi2 {
     return this.executeTyped("weapons", options, "FactionWeaponsBundle", true);
   }
   async news(options = new FactionOptions2) {
-    return this.executeTyped("news", options, "NewsResponse", false);
+    return this.executeTyped("news", options, "FactionNewsResponse", false);
   }
   async upgrades(options = new FactionOptions2) {
     return this.executeTyped("upgrades", options, "FactionUpgradesResponse", false);
@@ -42376,7 +43314,7 @@ class RacingApi2 extends ResourceApi2 {
 
 // src/wrapper/torn.ts
 class TornApi2 extends ResourceApi2 {
-  static SUPPORTED_SELECTIONS = ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"];
+  static SUPPORTED_SELECTIONS = ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "itembonuses", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"];
   constructor(client) {
     super(client, "torn", TornApi2.SUPPORTED_SELECTIONS, () => new TornOptions2);
   }
@@ -42406,6 +43344,9 @@ class TornApi2 extends ResourceApi2 {
   }
   async items(options = new TornOptions2) {
     return this.executeTyped("items", options, "TornItemsResponse", false);
+  }
+  async itembonuses(options = new TornOptions2) {
+    return this.executeTyped("itembonuses", options, "TornItemBonusesResponse", false);
   }
   async honors(options = new TornOptions2) {
     return this.executeTyped("honors", options, "TornHonorsResponse", false);
@@ -42621,6 +43562,9 @@ class TornApi2 extends ResourceApi2 {
   calendarRaw(options = new TornOptions2) {
     return this.rawSelection("calendar", options);
   }
+  itembonusesRaw(options = new TornOptions2) {
+    return this.rawSelection("itembonuses", options);
+  }
   honorsRaw(options = new TornOptions2) {
     return this.rawSelection("honors", options);
   }
@@ -42732,5 +43676,5 @@ class TornSdk2 {
 
 export { parseLosslessJson2, stringifyLosslessJson2, selectionModelDefinitions2, decodeSelectionBatch2, decodeSelectionBatchSettled2, DEFAULT_PER_IP_PER_MINUTE2, SDK_VERSION2, DEFAULT_USER_AGENT2, defaultRateLimitConfig2, defaultExecutorConfig2, validateExecutorConfig2, ENV_API_KEYS2, ENV_API_KEY2, ENV_BASE_URL_V22, ENV_BASE_URL_V12, ENV_HTTP_TIMEOUT_SECS2, ENV_USER_AGENT2, ENV_MAX_ATTEMPTS2, ENV_NETWORK_RETRY_BACKOFF_MS2, ENV_RATE_LIMIT_PER_KEY2, ENV_RATE_LIMIT_PER_IP2, ENV_MAX_IN_FLIGHT2, ENV_VALIDATION2, ENV_CACHE_TTL_SECS2, runtimeEnv2, parseDotenv2, readDotenv2, runtimeEnvWithDotenv2, RuntimeEnvConfig2, redactedConfig2, defaultCapabilities2, capabilitiesFromJson2, ResourceCapabilities2, readTextFile2, capabilitiesFromPath2, CapabilitiesDocument2, V1_ALLOWED_FILTERS2, isAllowedV1Filter2, V1_RESOURCES2, V1Catalog2, operations2, operation2, operationForPath2, requiredAccess2, PlanRequest2, RequestPlanner2, RateLimiter2, buildUrl2, FetchTransport2, defaultScheduler2, DEFAULT_CACHE_TTL_MS2, nextUtcMidnight2, retryAfterMs2, RequestExecutor2, isSelectionCombinationError2, runtimeV1Fallback2, mergeJson2, MemoryCache2, TornClient2, buildPlanRequest2, SortOrder2, BaseOptions2, ResourceOptions2, UserOptions2, CompanyOptions2, FactionOptions2, ForumOptions2, KeyOptions2, MarketOptions2, PropertyOptions2, RacingOptions2, TornOptions2, RawSelectionBundle2, ResourceApi2, UserApi2, CompanyApi2, FactionApi2, ForumApi2, KeyApi2, MarketApi2, PropertyApi2, RacingApi2, TornApi2, TornSdk2 };
 
-//# debugId=5F17FAAF611547AD64756E2164756E21
-//# sourceMappingURL=index-0yb37rqp.js.map
+//# debugId=558BF22437A844FD64756E2164756E21
+//# sourceMappingURL=index-e3xn2gdh.js.map

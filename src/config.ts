@@ -7,7 +7,7 @@ export type ExecutorConfigInput = Partial<Omit<ExecutorConfig, "rateLimits">> & 
 /** Torn's documented per-IP limit: 5,000 requests per minute. */
 export const DEFAULT_PER_IP_PER_MINUTE = 5000;
 /** Package version; kept equal to package.json by tests. */
-export const SDK_VERSION = "1.1.0";
+export const SDK_VERSION = "1.2.0";
 export const DEFAULT_USER_AGENT = `torn-sdk-typescript/${SDK_VERSION}`;
 const INSPECT = Symbol.for("nodejs.util.inspect.custom");
 export function defaultRateLimitConfig(): RateLimitConfig {

@@ -11,6 +11,7 @@ export interface SelectionModelMap {
         "basic": Generated.UserBasicResponse;
         "battlestats": Generated.UserBattleStatsResponse;
         "bazaar": Generated.UserBazaarResponse;
+        "bloodtype": Generated.UserBloodTypeResponse;
         "bounties": Generated.UserBountiesResponse;
         "calendar": Generated.UserCalendarResponse;
         "casino": Generated.UserCasinoResponse;
@@ -58,11 +59,13 @@ export interface SelectionModelMap {
         "organizedcrimes": Generated.UserOrganizedCrimesResponse;
         "perks": Generated.UserPerksResponse;
         "personalstats": Generated.UserPersonalStatsResponse;
+        "playerlists": Generated.UserPlayerListsResponse;
         "profile": Generated.UserProfileResponse;
         "properties": Generated.UserPropertiesResponse;
         "property": Generated.UserPropertyResponse;
         "races": Generated.UserRacesResponse;
         "racingrecords": Generated.UserRacingRecordsResponse;
+        "referrals": Generated.UserReferralsResponse;
         "refills": Generated.UserRefillsResponse;
         "reports": Generated.ReportsResponse;
         "revives": Generated.RevivesResponse;
@@ -84,6 +87,7 @@ export interface SelectionModelMap {
         "applications": Generated.CompanyApplicationsResponse;
         "companies": Generated.CompaniesResponse;
         "employees": Manual.CompanyEmployeesBundle;
+        "incomechart": Generated.CompanyIncomeChartResponse;
         "lookup": Generated.CompanyLookupResponse;
         "news": Generated.NewsResponse;
         "profile": Manual.CompanyProfileBundle;
@@ -117,7 +121,7 @@ export interface SelectionModelMap {
         "lookup": Generated.FactionLookupResponse;
         "medical": Manual.FactionMedicalBundle;
         "members": Generated.FactionMembersResponse;
-        "news": Generated.NewsResponse;
+        "news": Generated.FactionNewsResponse;
         "ochistory": Generated.FactionOcHistoryResponse;
         "positions": Generated.FactionPositionsResponse;
         "rackets": Generated.FactionRacketsResponse;
@@ -209,6 +213,7 @@ export interface SelectionModelMap {
         "hof": Generated.TornHofResponse;
         "honors": Generated.TornHonorsResponse;
         "itemammo": Generated.TornItemAmmoResponse;
+        "itembonuses": Generated.TornItemBonusesResponse;
         "itemdetails": Generated.TornItemDetailsResponse;
         "itemmods": Generated.TornItemModsResponse;
         "items": Generated.TornItemsResponse;
@@ -276,6 +281,11 @@ export declare const selectionModelDefinitions: {
             readonly model: "UserBazaarResponse";
             readonly manual: false;
             readonly inputRoots: readonly ["bazaar", "_metadata"];
+        };
+        readonly bloodtype: {
+            readonly model: "UserBloodTypeResponse";
+            readonly manual: false;
+            readonly inputRoots: readonly ["bloodtype"];
         };
         readonly bounties: {
             readonly model: "UserBountiesResponse";
@@ -512,6 +522,11 @@ export declare const selectionModelDefinitions: {
             readonly manual: false;
             readonly inputRoots: readonly [];
         };
+        readonly playerlists: {
+            readonly model: "UserPlayerListsResponse";
+            readonly manual: false;
+            readonly inputRoots: readonly ["playerlists", "_metadata"];
+        };
         readonly profile: {
             readonly model: "UserProfileResponse";
             readonly manual: false;
@@ -536,6 +551,11 @@ export declare const selectionModelDefinitions: {
             readonly model: "UserRacingRecordsResponse";
             readonly manual: false;
             readonly inputRoots: readonly ["racingrecords"];
+        };
+        readonly referrals: {
+            readonly model: "UserReferralsResponse";
+            readonly manual: false;
+            readonly inputRoots: readonly ["referrals", "_metadata"];
         };
         readonly refills: {
             readonly model: "UserRefillsResponse";
@@ -633,6 +653,11 @@ export declare const selectionModelDefinitions: {
             readonly model: "CompanyEmployeesBundle";
             readonly manual: true;
             readonly inputRoots: readonly ["company_employees", "employees"];
+        };
+        readonly incomechart: {
+            readonly model: "CompanyIncomeChartResponse";
+            readonly manual: false;
+            readonly inputRoots: readonly ["incomechart"];
         };
         readonly lookup: {
             readonly model: "CompanyLookupResponse";
@@ -792,7 +817,7 @@ export declare const selectionModelDefinitions: {
             readonly inputRoots: readonly ["members"];
         };
         readonly news: {
-            readonly model: "NewsResponse";
+            readonly model: "FactionNewsResponse";
             readonly manual: false;
             readonly inputRoots: readonly ["news", "_metadata"];
         };
@@ -1202,6 +1227,11 @@ export declare const selectionModelDefinitions: {
             readonly model: "TornItemAmmoResponse";
             readonly manual: false;
             readonly inputRoots: readonly ["itemammo"];
+        };
+        readonly itembonuses: {
+            readonly model: "TornItemBonusesResponse";
+            readonly manual: false;
+            readonly inputRoots: readonly ["itembonuses"];
         };
         readonly itemdetails: {
             readonly model: "TornItemDetailsResponse";

@@ -5,8 +5,9 @@ export declare const enumValues: {
     readonly AttackActionEnum: readonly ["attackerhosp", "busy", "critical hit", "attackerjail", "escapefail", "hit", "hosp", "joinfight", "leave", "loot", "lost", "missed", "mug", "noAmmo", "onItemUseEff", "opponenthosp", "opponentjail", "paralyzed", "reload", "runaway", "specialTemp", "specialTempI", "stalemate", "startfight", "stunned", "suppressed", "timeout", "won"];
     readonly AttackFinishingHitEffect: readonly ["proficience", "stricken", "revitalize", "warlord", "plunder", "irradiate"];
     readonly AwardCrimesVersionEnum: readonly ["v1", "v2"];
+    readonly CompanyIncomeChartCategoryEnum: readonly ["month", "full"];
     readonly CompanyNewsCategory: readonly ["main", "funds", "training", "employees", "all"];
-    readonly CompanySelectionNameVariant1: readonly ["applications", "companies", "employees", "news", "profile", "stock", "lookup", "timestamp"];
+    readonly CompanySelectionNameVariant1: readonly ["applications", "companies", "employees", "incomechart", "news", "profile", "stock", "lookup", "timestamp"];
     readonly CompanyStaffRoomSizeEnum: readonly ["No staff room", "Small staff room", "Standard staff room", "Large staff room", "Very large staff room", "Huge staff room", "Colossal staff room"];
     readonly CompanyStorageSizeEnum: readonly ["Small room", "Standard room", "Large room", "Huge room", "Warehouse", "Large warehouse", "Huge warehouse"];
     readonly CountryEnum: readonly ["Mexico", "Hawaii", "South Africa", "Japan", "China", "Argentina", "Switzerland", "Canada", "United Kingdom", "UAE", "Cayman Islands", "Torn"];
@@ -106,6 +107,7 @@ export declare const enumValues: {
     readonly GetMyBasicInformationStriptagsParameter: readonly ["true", "false"];
     readonly GetMyBazaarSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyCompanyEmployeesStriptagsParameter: readonly ["true", "false"];
+    readonly GetMyCompanyIncomeChartSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyCompanyNewsSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyCompanyNewsStriptagsParameter: readonly ["true", "false"];
     readonly GetMyCompanyProfileStriptagsParameter: readonly ["true", "false"];
@@ -144,9 +146,12 @@ export declare const enumValues: {
     readonly GetMyForumThreadsSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyMessagesSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyNewEventsStriptagsParameter: readonly ["true", "false"];
+    readonly GetMyPlayerListsSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyPlayerListsStriptagsParameter: readonly ["true", "false"];
     readonly GetMyProfileStriptagsParameter: readonly ["true", "false"];
     readonly GetMyPropertiesFiltersParameter: readonly ["ownedByUser", "ownedBySpouse"];
     readonly GetMyRacesSortParameter: readonly ["DESC", "ASC"];
+    readonly GetMyReferralsStriptagsParameter: readonly ["true", "false"];
     readonly GetMyReportsSortParameter: readonly ["DESC", "ASC"];
     readonly GetMyRevivesSimplifiedSortbyParameter: readonly ["timestamp", "id"];
     readonly GetMyRevivesSimplifiedSortParameter: readonly ["DESC", "ASC"];
@@ -176,7 +181,7 @@ export declare const enumValues: {
     readonly GetUserGenericStriptagsParameter: readonly ["true", "false"];
     readonly GetUserProfileStriptagsParameter: readonly ["true", "false"];
     readonly GetUserPropertiesFiltersParameter: readonly ["ownedByUser", "ownedBySpouse"];
-    readonly GetUsersSearchFiltersParameterItemVariant1: readonly ["married", "notMarried", "traveling", "notTraveling", "inFaction", "notInFaction", "inCompany", "notInCompany", "inHospital", "notInHospital", "inJail", "notInJail", "inFederalJail", "notInFederalJail", "male", "female", "enby", "lastActionNow", "lastActionRecent", "lastActionHourAgo", "lastActionDayAgo", "lastActionWeekAgo", "lastActionMonthAgo", "lastActionYearAgo"];
+    readonly GetUsersSearchFiltersParameterItemVariant1: readonly ["married", "notMarried", "traveling", "notTraveling", "inFaction", "notInFaction", "inCompany", "notInCompany", "inHospital", "notInHospital", "inJail", "notInJail", "inFederalJail", "notInFederalJail", "isOkay", "notIsOkay", "male", "female", "enby", "lastActionNow", "lastActionRecent", "lastActionHourAgo", "lastActionDayAgo", "lastActionWeekAgo", "lastActionMonthAgo", "lastActionYearAgo"];
     readonly GetUsersSearchSortParameter: readonly ["DESC", "ASC"];
     readonly GetWarfareChainsCatParameter: readonly ["active", "complete"];
     readonly GetWarfareChainsSortParameter: readonly ["DESC", "ASC"];
@@ -227,6 +232,7 @@ export declare const enumValues: {
     readonly TornInventoryItemType: readonly ["Collectible", "Clothing", "Other", "Tool", "Melee", "Defensive", "Material", "Car", "Primary", "Secondary", "Book", "Special", "Supply Pack", "Temporary", "Enhancer", "Artifact", "Flower", "Booster", "Medical", "Candy", "Jewelry", "Alcohol", "Plushie", "Drug", "Energy Drink"];
     readonly TornItemAmmoTypeEnum: readonly ["Standard", "Hollow Point", "Piercing", "Tracer", "Incendiary"];
     readonly TornItemArmorCoveragePartEnum: readonly ["Full Body", "Heart", "Stomach", "Chest", "Arm", "Groin", "Leg", "Throat", "Hand", "Foot", "Head"];
+    readonly TornItemBonusTypeEnum: readonly ["Weapon", "Armor"];
     readonly TornItemCategory: readonly ["All", "Alcohol", "Armor", "Artifact", "Book", "Booster", "Candy", "Car", "Clothing", "Collectible", "Defensive", "Drug", "Energy Drink", "Enhancer", "Flower", "Jewelry", "Material", "Medical", "Melee", "Other", "Plushie", "Primary", "Secondary", "Special", "Supply Pack", "Temporary", "Tool", "Unused", "Weapon"];
     readonly TornItemDetailsDeprecatedRarity: readonly ["yellow", "orange", "red"];
     readonly TornItemDetailsRarity: readonly ["yellow", "orange", "red"];
@@ -238,8 +244,9 @@ export declare const enumValues: {
     readonly TornOrganizedCrimePositionIdDeprecated: readonly ["P1", "P2", "P3", "P4", "P5", "P6"];
     readonly TornRacketType: readonly ["Item", "Points", "Money"];
     readonly TornRockPaperScissorsResponseRockpaperscissorsItemType: readonly ["rock", "paper", "scissors"];
-    readonly TornSelectionNameVariant1: readonly ["attacklog", "bank", "bounties", "calendar", "cards", "cityshops", "companies", "crimes", "education", "elimination", "eliminationteam", "factionhof", "factiontree", "gyms", "halloween", "headlines", "hof", "honors", "itemammo", "itemdetails", "itemmods", "items", "itemstats", "logcategories", "logtypes", "medals", "merits", "museum", "organizedcrimes", "pokertables", "properties", "rankedwartemplates", "rockpaperscissors", "searchforcash", "shoplifting", "stats", "stocks", "subcrimes", "territory", "lookup", "timestamp", "competition", "organisedcrimes"];
+    readonly TornSelectionNameVariant1: readonly ["attacklog", "bank", "bounties", "calendar", "cards", "cityshops", "companies", "crimes", "education", "elimination", "eliminationteam", "factionhof", "factiontree", "gyms", "halloween", "headlines", "hof", "honors", "itemammo", "itembonuses", "itemdetails", "itemmods", "items", "itemstats", "logcategories", "logtypes", "medals", "merits", "museum", "organizedcrimes", "pokertables", "properties", "rankedwartemplates", "rockpaperscissors", "searchforcash", "shoplifting", "stats", "stocks", "subcrimes", "territory", "lookup", "timestamp", "competition", "organisedcrimes"];
     readonly TornShopliftingStatusTitleEnum: readonly ["One camera", "Two cameras", "Three cameras", "Four cameras", "Checkpoint", "One guard", "Two guards"];
+    readonly TornStockChartCategoryEnum: readonly ["hour", "day", "week", "month", "year", "full"];
     readonly TradeCategoryEnum: readonly ["finished", "ongoing"];
     readonly TradeItemCompanyType: readonly ["Company"];
     readonly TradeItemFactionType: readonly ["Faction"];
@@ -249,6 +256,7 @@ export declare const enumValues: {
     readonly TradeItemPropertyType: readonly ["Property"];
     readonly UserArmouryItemDetailsRarity: readonly ["yellow", "orange", "red"];
     readonly UserAuctionHouseCategory: readonly ["all", "ongoing", "complete"];
+    readonly UserBloodTypeType: readonly ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
     readonly UserCompanyType: readonly ["company"];
     readonly UserCompetitionEasterEggsName: readonly ["Easter Egg Hunt"];
     readonly UserCompetitionEliminationName: readonly ["Elimination"];
@@ -272,6 +280,7 @@ export declare const enumValues: {
     readonly UserMessageTypeEnum: readonly ["Company newsletter", "Faction newsletter", "Warning", "User message"];
     readonly UserOrganizedCrimeErrorCode: readonly [27];
     readonly UserPlaneImageTypeEnum: readonly ["private_jet", "light_aircraft", "airliner"];
+    readonly UserPlayerListsCategoryEnum: readonly ["friends", "enemies", "targets", "ignored", "ignoredby"];
     readonly UserPropertyDetailsExtendedForRentStatus: readonly ["for_rent"];
     readonly UserPropertyDetailsExtendedForSaleStatus: readonly ["for_sale"];
     readonly UserPropertyDetailsExtendedRentedStatus: readonly ["rented"];
@@ -279,7 +288,7 @@ export declare const enumValues: {
     readonly UserRankEnum: readonly ["Absolute beginner", "Beginner", "Inexperienced", "Rookie", "Novice", "Below average", "Average", "Reasonable", "Above average", "Competent", "Highly competent", "Veteran", "Distinguished", "Highly distinguished", "Professional", "Star", "Master", "Outstanding", "Celebrity", "Supreme", "Idolized", "Champion", "Heroic", "Legendary", "Elite", "Invincible"];
     readonly UserRoleEnum: readonly ["Admin", "Officer", "Moderator", "Helper", "Tester", "NPC", "Committee", "Reporter", "Wiki Contributor", "Wiki Editor", "Civilian"];
     readonly UserRpsStatus: readonly ["scissors", "rock", "paper"];
-    readonly UserSelectionNameVariant1: readonly ["ammo", "attacks", "attacksfull", "auctionhouse", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "halloween", "hof", "honors", "icons", "inventory", "itemmarket", "itemmods", "job", "jobpoints", "jobranks", "list", "log", "medals", "merits", "messages", "missions", "money", "networth", "newevents", "newmessages", "notifications", "organizedcrime", "organizedcrimes", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "trade", "trades", "travel", "travelinventory", "virus", "weaponexp", "workstats", "lookup", "timestamp"];
+    readonly UserSelectionNameVariant1: readonly ["ammo", "attacks", "attacksfull", "auctionhouse", "bars", "basic", "battlestats", "bazaar", "bloodtype", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "halloween", "hof", "honors", "icons", "inventory", "itemmarket", "itemmods", "job", "jobpoints", "jobranks", "list", "log", "medals", "merits", "messages", "missions", "money", "networth", "newevents", "newmessages", "notifications", "organizedcrime", "organizedcrimes", "perks", "personalstats", "playerlists", "profile", "properties", "property", "races", "racingrecords", "referrals", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "trade", "trades", "travel", "travelinventory", "virus", "weaponexp", "workstats", "lookup", "timestamp"];
     readonly UserSkillSlugEnum: readonly ["hunting", "racing", "reviving", "search_for_cash", "bootlegging", "graffiti", "shoplifting", "pickpocketing", "card_skimming", "burglary", "hustling", "disposal", "cracking", "forgery", "scamming", "arson"];
     readonly UserStatusStateEnum: readonly ["Abroad", "Awoken", "Dormant", "Fallen", "Federal", "Hospital", "Jail", "Okay", "Traveling"];
     readonly UserTitleEnum: readonly ["Alcoholic", "Sharpshooter", "Accomplice", "Loser", "Silent Killer", "Killer", "Merchant", "Medalist", "Tycoon", "Damage Dealer", "Slayer", "Hired Gun", "Egotist", "Outcast", "Punchbag", "Tank", "Antagonist", "Druggy", "Scavenger", "Boxer", "Importer", "Looter", "Samaritan", "Felon", "Socialite", "Mercenary", "Investor", "Thief", "One Hit Killer", "Mobster", "Addict", "Bonds Agent", "Buster", "Hoarder", "Racer", "Soldier", "Avenger", "Healer", "Booster", "Intimidator", "Trader", "Jobsworth", "Tourist", "Nudist", "Sage", "Coward", "Newcomer", "Deserter", "Citizen"];

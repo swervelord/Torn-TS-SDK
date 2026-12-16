@@ -70,7 +70,7 @@ export declare class BaseOptions {
     withStat(value: string): this;
     withFilters(value: string): this;
     withSort(value: SortOrder | "ASC" | "DESC"): this;
-    /** Sets `sortby` (spec 6.24). Prefer this over the deprecated crime `filters` field values and attack/revive `filters=idFilter` (removal scheduled July 1, 2027). */
+    /** Sets `sortby` (spec 6.24). Prefer this over the deprecated crime `filters` field values and attack/revive `filters=idFilter` (removal scheduled June 1, 2027). */
     withSortBy(value: SortBy): this;
     withStriptags(value: boolean): this;
     withTarget(value: string): this;
@@ -81,7 +81,7 @@ export declare class BaseOptions {
     withComment(value: string): this;
     withTimestamp(value: string): this;
     withCursor(value: string): this;
-    /** Sets `nanostamp` (user `log` paging cursor, spec 6.22). */
+    /** Sets `nanostamp` (paging cursor for user `log` and faction `news`). */
     withNanostamp(value: string | number | bigint): this;
     withExecutionOptions(value: ExecutionOptions): this;
     withMaxAttempts(value: number): this;

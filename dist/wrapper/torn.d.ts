@@ -1,3 +1,4 @@
+import type { TornItemBonusesResponse } from "../generated/models.js";
 import type { TornHalloweenResponse, TornHeadlinesResponse, TornRankedWarTemplatesResponse } from "../generated/models.js";
 import type { AttackLogResponse, TimestampResponse, TornBountiesResponse, TornCalendarResponse, TornCrimesResponse, TornEducationResponse, TornEliminationTeamPlayersResponse, TornEliminationTeamsResponse, TornFactionHofResponse, TornFactionTreeResponse, TornHofResponse, TornHonorsResponse, TornItemAmmoResponse, TornItemModsResponse, TornItemsResponse, TornLogCategoriesResponse, TornLogTypesResponse, TornLookupResponse, TornMedalsResponse, TornMeritsResponse, TornOrganizedCrimeResponse, TornProperties, TornSubcrimesResponse, TornTerritoriesResponse } from "../generated/models.js";
 import type { TornClient } from "../client.js";
@@ -8,7 +9,7 @@ import type { TornCompetitionBundle, TornOrganisedCrimesBundle, TornPawnshopBund
 import type { TornBankResponse, TornCardsResponse, TornCityShopsResponse, TornCityStatsResponse, TornCompaniesResponse, TornGymsResponse, TornItemDetailsResponse, TornItemStatsResponse, TornMuseumResponse, TornPokerTablesResponse, TornRockPaperScissorsResponse, TornSearchForCashResponse, TornShopliftingResponse } from "../generated/models.js";
 export { TornOptions } from "./options.js";
 export declare class TornApi extends ResourceApi<TornOptions, "torn"> {
-    static readonly SUPPORTED_SELECTIONS: readonly ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"];
+    static readonly SUPPORTED_SELECTIONS: readonly ["museum", "merits", "medals", "organisedcrimes", "pawnshop", "organizedcrimes", "itemstats", "items", "logcategories", "lookup", "logtypes", "stocks", "stats", "subcrimes", "timestamp", "territory", "properties", "pokertables", "rockpaperscissors", "shoplifting", "searchforcash", "companies", "cityshops", "competition", "education", "crimes", "bank", "attacklog", "bounties", "cards", "calendar", "honors", "itembonuses", "hof", "itemammo", "itemmods", "itemdetails", "eliminationteam", "elimination", "factionhof", "gyms", "factiontree", "halloween", "headlines", "rankedwartemplates"];
     constructor(client: TornClient<HttpTransport>);
     /** Halloween basket data from API v2. */
     halloween(options?: OptionsOrId<TornOptions>): Promise<TornHalloweenResponse>;
@@ -22,6 +23,8 @@ export declare class TornApi extends ResourceApi<TornOptions, "torn"> {
     museum(options?: OptionsOrId<TornOptions>): Promise<TornMuseumResponse>;
     calendar(options?: OptionsOrId<TornOptions>): Promise<TornCalendarResponse>;
     items(options?: OptionsOrId<TornOptions>): Promise<TornItemsResponse>;
+    /** Typed helper for `torn.itembonuses` (Public key). Without ids it lists every weapon and armor bonus. */
+    itembonuses(options?: OptionsOrId<TornOptions>): Promise<TornItemBonusesResponse>;
     honors(options?: OptionsOrId<TornOptions>): Promise<TornHonorsResponse>;
     medals(options?: OptionsOrId<TornOptions>): Promise<TornMedalsResponse>;
     logcategories(options?: OptionsOrId<TornOptions>): Promise<TornLogCategoriesResponse>;
@@ -92,6 +95,7 @@ export declare class TornApi extends ResourceApi<TornOptions, "torn"> {
     bountiesRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;
     cardsRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;
     calendarRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;
+    itembonusesRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;
     honorsRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;
     hofRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;
     itemammoRaw(options?: OptionsOrId<TornOptions>): Promise<RawSelectionBundle>;

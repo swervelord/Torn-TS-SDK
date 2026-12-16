@@ -3,12 +3,12 @@ import {
   knownEnumValues2,
   isKnownEnumValue2,
   SPEC_OVERRIDES2
-} from "./chunks/index-x96xwdaq.js";
+} from "./chunks/index-5hqx2fqj.js";
 import {
   exports_models,
   exports_manual,
   exports_models2
-} from "./chunks/index-hf2aa7ns.js";
+} from "./chunks/index-2cr30rwv.js";
 import {
   parseLosslessJson2,
   stringifyLosslessJson2,
@@ -94,11 +94,11 @@ import {
   RacingApi2,
   TornApi2,
   TornSdk2
-} from "./chunks/index-0yb37rqp.js";
+} from "./chunks/index-e3xn2gdh.js";
 import {
   MANUAL_MODEL_NAMES2,
   decodeManualModel2
-} from "./chunks/index-v2mz2kvz.js";
+} from "./chunks/index-1hg18d3z.js";
 import {
   accessLevelOrder2,
   operationAccessLevels2,
@@ -112,7 +112,7 @@ import {
   Pagers2,
   paginatedOperationIds2,
   OpenApi2
-} from "./chunks/index-q577yar9.js";
+} from "./chunks/index-1nxteahn.js";
 import {
   TornErrorCode2,
   tornErrorCodes2,
@@ -155,7 +155,7 @@ import {
   decodeModel2,
   decodeModelWithWarnings2,
   operationPlan2
-} from "./chunks/index-gmqjmbqh.js";
+} from "./chunks/index-7ds6fgve.js";
 
 // src/types.ts
 var ExecutionOptions = class ExecutionOptionsBuilder {
@@ -360,6 +360,9 @@ var facadeManifest = {
       "job",
       "jobpoints",
       "jobranks",
+      "bloodtype",
+      "playerlists",
+      "referrals",
       "list",
       "log",
       "lookup",
@@ -559,6 +562,27 @@ var facadeManifest = {
         method: "jobpoints",
         returnType: "UserJobPointsResponse",
         selection: "jobpoints",
+        alias: null,
+        idArgument: false
+      },
+      {
+        method: "bloodtype",
+        returnType: "UserBloodTypeResponse",
+        selection: "bloodtype",
+        alias: null,
+        idArgument: false
+      },
+      {
+        method: "playerlists",
+        returnType: "UserPlayerListsResponse",
+        selection: "playerlists",
+        alias: null,
+        idArgument: false
+      },
+      {
+        method: "referrals",
+        returnType: "UserReferralsResponse",
+        selection: "referrals",
         alias: null,
         idArgument: false
       },
@@ -1001,6 +1025,18 @@ var facadeManifest = {
         "jobpoints"
       ],
       [
+        "bloodtypeRaw",
+        "bloodtype"
+      ],
+      [
+        "playerlistsRaw",
+        "playerlists"
+      ],
+      [
+        "referralsRaw",
+        "referrals"
+      ],
+      [
         "jobranksRaw",
         "jobranks"
       ],
@@ -1253,6 +1289,7 @@ var facadeManifest = {
       "search",
       "snapshot",
       "stock",
+      "incomechart",
       "timestamp"
     ],
     options: [],
@@ -1328,6 +1365,13 @@ var facadeManifest = {
         idArgument: false
       },
       {
+        method: "incomechart",
+        returnType: "CompanyIncomeChartResponse",
+        selection: "incomechart",
+        alias: null,
+        idArgument: false
+      },
+      {
         method: "stock",
         returnType: "CompanyStockResponse",
         selection: "stock",
@@ -1363,6 +1407,10 @@ var facadeManifest = {
       [
         "searchRaw",
         "search"
+      ],
+      [
+        "incomechartRaw",
+        "incomechart"
       ],
       [
         "stockRaw",
@@ -1792,7 +1840,7 @@ var facadeManifest = {
       },
       {
         method: "news",
-        returnType: "NewsResponse",
+        returnType: "FactionNewsResponse",
         selection: "news",
         alias: null,
         idArgument: false
@@ -2485,6 +2533,7 @@ var facadeManifest = {
       "cards",
       "calendar",
       "honors",
+      "itembonuses",
       "hof",
       "itemammo",
       "itemmods",
@@ -2523,6 +2572,13 @@ var facadeManifest = {
         method: "items",
         returnType: "TornItemsResponse",
         selection: "items",
+        alias: null,
+        idArgument: false
+      },
+      {
+        method: "itembonuses",
+        returnType: "TornItemBonusesResponse",
+        selection: "itembonuses",
         alias: null,
         idArgument: false
       },
@@ -2944,6 +3000,10 @@ var facadeManifest = {
         "calendar"
       ],
       [
+        "itembonusesRaw",
+        "itembonuses"
+      ],
+      [
         "honorsRaw",
         "honors"
       ],
@@ -3164,5 +3224,5 @@ export {
   validateSchema2 as validateSchema
 };
 
-//# debugId=885FACD670B9E4AF64756E2164756E21
+//# debugId=D1C94E5476B09D7F64756E2164756E21
 //# sourceMappingURL=index.js.map

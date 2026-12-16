@@ -44,6 +44,9 @@ export const facadeManifest = {
       "job",
       "jobpoints",
       "jobranks",
+      "bloodtype",
+      "playerlists",
+      "referrals",
       "list",
       "log",
       "lookup",
@@ -243,6 +246,27 @@ export const facadeManifest = {
         "method": "jobpoints",
         "returnType": "UserJobPointsResponse",
         "selection": "jobpoints",
+        "alias": null,
+        "idArgument": false
+      },
+      {
+        "method": "bloodtype",
+        "returnType": "UserBloodTypeResponse",
+        "selection": "bloodtype",
+        "alias": null,
+        "idArgument": false
+      },
+      {
+        "method": "playerlists",
+        "returnType": "UserPlayerListsResponse",
+        "selection": "playerlists",
+        "alias": null,
+        "idArgument": false
+      },
+      {
+        "method": "referrals",
+        "returnType": "UserReferralsResponse",
+        "selection": "referrals",
         "alias": null,
         "idArgument": false
       },
@@ -685,6 +709,18 @@ export const facadeManifest = {
         "jobpoints"
       ],
       [
+        "bloodtypeRaw",
+        "bloodtype"
+      ],
+      [
+        "playerlistsRaw",
+        "playerlists"
+      ],
+      [
+        "referralsRaw",
+        "referrals"
+      ],
+      [
         "jobranksRaw",
         "jobranks"
       ],
@@ -937,6 +973,7 @@ export const facadeManifest = {
       "search",
       "snapshot",
       "stock",
+      "incomechart",
       "timestamp"
     ],
     "options": [],
@@ -1012,6 +1049,13 @@ export const facadeManifest = {
         "idArgument": false
       },
       {
+        "method": "incomechart",
+        "returnType": "CompanyIncomeChartResponse",
+        "selection": "incomechart",
+        "alias": null,
+        "idArgument": false
+      },
+      {
         "method": "stock",
         "returnType": "CompanyStockResponse",
         "selection": "stock",
@@ -1047,6 +1091,10 @@ export const facadeManifest = {
       [
         "searchRaw",
         "search"
+      ],
+      [
+        "incomechartRaw",
+        "incomechart"
       ],
       [
         "stockRaw",
@@ -1476,7 +1524,7 @@ export const facadeManifest = {
       },
       {
         "method": "news",
-        "returnType": "NewsResponse",
+        "returnType": "FactionNewsResponse",
         "selection": "news",
         "alias": null,
         "idArgument": false
@@ -2169,6 +2217,7 @@ export const facadeManifest = {
       "cards",
       "calendar",
       "honors",
+      "itembonuses",
       "hof",
       "itemammo",
       "itemmods",
@@ -2207,6 +2256,13 @@ export const facadeManifest = {
         "method": "items",
         "returnType": "TornItemsResponse",
         "selection": "items",
+        "alias": null,
+        "idArgument": false
+      },
+      {
+        "method": "itembonuses",
+        "returnType": "TornItemBonusesResponse",
+        "selection": "itembonuses",
         "alias": null,
         "idArgument": false
       },
@@ -2626,6 +2682,10 @@ export const facadeManifest = {
       [
         "calendarRaw",
         "calendar"
+      ],
+      [
+        "itembonusesRaw",
+        "itembonuses"
       ],
       [
         "honorsRaw",

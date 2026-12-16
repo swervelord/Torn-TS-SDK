@@ -6,8 +6,9 @@ var enumValues2 = {
   AttackActionEnum: ["attackerhosp", "busy", "critical hit", "attackerjail", "escapefail", "hit", "hosp", "joinfight", "leave", "loot", "lost", "missed", "mug", "noAmmo", "onItemUseEff", "opponenthosp", "opponentjail", "paralyzed", "reload", "runaway", "specialTemp", "specialTempI", "stalemate", "startfight", "stunned", "suppressed", "timeout", "won"],
   AttackFinishingHitEffect: ["proficience", "stricken", "revitalize", "warlord", "plunder", "irradiate"],
   AwardCrimesVersionEnum: ["v1", "v2"],
+  CompanyIncomeChartCategoryEnum: ["month", "full"],
   CompanyNewsCategory: ["main", "funds", "training", "employees", "all"],
-  CompanySelectionNameVariant1: ["applications", "companies", "employees", "news", "profile", "stock", "lookup", "timestamp"],
+  CompanySelectionNameVariant1: ["applications", "companies", "employees", "incomechart", "news", "profile", "stock", "lookup", "timestamp"],
   CompanyStaffRoomSizeEnum: ["No staff room", "Small staff room", "Standard staff room", "Large staff room", "Very large staff room", "Huge staff room", "Colossal staff room"],
   CompanyStorageSizeEnum: ["Small room", "Standard room", "Large room", "Huge room", "Warehouse", "Large warehouse", "Huge warehouse"],
   CountryEnum: ["Mexico", "Hawaii", "South Africa", "Japan", "China", "Argentina", "Switzerland", "Canada", "United Kingdom", "UAE", "Cayman Islands", "Torn"],
@@ -107,6 +108,7 @@ var enumValues2 = {
   GetMyBasicInformationStriptagsParameter: ["true", "false"],
   GetMyBazaarSortParameter: ["DESC", "ASC"],
   GetMyCompanyEmployeesStriptagsParameter: ["true", "false"],
+  GetMyCompanyIncomeChartSortParameter: ["DESC", "ASC"],
   GetMyCompanyNewsSortParameter: ["DESC", "ASC"],
   GetMyCompanyNewsStriptagsParameter: ["true", "false"],
   GetMyCompanyProfileStriptagsParameter: ["true", "false"],
@@ -145,9 +147,12 @@ var enumValues2 = {
   GetMyForumThreadsSortParameter: ["DESC", "ASC"],
   GetMyMessagesSortParameter: ["DESC", "ASC"],
   GetMyNewEventsStriptagsParameter: ["true", "false"],
+  GetMyPlayerListsSortParameter: ["DESC", "ASC"],
+  GetMyPlayerListsStriptagsParameter: ["true", "false"],
   GetMyProfileStriptagsParameter: ["true", "false"],
   GetMyPropertiesFiltersParameter: ["ownedByUser", "ownedBySpouse"],
   GetMyRacesSortParameter: ["DESC", "ASC"],
+  GetMyReferralsStriptagsParameter: ["true", "false"],
   GetMyReportsSortParameter: ["DESC", "ASC"],
   GetMyRevivesSimplifiedSortbyParameter: ["timestamp", "id"],
   GetMyRevivesSimplifiedSortParameter: ["DESC", "ASC"],
@@ -177,7 +182,7 @@ var enumValues2 = {
   GetUserGenericStriptagsParameter: ["true", "false"],
   GetUserProfileStriptagsParameter: ["true", "false"],
   GetUserPropertiesFiltersParameter: ["ownedByUser", "ownedBySpouse"],
-  GetUsersSearchFiltersParameterItemVariant1: ["married", "notMarried", "traveling", "notTraveling", "inFaction", "notInFaction", "inCompany", "notInCompany", "inHospital", "notInHospital", "inJail", "notInJail", "inFederalJail", "notInFederalJail", "male", "female", "enby", "lastActionNow", "lastActionRecent", "lastActionHourAgo", "lastActionDayAgo", "lastActionWeekAgo", "lastActionMonthAgo", "lastActionYearAgo"],
+  GetUsersSearchFiltersParameterItemVariant1: ["married", "notMarried", "traveling", "notTraveling", "inFaction", "notInFaction", "inCompany", "notInCompany", "inHospital", "notInHospital", "inJail", "notInJail", "inFederalJail", "notInFederalJail", "isOkay", "notIsOkay", "male", "female", "enby", "lastActionNow", "lastActionRecent", "lastActionHourAgo", "lastActionDayAgo", "lastActionWeekAgo", "lastActionMonthAgo", "lastActionYearAgo"],
   GetUsersSearchSortParameter: ["DESC", "ASC"],
   GetWarfareChainsCatParameter: ["active", "complete"],
   GetWarfareChainsSortParameter: ["DESC", "ASC"],
@@ -228,6 +233,7 @@ var enumValues2 = {
   TornInventoryItemType: ["Collectible", "Clothing", "Other", "Tool", "Melee", "Defensive", "Material", "Car", "Primary", "Secondary", "Book", "Special", "Supply Pack", "Temporary", "Enhancer", "Artifact", "Flower", "Booster", "Medical", "Candy", "Jewelry", "Alcohol", "Plushie", "Drug", "Energy Drink"],
   TornItemAmmoTypeEnum: ["Standard", "Hollow Point", "Piercing", "Tracer", "Incendiary"],
   TornItemArmorCoveragePartEnum: ["Full Body", "Heart", "Stomach", "Chest", "Arm", "Groin", "Leg", "Throat", "Hand", "Foot", "Head"],
+  TornItemBonusTypeEnum: ["Weapon", "Armor"],
   TornItemCategory: ["All", "Alcohol", "Armor", "Artifact", "Book", "Booster", "Candy", "Car", "Clothing", "Collectible", "Defensive", "Drug", "Energy Drink", "Enhancer", "Flower", "Jewelry", "Material", "Medical", "Melee", "Other", "Plushie", "Primary", "Secondary", "Special", "Supply Pack", "Temporary", "Tool", "Unused", "Weapon"],
   TornItemDetailsDeprecatedRarity: ["yellow", "orange", "red"],
   TornItemDetailsRarity: ["yellow", "orange", "red"],
@@ -239,8 +245,9 @@ var enumValues2 = {
   TornOrganizedCrimePositionIdDeprecated: ["P1", "P2", "P3", "P4", "P5", "P6"],
   TornRacketType: ["Item", "Points", "Money"],
   TornRockPaperScissorsResponseRockpaperscissorsItemType: ["rock", "paper", "scissors"],
-  TornSelectionNameVariant1: ["attacklog", "bank", "bounties", "calendar", "cards", "cityshops", "companies", "crimes", "education", "elimination", "eliminationteam", "factionhof", "factiontree", "gyms", "halloween", "headlines", "hof", "honors", "itemammo", "itemdetails", "itemmods", "items", "itemstats", "logcategories", "logtypes", "medals", "merits", "museum", "organizedcrimes", "pokertables", "properties", "rankedwartemplates", "rockpaperscissors", "searchforcash", "shoplifting", "stats", "stocks", "subcrimes", "territory", "lookup", "timestamp", "competition", "organisedcrimes"],
+  TornSelectionNameVariant1: ["attacklog", "bank", "bounties", "calendar", "cards", "cityshops", "companies", "crimes", "education", "elimination", "eliminationteam", "factionhof", "factiontree", "gyms", "halloween", "headlines", "hof", "honors", "itemammo", "itembonuses", "itemdetails", "itemmods", "items", "itemstats", "logcategories", "logtypes", "medals", "merits", "museum", "organizedcrimes", "pokertables", "properties", "rankedwartemplates", "rockpaperscissors", "searchforcash", "shoplifting", "stats", "stocks", "subcrimes", "territory", "lookup", "timestamp", "competition", "organisedcrimes"],
   TornShopliftingStatusTitleEnum: ["One camera", "Two cameras", "Three cameras", "Four cameras", "Checkpoint", "One guard", "Two guards"],
+  TornStockChartCategoryEnum: ["hour", "day", "week", "month", "year", "full"],
   TradeCategoryEnum: ["finished", "ongoing"],
   TradeItemCompanyType: ["Company"],
   TradeItemFactionType: ["Faction"],
@@ -250,6 +257,7 @@ var enumValues2 = {
   TradeItemPropertyType: ["Property"],
   UserArmouryItemDetailsRarity: ["yellow", "orange", "red"],
   UserAuctionHouseCategory: ["all", "ongoing", "complete"],
+  UserBloodTypeType: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
   UserCompanyType: ["company"],
   UserCompetitionEasterEggsName: ["Easter Egg Hunt"],
   UserCompetitionEliminationName: ["Elimination"],
@@ -273,6 +281,7 @@ var enumValues2 = {
   UserMessageTypeEnum: ["Company newsletter", "Faction newsletter", "Warning", "User message"],
   UserOrganizedCrimeErrorCode: [27],
   UserPlaneImageTypeEnum: ["private_jet", "light_aircraft", "airliner"],
+  UserPlayerListsCategoryEnum: ["friends", "enemies", "targets", "ignored", "ignoredby"],
   UserPropertyDetailsExtendedForRentStatus: ["for_rent"],
   UserPropertyDetailsExtendedForSaleStatus: ["for_sale"],
   UserPropertyDetailsExtendedRentedStatus: ["rented"],
@@ -280,7 +289,7 @@ var enumValues2 = {
   UserRankEnum: ["Absolute beginner", "Beginner", "Inexperienced", "Rookie", "Novice", "Below average", "Average", "Reasonable", "Above average", "Competent", "Highly competent", "Veteran", "Distinguished", "Highly distinguished", "Professional", "Star", "Master", "Outstanding", "Celebrity", "Supreme", "Idolized", "Champion", "Heroic", "Legendary", "Elite", "Invincible"],
   UserRoleEnum: ["Admin", "Officer", "Moderator", "Helper", "Tester", "NPC", "Committee", "Reporter", "Wiki Contributor", "Wiki Editor", "Civilian"],
   UserRpsStatus: ["scissors", "rock", "paper"],
-  UserSelectionNameVariant1: ["ammo", "attacks", "attacksfull", "auctionhouse", "bars", "basic", "battlestats", "bazaar", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "halloween", "hof", "honors", "icons", "inventory", "itemmarket", "itemmods", "job", "jobpoints", "jobranks", "list", "log", "medals", "merits", "messages", "missions", "money", "networth", "newevents", "newmessages", "notifications", "organizedcrime", "organizedcrimes", "perks", "personalstats", "profile", "properties", "property", "races", "racingrecords", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "trade", "trades", "travel", "travelinventory", "virus", "weaponexp", "workstats", "lookup", "timestamp"],
+  UserSelectionNameVariant1: ["ammo", "attacks", "attacksfull", "auctionhouse", "bars", "basic", "battlestats", "bazaar", "bloodtype", "bounties", "calendar", "casino", "competition", "cooldowns", "crimes", "criminalrecord", "discord", "display", "education", "enlistedcars", "equipment", "events", "faction", "forumfeed", "forumfriends", "forumposts", "forumsubscribedthreads", "forumthreads", "gym", "halloween", "hof", "honors", "icons", "inventory", "itemmarket", "itemmods", "job", "jobpoints", "jobranks", "list", "log", "medals", "merits", "messages", "missions", "money", "networth", "newevents", "newmessages", "notifications", "organizedcrime", "organizedcrimes", "perks", "personalstats", "playerlists", "profile", "properties", "property", "races", "racingrecords", "referrals", "refills", "reports", "revives", "revivesfull", "skills", "stocks", "trade", "trades", "travel", "travelinventory", "virus", "weaponexp", "workstats", "lookup", "timestamp"],
   UserSkillSlugEnum: ["hunting", "racing", "reviving", "search_for_cash", "bootlegging", "graffiti", "shoplifting", "pickpocketing", "card_skimming", "burglary", "hustling", "disposal", "cracking", "forgery", "scamming", "arson"],
   UserStatusStateEnum: ["Abroad", "Awoken", "Dormant", "Fallen", "Federal", "Hospital", "Jail", "Okay", "Traveling"],
   UserTitleEnum: ["Alcoholic", "Sharpshooter", "Accomplice", "Loser", "Silent Killer", "Killer", "Merchant", "Medalist", "Tycoon", "Damage Dealer", "Slayer", "Hired Gun", "Egotist", "Outcast", "Punchbag", "Tank", "Antagonist", "Druggy", "Scavenger", "Boxer", "Importer", "Looter", "Samaritan", "Felon", "Socialite", "Mercenary", "Investor", "Thief", "One Hit Killer", "Mobster", "Addict", "Bonds Agent", "Buster", "Hoarder", "Racer", "Soldier", "Avenger", "Healer", "Booster", "Intimidator", "Trader", "Jobsworth", "Tourist", "Nudist", "Sage", "Coward", "Newcomer", "Deserter", "Citizen"],
@@ -329,6 +338,25 @@ var SPEC_OVERRIDES2 = [
     since: "6.24.1"
   },
   {
+    schema: "KeyLogResponse",
+    within: "log.parameters",
+    property: "value",
+    change: "type",
+    schema_override: {
+      oneOf: [
+        {
+          type: "string"
+        },
+        {
+          type: "integer",
+          format: "int64"
+        }
+      ]
+    },
+    evidence: "GET /v2/key/log returns integers for numeric parameters such as 'limit', 'from', 'id' and 'log', and strings for the others (live validation, spec 6.28.0, 2026-12-15); the spec documents only strings.",
+    since: "6.28.0"
+  },
+  {
     schema: "FactionCrimeRewardItem",
     property: "uids",
     change: "optional",
@@ -358,9 +386,23 @@ var SPEC_OVERRIDES2 = [
     change: "optional",
     evidence: "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.",
     since: "6.24.1"
+  },
+  {
+    schema: "FactionCrimeRewardPayout",
+    property: "amount",
+    change: "optional",
+    evidence: "Required since spec 6.28.0 (2026-12-15). Relaxed so organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    since: "6.28.0"
+  },
+  {
+    schema: "FactionCrimeUser",
+    property: "name",
+    change: "optional",
+    evidence: "Required since spec 6.28.0 (2026-12-15). Relaxed so organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.",
+    since: "6.28.0"
   }
 ];
 export { enumValues2, knownEnumValues2, isKnownEnumValue2, SPEC_OVERRIDES2 };
 
-//# debugId=0F882D94A4F52C2364756E2164756E21
-//# sourceMappingURL=index-x96xwdaq.js.map
+//# debugId=A0EF6FBC5E4A3DFD64756E2164756E21
+//# sourceMappingURL=index-5hqx2fqj.js.map

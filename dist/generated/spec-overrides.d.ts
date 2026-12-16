@@ -30,6 +30,21 @@ export declare const SPEC_OVERRIDES: readonly [{
     readonly evidence: "Required since spec 6.24.1 (2026-12-10). Relaxed so key-log or organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.";
     readonly since: "6.24.1";
 }, {
+    readonly schema: "KeyLogResponse";
+    readonly within: "log.parameters";
+    readonly property: "value";
+    readonly change: "type";
+    readonly schema_override: {
+        readonly oneOf: readonly [{
+            readonly type: "string";
+        }, {
+            readonly type: "integer";
+            readonly format: "int64";
+        }];
+    };
+    readonly evidence: "GET /v2/key/log returns integers for numeric parameters such as 'limit', 'from', 'id' and 'log', and strings for the others (live validation, spec 6.28.0, 2026-12-15); the spec documents only strings.";
+    readonly since: "6.28.0";
+}, {
     readonly schema: "FactionCrimeRewardItem";
     readonly property: "uids";
     readonly change: "optional";
@@ -56,4 +71,16 @@ export declare const SPEC_OVERRIDES: readonly [{
     readonly change: "optional";
     readonly evidence: "Torn announced that torn/stats drops friends, coworkers and spouses from communication on January 1, 2027. Relaxed so both the current and the scheduled shape decode in tolerant mode; strict mode still reports the missing field. Re-check after the cutover.";
     readonly since: "6.24.1";
+}, {
+    readonly schema: "FactionCrimeRewardPayout";
+    readonly property: "amount";
+    readonly change: "optional";
+    readonly evidence: "Required since spec 6.28.0 (2026-12-15). Relaxed so organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.";
+    readonly since: "6.28.0";
+}, {
+    readonly schema: "FactionCrimeUser";
+    readonly property: "name";
+    readonly change: "optional";
+    readonly evidence: "Required since spec 6.28.0 (2026-12-15). Relaxed so organized-crime payloads stored before the change still decode in tolerant mode; strict mode still reports the missing field.";
+    readonly since: "6.28.0";
 }];

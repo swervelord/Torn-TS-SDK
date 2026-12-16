@@ -3,7 +3,7 @@
 Typed TypeScript client for the [Torn](https://www.torn.com) API: every v2 endpoint typed, several selections per
 request, pagination, multi-key pools, rate limiting and retries handled for you.
 
-- **Supports Torn API v2 6.24.1** (all 250 endpoints); the few selections only v1 serves are routed to v1 automatically.
+- **Supports Torn API v2 6.28.0** (all 256 endpoints); the few selections only v1 serves are routed to v1 automatically.
 - **Runs on** Node.js 20+, Bun, Deno 2, browsers, Cloudflare Workers and userscripts. No runtime dependencies.
 - Compiled ESM with `.d.ts` types; `strict` TypeScript with `module: nodenext` or `bundler` works out of the box.
 
@@ -12,13 +12,13 @@ request, pagination, multi-key pools, rate limiting and retries handled for you.
 The package is not on npm yet. Install the tagged release straight from GitHub:
 
 ```sh
-npm install github:swervelord/Torn-TS-SDK#v1.1.0
-bun add github:swervelord/Torn-TS-SDK#v1.1.0
+npm install github:swervelord/Torn-TS-SDK#v1.2.0
+bun add github:swervelord/Torn-TS-SDK#v1.2.0
 ```
 
 The compiled `dist/` is part of the tag, so nothing is built on install. Each GitHub release also has the packed
 tarball attached:
-`npm install https://github.com/swervelord/Torn-TS-SDK/releases/download/v1.1.0/torn-ts-sdk-1.1.0.tgz`.
+`npm install https://github.com/swervelord/Torn-TS-SDK/releases/download/v1.2.0/torn-ts-sdk-1.2.0.tgz`.
 
 **Deno:** run one of the commands above in your project folder, then import `torn-ts-sdk` as usual
 (`deno run --allow-env --allow-read --allow-net main.ts`).

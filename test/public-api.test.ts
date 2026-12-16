@@ -340,7 +340,7 @@ describe('developer experience', () => {
   test('runtime constants', async () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
     expect(SDK_VERSION).toBe(pkg.version);
-    expect(SPEC_VERSION).toBe('6.24.1');
+    expect(SPEC_VERSION).toBe('6.28.0');
     expect(SPEC_SHA256).toMatch(/^[0-9a-f]{64}$/);
   });
 });
